@@ -1,0 +1,388 @@
+= General =
+Server 
+Instance
+Schema
+User
+
+==Versions==
+Overview:
+* 2  (1979): First on market
+* 6  (1988): PL/SQL, row-level locking
+* 7  (1992): Parallel execution, CBO, stored procedures
+* 8  (1997): Partitions
+* 9  (2001): RAC
+* 10 (2003): 
+* 11 (2007): 
+* 12 (2013):
+* 18 (2018):
+
+
+==Install thick client==
+Download thick client from [http://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html OTN (look for DB client, latest release)]
+Install thick client (2GB), using administrator option.
+Check settings in registry: HKEY_LOCAL_MACHINE\SOFTWARE\Oracle\KEY_OraClient<VERSION>, especially:
+* NLS_LANG (should be the [https://www.oracle.com/technetwork/database/database-technologies/globalization/nls-lang-099431.html client-side] language)
+Put tnsnames.ora in <ORACLE_HOME>\product\12.2.0\client_1\network\admin
+
+= Rights =
+Give debug rights 
+<code> grant DEBUG CONNECT SESSION to <USERNAME> </code>
+
+=Vendor specific SQL=
+==hints==
+Handful:
+* FIRST_ROWS
+* MATERIALIZE
+* MATERIALIZE INDEX
+
+==concatenate rows==
+<pre>
+SELECT 
+   <HEADER>,
+   LISTAGG(<DETAIL>, ',') WITHIN GROUP (ORDER BY <DETAIL>)
+FROM 
+   <TABLE>
+GROUP BY 
+   <HEADER>;
+</pre>
+
+==Limit fetches==
+===ROWNUM===
+Use in conjunction with EXISTS (ROWNUM=1) in a subquery
+===ROW_NUMBER===
+
+==INSERT==
+APPEND hint make INSERT facter, because it doesn't look for free space.
+[https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:1211797200346279484 Beware of constraints !]
+<pre>
+INSERT /*+ APPEND */ 
+INTO table1
+SELECT (..)
+</pre>
+
+You can achieve a similar result in a working table with
+<pre>
+DROP TABLE table1
+CREATE TABLE table1 AS SELECT (..)
+</pre>
+
+==DELETE==
+To delete related rows (works using other JOIN types, eg. LEFT OUTER)
+<pre>
+SQL> DELETE FROM (SELECT grp.*
+  2                  FROM grp
+  3                  INNER JOIN my_data ON grp.id1 = my_data.id1
+  4                                   AND grp.id2 = my_data.id2
+  5                                   AND grp.id3 = my_data.id3
+  6                                   AND grp.id4 = my_data.id4);
+</pre>
+
+If table has no primary key or join conditions, then you'll get the following error message:
+<pre>
+SQL Error: ORA-01752: cannot delete from view without exactly one key-preserved table
+01752. 00000 -  "cannot delete from view without exactly one key-preserved table"
+*Cause:    The deleted table had
+           - no key-preserved tables,
+           - more than one key-preserved table, or
+           - the key-preserved table was an unmerged view.
+*Action:   Redefine the view or delete it from the underlying base table
+</pre>
+Use the following syntax based on ROWID
+<pre>
+delete from grp where rowid in
+    (
+    select
+         grp.rowid
+    from
+         grp INNER JOIN  my_data ON
+            grp.id1 = my_data.id1
+        and grp.id2 = my_data.id2
+        and grp.id3 = my_data.id3
+        and grp.id4 = my_data.id4
+    )
+</pre>
+==UPDATE==
+
+==MERGE==
+MERGE = UPSERT = UPDATE OR INSERT
+* FASTER - more than an hundred times than using CURSOR 
+* SLOWER [http://www.orafaq.com/node/12  than INSERT], if used alone, without UPDATE
+
+Note that [https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:455207300346812151 a high ratio of rows affected] can be processed faster with intermediate table using DDL (CREATE TABLE AS SELECT).
+
+</br></br>
+Usage
+<pre>
+MERGE INTO TARGET t
+  USING SOURCE s
+    ON (s.id = t.id)
+  WHEN MATCHED THEN
+    UPDATE SET t.status = s.status
+  WHEN NOT MATCHED THEN
+    INSERT (id, status)
+    VALUES (s.id, s.status);
+</pre>
+
+Can use conditional in WHEN
+<pre>
+MERGE INTO TARGET t
+  USING SOURCE s
+    ON (s.id = t.id)
+  WHEN MATCHED THEN
+    UPDATE SET t.status = s.status
+    WHERE t.status <> 'CANCEL'
+</pre>
+
+Using queries as source
+<pre>
+MERGE INTO TARGET t
+  USING (
+       SELECT * FROM source WHERE status = 'DONE'
+       UNION ALL  
+       SELECT * FROM source WHERE status <> 'CANCEL' AND cancel_date < SYSDATE
+    ) s
+    ON (s.id = t.id )
+  WHEN MATCHED THEN
+    UPDATE SET t.status = s.status
+</pre>
+
+Beware to join on several columns, including one NULLABLE that contains NULL ! <br/> 
+The WHEN MATCHED clause will never match on NULL, so the row containing NULL will always be inserted.<br/>
+Result is a duplicate on columns in ON clause.<br/>
+[ https://searchoracle.techtarget.com/tip/Merging-datasets-with-NULL-values Original post]
+
+Beware not to generate doubloons in source table, as they will be inserted "as-is" in the target. <br/>
+In short, the WHEN NOT MATCHED clause is evaluated for all rows before any INSERT takes places.
+
+==COMMIT==
+Too much COMMIT = More I/O = Slower
+Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
+[https://asktom.oracle.com/pls/asktom/f?p=100:11:0::::P11_QUESTION_ID:4951966319022 COMMIT rate]
+
+==NOLOGGING==
+NOLOGGING disable writing in the redo log. <br/>
+It speeds up performance but disable the option of using ROLLBACK after an INSERT.<br/>
+Eligible statements are:
+*INSERT USING APPEND (DIRECT LOAD)
+*CREATE TABLE...AS SELECT
+*ALTER TABLE...MOVE PARTITION
+*ALTER TABLE...SPLIT PARTITION
+*ALTER INDEX...SPLIT PARTITION
+*ALTER INDEX...REBUILD
+*ALTER INDEX...REBUILD PARTITION
+*CREATE INDEX
+*SQL*LOADER
+
+Usage with INSERT.
+<pre>
+ALTER TABLE <TABLE> NOLOGGING;
+INSERT /*+ append */ INTO <TABLE> (..);
+</pre>
+
+==Optimizing==
+
+=== Method ===
+Tools:
+* look far all queries whose duration exceeds 6s seconds: v$longops view
+* track bottleneck using profiler & hierarchical profiler;
+* explain plan and SQLTRACE on individual queries
+
+=== Handle data change===
+When a lot of rows are deleted:
+* easy way (do NOT lock table): SHRINK SPACE COMPACT
+* hard way (lock table): MOVE TABLE
+* manual way (remove table and constraints): INSERT INTO <TEMP> SELECT FROM <SOURCE>; DROP TABLE <SOURCE>; CREATE TABLE <SOURCE> AS SELECT FROM <TEMP>
+
+
+=SQLPLUS=
+
+==Connexion preferences==
+Stored in login.sql, located in $ORACLE_HOME/sqlplus/admin.
+<pre>
+define _editor=vi
+set serveroutput on size 1000000
+set trimspool on
+set long 5000
+set linesize 100
+set pagesize 9999
+column plan_plus_exp format a80
+set sqlprompt '&_user.@&_connect_identifier.> '
+</pre>
+
+==HelloWorld==
+
+Bash script
+<pre>
+sqlplus <USER> @<SQL_SCRIPT_DIR>/<SQL_SCRIPT_NAME> 2>&1 >> <LOG_FILE>
+</pre>
+
+SQLplus script
+<pre>
+/* Display results page by page */
+SET NEWPAGE 0
+
+/* Query parameter */
+/* 0: Display ALL results of a query */
+SET PAGESIZE 0
+/* OFF: Supress sending column header of a query to the output */ */
+SET HEADING OFF
+/* OFF: Supress sending number of records affected to the output */
+SET FEED OFF
+
+/* Command parameter */
+/* OFF: Supress sending command to the output */
+SET ECHO OFF
+/* OFF: Supress sending output of @commands to the output */ 
+SET TERM OFF
+/* OFF: Suppress sending output of DBMS_OUTPUT.PUT_LINE command to the output */
+SET SERVEROUTPUT ON
+      
+DECLARE
+    -- 
+   sentence VARCHAR2(30) := 'Hello, world!';
+   --
+BEGIN
+   --
+   dbms_output.put_line(sentence);
+   --   
+EXCEPTION
+   WHEN OTHERS THEN
+      RAISE;
+   --
+END;
+/
+
+EXIT
+
+</pre>
+==Connection==
+
+Connect to a schema: CONNECT <USER>/<PASSWORD>
+Connect to an OS-based user: CONNECT /
+Connect as SYSTEM, with SYSDBA privileges, while logged as root: 
+<pre>
+sqlplus / AS sysdba 
++ identify as SYSTEM
+</pre>
+
+Set value of a parameter: SET <PARAMETER>=<VALUE>
+Show value of a parameter: SHOW <PARAMETER>
+
+Enable terminal output
+<pre>
+SET SERVEROUTPUT ON;
+SET FEED OFF; 
+SET TERMOUT ON;
+</pre>
+Allow blank lines in DML
+<code>SET SQLBLANKLINES ON </code>
+
+==Transaction==
+AUTOCOMMIT => COMMIT at each statement (set to OFF)
+COMMITONEXIT => COMMIT when exiting (set to OFF)
+
+==Procedure handling==
+Recompile: 
+* all: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG);
+* specification: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) SPECIFICATION ;
+* body: ALTER PACKAGE <PACKAGE_NAME> COMPILE (DEBUG) BODY;
+
+Execute:
+* procedure (one-liner): <code> EXECUTE (<PACKAGE_NAME>.)<PROCEDURE_NAME>(<PARAMETERS); </code>
+
+From command line 
+* Unix: <code> echo <COMMAND> | sqlplus <CONNECT_STRING> </code>
+
+== Misc ==
+A handful:
+* clear screen <code> cl scr </code>
+* display executed queries: <code> SET ECHO </code>  + launch sqlplus with -s option <code> sqlplus </code>
+* get OS command prompt: <code>host / exit </code>
+
+=PLSQL=
+
+==Name resolution==
+
+Beware of shadowing:
+*column name and variable: "if a SQL statement references a name that belongs to both a column and either a local variable or formal parameter, then the column name takes precedence";
+
+
+[ https://asktom.oracle.com/pls/apex/asktom.search?tag=plsql-variable-scope Named blocks case]
+[ https://docs.oracle.com/database/121/LNPLS/nameresolution.htm#LNPLS2154   Full rules]
+
+==Execution privilege==
+All executable PL/SQL objects (function and procedures):
+* inherit the executing user role for standard objects;
+* does not inherit the executing user role for system objects (eg. dba_tables).
+</br>
+
+Execution privilege (AUTHID):
+* DEFINER (default): Definer's rights (the user who compiled the package) ;
+* CURRENT_USER: Invoker's rights.
+
+Invoker's right is used to make the same object executable by different users:
+* executable object resolution is done at compilation time;
+* table resolution is done at run time (using the identity of the person running the object).
+
+[https://docs.oracle.com/database/121/LNPLS/subprograms.htm#LNPLS00809 Full rules]
+==Compile==
+Compiler optimize PL/SQL statements by default. This may rewrite the code (and then make [https://jonathanlewis.wordpress.com/2014/11/28/line-numbers/ some backtrace wrong]).<br/>
+This should be disabled for debugging, therefore debugging can be perceived as adding some overhead.
+
+Optimization has levels:
+* 0. Esoteric for some long-since-passed compatibility issues with release 9 and before
+* 1. Basic code generation - Use for debuging
+* 2. Global optimization (default)
+* 3. Automatic inlining of local procedures
+
+To change it for diagnostic/debugging purpose : <code> ALTER SESSION SET PLSQL_OPTIMIZE_LEVEL = <LEVEL>; </code><br/>
+[http://www.oracle-developer.net/display.php?id=314 More on this]
+==Exception==
+dbms_utility.format_error_stack does not show the full error stack with line numbers; SQLERRM acts in the same manner.<br/>
+Use <code> dbms_utility.format_error_backtrace(); </code><br/>
+But the trace is related to the last RAISE in one's session, so take one of the following two approaches: 
+* call the backtrace function in the exception section of the block in which the error was raised. This way you have (and can log) that critical line number, even if the exception is re-raised further up in the stack.
+* avoid exception handlers in intermediate programs in your stack, and call the backtrace function in the exception section of the outermost program in your stack.
+[https://www.oracle.com/technetwork/testcontent/o25plsql-093886.html More on this]
+
+Manual handling:
+* get line number <code> dbms_output.put_line( 'this is line ' || $$PLSQL_LINE || ' of plsql unit ' || $$PLSQL_UNIT ); </code>;
+* get error code <code> SQLCODE, SQLERRM </code>.
+
+==Collections==
+Iterating on data (usually trough a cursor) involve MANY context switches between PL and SQL, and that reduce performance. To avoid this, use BULK COLLECT to read data and FORALL to modify data. [https://blogs.oracle.com/oraclemagazine/bulk-processing-with-bulk-collect-and-forall Steve Feuerstein]
+===BULK COLLECT===
+Optimize performance for SQL actions based on collections (from database).
+<pre>
+OPEN curs_source;
+LOOP
+    FETCH curs_source BULK COLLECT INTO collec_staging LIMIT block_size;
+    FOR i IN collec_staging.FIRST..collec_staging.LAST LOOP
+       NULL;
+     END LOOP ;
+     EXIT WHEN curs_source%NOTFOUND;
+END LOOP; 
+</pre>
+
+===FORALL===
+Optimize performance for SQL actions based on collections (to database).
+<pre>
+FORALL i IN collec_source.FIRST..collect_source.LAST
+INSERT INTO table_target VALUES collec_source(i);
+</pre>
+
+== Advanced keywords==
+
+==Transaction==
+Show pending (uncomitted) transactions
+<code> SELECT * FROM V$TRANSACTION WHERE STATUS='ACTIVE'; </code>
+
+==Dynamic SQL==
+===Bind===
+Bind variables are not allowed with DDL, will give [https://stackoverflow.com/questions/25489002/why-cannot-i-use-bind-variables-in-ddl-scl-statements-in-dynamic-sql  00903 - invalid table name]
+
+==Optimizing==
+===profiler===
+[https://oracle-base.com/articles/9i/dbms_profiler DBMS profiler]
+===hierchical profiler====
+[https://github.com/noradle/noradle-oracle-server/blob/master/dbmshptab.sql Table creation]
