@@ -1,0 +1,13 @@
+=Install=
+==Windows==
+Overview:
+* create a user named <code>postgres</code>, add it to Administrator group;
+* open a windows as postgres user: <code> runas /user:postgres cmd.exe </code>.
+==Windows, using Docker==
+Steps:
+* create data container : <code> docker create -v /var/lib/postgresql/data --name PostgreSQLData alpine </code>
+* create executable container : <code> docker run -p 5432:5432 --name PostgreSQL -e POSTGRES_PASSWORD=yourPassword -d --volumes-from PostgreSQLData postgres </code>
+
+[ https://elanderson.net/2018/02/setup-postgresql-on-windows-with-docker/ More on this]
+
+
