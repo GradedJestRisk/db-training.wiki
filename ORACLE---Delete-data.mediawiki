@@ -16,7 +16,7 @@ Use CTAS and rename. A con may be to backup all indexes/constraints using dbms_m
 Consider partitioning table on this column, and use ALTER TABLE <TABLE_NAME> DROP PARTITION <PART_NAME> UPDATE INDEXES;
 
 === selection is cumbersome (multiple criteria, dependencies on other tables) ===
-Overview
+Overview:
  * create index to speed up selection;
  * select ROWID, and issue DELETE statement against ROWID;
  * use FETCH BULK COLLECT LIMIT 10000 (..) FORALL to limit context switches - COMMIT at each LOOP;
