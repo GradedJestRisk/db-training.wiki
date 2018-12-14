@@ -1,0 +1,30 @@
+=Cost of deleting:=
+Overview:
+* selecting rows;
+* checking internal and external constraints (mare sure to index FK targeting the table, otherwise read this);
+* maintain indexes;
+* feed undo/redo segment;
+* feed temp segment with resultSet;
+* fragmented space afterwards (in data and index) causing scattered reads.
+
+=Rules of thumb=
+== more than 30% data to delete ==
+Use CTAS and rename (con: backup all indexes/constraints);
+== less than 30% data to delete, on regular basis (eg, weekly) ==
+===  if selection is easy (one column): ==
+Consider partitioning table on this column, and use ALTER TABLE <TABLE_NAME> DROP PARTITION <PART_NAME> UPDATE INDEXES;
+
+=== selection is cumbersome (multiple criteria, dependencies on other tables) ===
+Overview
+ * create index to speed up selection;
+ * select ROWID, and issue DELETE statement against ROWID;
+ * use FETCH BULK COLLECT LIMIT 10000 (..) FORALL to limit context switches - COMMIT at each LOOP;
+ * try disabling internal and external constraints, re-activating them afterwards (check for ROI);
+ * consider making index unusable, rebuilding them afterwards (check for ROI) - this will avoid scattered reads;
+ * consider shrinking table afterwards.
+ 
+
+
+
+
+[https://www.red-gate.com/simple-talk/sql/oracle/massive-deletes-part-1/ More on this]
