@@ -89,7 +89,7 @@ At each statement (SQL or PL block):
 * [default] COMMIT manually <code> SET AUTOCOMMIT OFF </code> 
 * COMMIT at each statement <code> SET AUTOCOMMIT ON </code> 
 
-At end of script execution, if using plain <code>EXIT<code> (no parameter, like in <code>EXIT 0 </code>):
+At end of script execution, if using plain <code>EXIT</code> (no parameter, like in <code>EXIT 0 </code>):
 * default mode ( == <code> SET EXITCOMMIT ON </code>):
  * if script ends successfully, COMMIT 
  * if script ends unsuccessfully, ROLLBACK.
