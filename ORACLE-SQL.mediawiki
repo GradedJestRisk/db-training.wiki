@@ -150,17 +150,3 @@ ALTER TABLE <TABLE> NOLOGGING;
 INSERT /*+ append */ INTO <TABLE> (..);
 </pre>
 
-==Optimizing==
-
-=== Method ===
-Tools:
-* look far all queries whose duration exceeds 6s seconds: v$longops view
-* track bottleneck using profiler & hierarchical profiler;
-* explain plan and SQLTRACE on individual queries
-
-=== Handle data change===
-When a lot of rows are deleted:
-* easy way (do NOT lock table): SHRINK SPACE COMPACT
-* hard way (lock table): MOVE TABLE
-* manual way (remove table and constraints): INSERT INTO <TEMP> SELECT FROM <SOURCE>; DROP TABLE <SOURCE>; CREATE TABLE <SOURCE> AS SELECT FROM <TEMP>
-
