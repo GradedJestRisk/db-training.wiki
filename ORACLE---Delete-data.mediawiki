@@ -24,6 +24,12 @@ Overview:
  * consider making index unusable, rebuilding them afterwards (check for ROI) - this will avoid scattered reads;
  * consider shrinking table afterwards.
 
+= Data change=
+When a lot of rows are deleted:
+* easy way (do NOT lock table): SHRINK SPACE COMPACT
+* hard way (lock table): MOVE TABLE
+* manual way (remove table and constraints): INSERT INTO <TEMP> SELECT FROM <SOURCE>; DROP TABLE <SOURCE>; CREATE TABLE <SOURCE> AS SELECT FROM <TEMP>
+
 = More on this = 
 [https://www.red-gate.com/simple-talk/sql/oracle/massive-deletes-part-1/ Overview]
 <blockquote>
