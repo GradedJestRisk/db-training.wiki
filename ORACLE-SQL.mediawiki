@@ -1,0 +1,166 @@
+
+=Vendor specific SQL=
+==hints==
+Handful:
+* FIRST_ROWS
+* MATERIALIZE
+* MATERIALIZE INDEX
+
+==concatenate rows==
+<pre>
+SELECT 
+   <HEADER>,
+   LISTAGG(<DETAIL>, ',') WITHIN GROUP (ORDER BY <DETAIL>)
+FROM 
+   <TABLE>
+GROUP BY 
+   <HEADER>;
+</pre>
+
+==Limit fetches==
+===ROWNUM===
+Use in conjunction with EXISTS (ROWNUM=1) in a subquery
+===ROW_NUMBER===
+
+==INSERT==
+APPEND hint make INSERT faster, because it doesn't look for free space.
+[https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:1211797200346279484 Beware of constraints !]
+<pre>
+INSERT /*+ APPEND */ 
+INTO table1
+SELECT (..)
+</pre>
+
+You can achieve a similar result in a working table with
+<pre>
+DROP TABLE table1
+CREATE TABLE table1 AS SELECT (..)
+</pre>
+
+==DELETE==
+To delete related rows (works using other JOIN types, eg. LEFT OUTER)
+<pre>
+SQL> DELETE FROM (SELECT grp.*
+  2                  FROM grp
+  3                  INNER JOIN my_data ON grp.id1 = my_data.id1
+  4                                   AND grp.id2 = my_data.id2
+  5                                   AND grp.id3 = my_data.id3
+  6                                   AND grp.id4 = my_data.id4);
+</pre>
+
+If table has no primary key or join conditions, then you'll get the following error message:
+<pre>
+SQL Error: ORA-01752: cannot delete from view without exactly one key-preserved table
+01752. 00000 -  "cannot delete from view without exactly one key-preserved table"
+*Cause:    The deleted table had
+           - no key-preserved tables,
+           - more than one key-preserved table, or
+           - the key-preserved table was an unmerged view.
+*Action:   Redefine the view or delete it from the underlying base table
+</pre>
+Use the following syntax based on ROWID
+<pre>
+delete from grp where rowid in
+    (
+    select
+         grp.rowid
+    from
+         grp INNER JOIN  my_data ON
+            grp.id1 = my_data.id1
+        and grp.id2 = my_data.id2
+        and grp.id3 = my_data.id3
+        and grp.id4 = my_data.id4
+    )
+</pre>
+==UPDATE==
+
+==MERGE==
+MERGE = UPSERT = UPDATE OR INSERT
+* FASTER - more than an hundred times than using CURSOR 
+* SLOWER [http://www.orafaq.com/node/12  than INSERT], if used alone, without UPDATE
+
+Note that [https://asktom.oracle.com/pls/apex/f?p=100:11:0::::P11_QUESTION_ID:455207300346812151 a high ratio of rows affected] can be processed faster with intermediate table using DDL (CREATE TABLE AS SELECT).
+
+</br></br>
+Usage
+<pre>
+MERGE INTO TARGET t
+  USING SOURCE s
+    ON (s.id = t.id)
+  WHEN MATCHED THEN
+    UPDATE SET t.status = s.status
+  WHEN NOT MATCHED THEN
+    INSERT (id, status)
+    VALUES (s.id, s.status);
+</pre>
+
+Can use conditional in WHEN
+<pre>
+MERGE INTO TARGET t
+  USING SOURCE s
+    ON (s.id = t.id)
+  WHEN MATCHED THEN
+    UPDATE SET t.status = s.status
+    WHERE t.status <> 'CANCEL'
+</pre>
+
+Using queries as source
+<pre>
+MERGE INTO TARGET t
+  USING (
+       SELECT * FROM source WHERE status = 'DONE'
+       UNION ALL  
+       SELECT * FROM source WHERE status <> 'CANCEL' AND cancel_date < SYSDATE
+    ) s
+    ON (s.id = t.id )
+  WHEN MATCHED THEN
+    UPDATE SET t.status = s.status
+</pre>
+
+Beware to join on several columns, including one NULLABLE that contains NULL ! <br/> 
+The WHEN MATCHED clause will never match on NULL, so the row containing NULL will always be inserted.<br/>
+Result is a duplicate on columns in ON clause.<br/>
+[ https://searchoracle.techtarget.com/tip/Merging-datasets-with-NULL-values Original post]
+
+Beware not to generate doubloons in source table, as they will be inserted "as-is" in the target. <br/>
+In short, the WHEN NOT MATCHED clause is evaluated for all rows before any INSERT takes places.
+
+==COMMIT==
+Too much COMMIT = More I/O = Slower
+Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
+[https://asktom.oracle.com/pls/asktom/f?p=100:11:0::::P11_QUESTION_ID:4951966319022 COMMIT rate]
+
+==NOLOGGING==
+NOLOGGING disable writing in the redo log. <br/>
+It speeds up performance but disable the option of using ROLLBACK after an INSERT.<br/>
+Eligible statements are:
+*INSERT USING APPEND (DIRECT LOAD)
+*CREATE TABLE...AS SELECT
+*ALTER TABLE...MOVE PARTITION
+*ALTER TABLE...SPLIT PARTITION
+*ALTER INDEX...SPLIT PARTITION
+*ALTER INDEX...REBUILD
+*ALTER INDEX...REBUILD PARTITION
+*CREATE INDEX
+*SQL*LOADER
+
+Usage with INSERT.
+<pre>
+ALTER TABLE <TABLE> NOLOGGING;
+INSERT /*+ append */ INTO <TABLE> (..);
+</pre>
+
+==Optimizing==
+
+=== Method ===
+Tools:
+* look far all queries whose duration exceeds 6s seconds: v$longops view
+* track bottleneck using profiler & hierarchical profiler;
+* explain plan and SQLTRACE on individual queries
+
+=== Handle data change===
+When a lot of rows are deleted:
+* easy way (do NOT lock table): SHRINK SPACE COMPACT
+* hard way (lock table): MOVE TABLE
+* manual way (remove table and constraints): INSERT INTO <TEMP> SELECT FROM <SOURCE>; DROP TABLE <SOURCE>; CREATE TABLE <SOURCE> AS SELECT FROM <TEMP>
+
