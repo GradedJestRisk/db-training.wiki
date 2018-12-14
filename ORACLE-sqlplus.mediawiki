@@ -61,17 +61,19 @@ EXIT
 
 </pre>
 ==Connection==
+Overview:
+* to a schema: CONNECT <USER>/<PASSWORD>
+* to an OS-based user: CONNECT /
 
-Connect to a schema: CONNECT <USER>/<PASSWORD>
-Connect to an OS-based user: CONNECT /
 Connect as SYSTEM, with SYSDBA privileges, while logged as root: 
 <pre>
 sqlplus / AS sysdba 
 + identify as SYSTEM
 </pre>
 
-Set value of a parameter: SET <PARAMETER>=<VALUE>
-Show value of a parameter: SHOW <PARAMETER>
+Parameters:
+* set value : SET <PARAMETER>=<VALUE>
+* show value of a parameter: SHOW <PARAMETER>
 
 Enable terminal output
 <pre>
@@ -83,8 +85,19 @@ Allow blank lines in DML
 <code>SET SQLBLANKLINES ON </code>
 
 ==Transaction==
-AUTOCOMMIT => COMMIT at each statement (set to OFF)
-COMMITONEXIT => COMMIT when exiting (set to OFF)
+At each statement (SQL or PL block):
+* [default] COMMIT manually <code> SET AUTOCOMMIT OFF </code> 
+* COMMIT at each statement <code> SET AUTOCOMMIT ON </code> 
+
+At end of script execution, if using plain <code>EXIT<code> (no parameter, like in <code>EXIT 0 </code>):
+* default mode ( == <code> SET EXITCOMMIT ON </code>):
+ * if script ends successfully, COMMIT 
+ * if script ends unsuccessfully, ROLLBACK.
+* conservative mode ( == <code> SET COMMITONEXIT OFF </code>):
+ * if script ends successfully, ROLLBACK
+ * if script ends unsuccessfully, ROLLBACK.
+
+[https://asktom.oracle.com/pls/asktom/f?p=100:11:::NO:RP:P11_QUESTION_ID:9538159800346472814 Subtleties here]
 
 ==Procedure handling==
 Recompile: 
