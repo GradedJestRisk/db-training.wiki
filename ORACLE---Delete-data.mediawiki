@@ -12,7 +12,7 @@ Overview:
 Use CTAS and rename. A con may be to backup all indexes/constraints using dbms_metadata.get_ddl.
 
 == less than 30% data to delete, on regular basis (eg, weekly) ==
-===  if selection is easy (one column): ==
+===  selection is easy (one column) ===
 Consider partitioning table on this column, and use ALTER TABLE <TABLE_NAME> DROP PARTITION <PART_NAME> UPDATE INDEXES;
 
 === selection is cumbersome (multiple criteria, dependencies on other tables) ===
@@ -23,9 +23,6 @@ Overview
  * try disabling internal and external constraints, re-activating them afterwards (check for ROI);
  * consider making index unusable, rebuilding them afterwards (check for ROI) - this will avoid scattered reads;
  * consider shrinking table afterwards.
- 
 
-
-
-
-[https://www.red-gate.com/simple-talk/sql/oracle/massive-deletes-part-1/ More on this]
+= More on this = 
+[https://www.red-gate.com/simple-talk/sql/oracle/massive-deletes-part-1/ Overview]
