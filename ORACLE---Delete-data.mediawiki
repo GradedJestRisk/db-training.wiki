@@ -26,3 +26,5 @@ Overview:
 
 = More on this = 
 [https://www.red-gate.com/simple-talk/sql/oracle/massive-deletes-part-1/ Overview]
+<blockquote>
+One of the commonest complaints about bulk inserts and bulk deletes on the OTN database forum used to be the amount of time spent on “db file sequential read” waits; execution plans (in Oracle) don’t tell us anything about the overheads of index maintenance so it’s very easy to forget that a big delete can do a lot of slow, random I/O. (It’s interesting to note that plans in SQL Server do tell you which indexes you have to maintain as you delete.) </blockquote>
