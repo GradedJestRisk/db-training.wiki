@@ -56,7 +56,7 @@ Steps (in bash):
 * restart OS and check in pg_cli <code> \echo :AUTOCOMMIT </code>
 
 == Command prompt ==
-[https://robots.thoughtbot.com/improving-the-command-line-postgres-experience From there]
+Get a nice command prompt [https://robots.thoughtbot.com/improving-the-command-line-postgres-experience  (originally here)] <br/>
 <code>
 -- Command prompt config
 -- on main prompt, display [local/domain] user@database
