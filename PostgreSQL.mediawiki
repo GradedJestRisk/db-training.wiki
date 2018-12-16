@@ -1,17 +1,19 @@
+Note: 
+* pg stands for PostgreSQL
+* pg_cli stands for PostgreSQL command-line interface (<code>psql</code>)
 =Install=
 ==Linux==
-Overview (from [https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-16-04 there]):
-* install it using package manager (with aptitude: <code> sudo apt-get install postgresql postgresql-contrib </code>
+Steps (from [https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-16-04 there]):
+* install it using package manager (with aptitude: <code> sudo apt-get install postgresql postgresql-contrib libpq-dev </code>
 * check postgreSQL is started by opening prompt <code> sudo -u postgres psql </code>, leave by <code> \q </code>
 * create an linux user account <code> sudo adduser <OS_USER_NAME> </code>
 * create a role <code> sudo -u postgres createuser --interactive </code>, supplying the newly created linux user account (<code> <POSTGRESQL_ROLE_NAME> = <OS_USER_NAME> </code>)
 * create a database <code> sudo -u postgres createdb <DB_NAME> </code>
-* connect to database <code> sudo -u <ROLE_NAME> -d <DB_NAME> </code>
+* connect to database <code> psql -u <ROLE_NAME> -d <DB_NAME> </code>
 * check the connection <code> \conninfo </code>
 * create a table (see below)
 * insert some data (see below)
 * query it <code> SELECT * FROM playground;</code>
-
 
 Sample table creation statement
 <pre>
@@ -40,4 +42,11 @@ Steps:
 
 [ https://elanderson.net/2018/02/setup-postgresql-on-windows-with-docker/ More on this]
 
+=Setup=
+==Disable implicit COMMIT==
+Steps (in bash):
+* get pg location <code> pg_config --sysconfdir </code>
+* create a global initialization file <code> sudo vi <PG_LOCATION>/psqlrc</code> 
+* paste <code> \set AUTOCOMMIT off </code>
+* restart OS and check in pg_cli <code> \echo :AUTOCOMMIT </code>
 
