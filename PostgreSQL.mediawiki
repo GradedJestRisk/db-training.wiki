@@ -57,13 +57,13 @@ Steps (in bash):
 
 == Command prompt ==
 Get a nice command prompt [https://robots.thoughtbot.com/improving-the-command-line-postgres-experience  (originally here)] <br/>
-<code>
+<pre>
 -- Command prompt config
 -- on main prompt, display [local/domain] user@database
 \set PROMPT1 '%[%033[1m%]%M %n@%/%R%[%033[0m%]%# '
 -- on a multi-line prompt, displays "more"
 \set PROMPT2 '[more] %R > '
-</code>
+</pre>
 
 ==Misc==
 <pre>
