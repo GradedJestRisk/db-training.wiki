@@ -47,21 +47,29 @@ Steps:
 [ https://elanderson.net/2018/02/setup-postgresql-on-windows-with-docker/ More on this]
 
 =Setup=
-==Disable implicit COMMIT==
+All settings (otherwise stated), go to your personal settings file <code> ~/.psqlrc </code> 
+== Disable implicit COMMIT ==
 Steps (in bash):
 * get pg location <code> pg_config --sysconfdir </code>
 * create a global initialization file <code> sudo vi <PG_LOCATION>/psqlrc</code> 
 * paste <code> \set AUTOCOMMIT off </code>
 * restart OS and check in pg_cli <code> \echo :AUTOCOMMIT </code>
 
-==command prompt==
+== Command prompt ==
 [https://robots.thoughtbot.com/improving-the-command-line-postgres-experience From there]
-Add to your <code> ~/.psqlrc </code> file
+<code>
+-- Command prompt config
+-- on main prompt, display [local/domain] user@database
+\set PROMPT1 '%[%033[1m%]%M %n@%/%R%[%033[0m%]%# '
+-- on a multi-line prompt, displays "more"
+\set PROMPT2 '[more] %R > '
+</code>
 
-==to be sorted==
+==Misc==
 <pre>
--- By default, NULL displays as an empty space. Is it actually an empty
--- string, or is it null? This makes that distinction visible.
+-- By default, NULL displays as an empty space. 
+-- Is it actually an empty string, or is it null? 
+-- This makes that distinction visible displaying [NULL] instead
 \pset null '[NULL]'
 -- Use table format (with headers across the top) by default, but switch to
 -- expanded table format when there's a lot of data, which makes it much
@@ -78,4 +86,3 @@ Add to your <code> ~/.psqlrc </code> file
 -- typing them in lower case.
 \set COMP_KEYWORD_CASE upper
 </pre>
-
