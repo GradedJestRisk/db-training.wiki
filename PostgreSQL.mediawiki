@@ -1,4 +1,34 @@
 =Install=
+==Linux==
+Overview (from [https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-16-04 there]):
+* install it using package manager (with aptitude: <code> sudo apt-get install postgresql postgresql-contrib </code>
+* check postgreSQL is started by opening prompt <code> sudo -u postgres psql </code>, leave by <code> \q </code>
+* create an linux user account <code> sudo adduser <OS_USER_NAME> </code>
+* create a role <code> sudo -u postgres createuser --interactive </code>, supplying the newly created linux user account ( <POSTGRESQL_ROLE_NAME> = <OS_USER_NAME>)
+* create a database <code> sudo -u postgres createdb <DB_NAME> </code>
+* connect to database <code> sudo -u <ROLE_NAME> -d <DB_NAME> </code>
+* check the connection <code> \conninfo </code>
+* create a table (see below)
+* insert some data (see below)
+* query it <code> SELECT * FROM playground;</code>
+
+
+Sample table creation statement
+<quote>
+CREATE TABLE playground (
+    equip_id serial PRIMARY KEY,
+    type varchar (50) NOT NULL,
+    color varchar (25) NOT NULL,
+    location varchar(25) check (location in ('north', 'south', 'west', 'east', 'northeast', 'southeast', 'southwest', 'northwest')),
+    install_date date
+);
+</quote>
+
+Sample table data
+<quote>
+INSERT INTO playground (type, color, location, install_date) VALUES ('slide', 'blue', 'south', '2014-04-28');
+INSERT INTO playground (type, color, location, install_date) VALUES ('swing', 'yellow', 'northwest', '2010-08-16');
+</quote>
 ==Windows==
 Overview:
 * create a user named <code>postgres</code>, add it to Administrator group;
