@@ -102,3 +102,19 @@ Get a nice command prompt [https://robots.thoughtbot.com/improving-the-command-l
 =Privilege=
 Overview:
 * change user password: <code> \password </code>
+
+=Backup=
+==Old-school : backup PG files ==
+(Here, data does NOT limit to table data, but also indexes, roles, code and include all cluster's database)
+Steps:
+* in pg_cli, get directory <code> SHOW data_directory; </code>
+* stop pg  <code> sudo systemctl stop postgresql </code>
+* check it's stopped  <code> sudo systemctl status postgresql </code>, should give <code> (..) Stopped PostgreSQL RDBMS. </code>
+* backup the directory
+* start pg  <code> sudo systemctl start postgresql </code>
+* check it's started  <code> sudo systemctl status postgresql </code>, should give <code> (..) Started PostgreSQL RDBMS. </code>
+
+
+
+
+
