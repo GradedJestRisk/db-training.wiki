@@ -1,2 +1,3 @@
 =PgAdmin=
-==setup==
+==Setup==
+Create connection. If you've got an error message, after double-checking what you typed, make you enables access from outside in pg. 
