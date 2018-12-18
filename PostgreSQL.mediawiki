@@ -35,6 +35,18 @@ Sample table data
 INSERT INTO playground (type, color, location, install_date) VALUES ('slide', 'blue', 'south', '2014-04-28');
 INSERT INTO playground (type, color, location, install_date) VALUES ('swing', 'yellow', 'northwest', '2010-08-16');
 </pre>
+
+Additionally, enable access from outside:
+* locate your authentication file <code> sudo find /etc/postgresql -name "pg_hba.conf" </code>
+* <code> sudo vi <PATH_TO_PG-HBA>/pg_hba.conf </code>
+* locate block
+<pre>
+# Database administrative login by Unix domain socket
+local   all             postgres                                peer
+</pre>
+* change <code> peer </code> to <code> md5 </code>
+* reload pg service <code> sudo /etc/init.d/postgresql reload </code>
+
 ==Windows==
 Overview:
 * create a user named <code>postgres</code>, add it to Administrator group;
@@ -86,3 +98,7 @@ Get a nice command prompt [https://robots.thoughtbot.com/improving-the-command-l
 -- typing them in lower case.
 \set COMP_KEYWORD_CASE upper
 </pre>
+
+=Privilege=
+Overview:
+* change user password: <code> \password </code>
