@@ -6,12 +6,13 @@ Overview
 <code> docker pull rafaelri/docker-oracle-xe-11g </code>
 
 == run ==
+
 Run exposing ports 8080 and 1521 and with /var/lib/oracle volume for storing data:
-<code> docker run -d -v /home/myuser/oracle:/var/lib/oracle -p 8081:8080 -p 49161:1521 rafaelri/oracle-xe-11g </code>
-or
+* <code> docker run -d -v /home/myuser/oracle:/var/lib/oracle -p 8081:8080 -p 49161:1521 rafaelri/oracle-xe-11g </code>
+* or
 <code> docker run -d -v /home/myuser/oracle:/var/lib/oracle -p 8081:8080 -p 49161:1521 14fd3d0c8cfb </code>
 
-Check with <code> docker logs <CONTAINER_ID> >/code>, you''l get
+Check with <code> docker logs <CONTAINER_ID> </code>, you''l get
 <pre>
 Starting Oracle
 Starting Oracle Net Listener.
@@ -25,13 +26,8 @@ Listening on: (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=9dcc12f6d975)(PORT=1521)
 
 </pre>
 
-== connect ==
-=== in container ===
-overview:
-*<code> docker exec -it <CONTAINER_ID> bash </code>
-*<code> /u01/app/oracle/product/11.2.0/xe/bin/sqlplus system/manager@xe </code>
+== config ==
 
-== outside container ===
 Overview:
 *hostname: localhost
 *port: 49161
@@ -40,9 +36,16 @@ Overview:
 *password: $ORACLE_PASSWORD
 
 Environment variable for replacing system password (defaults to manager):
-
-ORACLE_PASSWORD
+*ORACLE_PASSWORD
 
 Volumes for storing persistent data
+*/var/lib/oracle
 
-/var/lib/oracle
+== connect ==
+
+=== in container ===
+overview:
+*<code> docker exec -it <CONTAINER_ID> bash </code>
+*<code> /u01/app/oracle/product/11.2.0/xe/bin/sqlplus system/manager@xe </code>
+
+=== outside container ===
