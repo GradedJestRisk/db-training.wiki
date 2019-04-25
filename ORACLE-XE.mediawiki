@@ -45,7 +45,10 @@ Volumes for storing persistent data
 
 === in container ===
 overview:
-*<code> docker exec -it <CONTAINER_ID> bash </code>
-*<code> /u01/app/oracle/product/11.2.0/xe/bin/sqlplus system/manager@xe </code>
+* log in the container <code> docker exec -it <CONTAINER_ID> bash </code>
+* set path <code> export PATH=$PATH:~/u01/app/oracle/product/11.2.0/xe/bin </code>
+* check listener <code> /lsnrctl </code>
+* check listener in on <code> /u01/app/oracle/product/11.2.0/xe/bin/tnsping xe </code>
+* connect to db <code> /u01/app/oracle/product/11.2.0/xe/bin/sqlplus system/manager@xe </code>
 
 === outside container ===
