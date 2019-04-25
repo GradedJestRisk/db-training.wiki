@@ -4,6 +4,7 @@
 Overview
 == Install ==
 <code> docker pull rafaelri/docker-oracle-xe-11g </code>
+Add this to listener.ora <code> SUBSCRIBE_FOR_NODE_DOWN_EVENT_LISTENER=OFF </code>
 
 == run ==
 
