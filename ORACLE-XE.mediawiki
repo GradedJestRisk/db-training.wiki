@@ -47,9 +47,42 @@ Volumes for storing persistent data
 === in container ===
 overview:
 * log in the container <code> docker exec -it <CONTAINER_ID> bash </code>
-* set path <code> export PATH=$PATH:~/u01/app/oracle/product/11.2.0/xe/bin </code>
-* check listener <code> /lsnrctl </code>
-* check listener in on <code> /u01/app/oracle/product/11.2.0/xe/bin/tnsping xe </code>
-* connect to db <code> /u01/app/oracle/product/11.2.0/xe/bin/sqlplus system/manager@xe </code>
 
 === outside container ===
+
+= Manage it ! =
+
+overview:
+* set path <code> export PATH=$PATH:/u01/app/oracle/product/11.2.0/xe/bin </code>
+* check listener <code> lsnrctl status LISTENER </code>, got <code> Service "XE" has 1 instance(s).
+  Instance "XE", status BLOCKED, has 1 handler(s) for this service...
+ </code>
+* check listener in on <code> tnsping xe </code>, got <code> Attempting to contact (DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = de1c58518b05)(PORT = 1521)) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = XE)))
+OK (0 msec) </code>
+* connect to db <code> sqlplus system/manager@xe </code>
+
+= DB =
+
+== stop ==
+overview:
+* connect as oracle <code> SHUTDOWN IMMEDIATE </code>
+Got 
+<pre>
+ORA-01507: database not mounted
+ORACLE instance shut down.
+</pre>
+
+== Start  ==
+overview:
+* connect as oracle <code>su oracle </code>
+* set path <code> export PATH=$PATH:/u01/app/oracle/product/11.2.0/xe/bin </code>
+* connect trough sqlplus <code>  sqlplus /AS SYSDBA </code>
+* connect as oracle <code>STARTUP </code>
+
+Got 
+<pre>
+ORA-01507: database not mounted
+ORACLE instance shut down.
+</pre>
+
+== Listener ==
