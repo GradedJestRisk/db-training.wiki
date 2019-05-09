@@ -1,5 +1,5 @@
 
-=PLSQL=
+[https://sheikyerbouti.developpez.com/pl_sql/ An excellent guide (alas, in French)]
 
 ==Name resolution==
 
