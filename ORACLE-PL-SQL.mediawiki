@@ -11,8 +11,11 @@ Beware of shadowing:
 [ https://docs.oracle.com/database/121/LNPLS/nameresolution.htm#LNPLS2154   Full rules]
 
 == Containers==
+=== Nested /Inner ====
 [https://asktom.oracle.com/pls/apex/asktom.search?tag=advantage-of-procedure-within-a-procedure Inner component]
-Beware: they can't be used in SQL 
+Beware: 
+* child has access to parent variables without passing them as parameter (side-effect risk)
+* they can't be used in SQL 
 
 ==Execution privilege==
 All executable PL/SQL objects (function and procedures):
