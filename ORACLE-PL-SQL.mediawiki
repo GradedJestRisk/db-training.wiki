@@ -10,6 +10,10 @@ Beware of shadowing:
 [ https://asktom.oracle.com/pls/apex/asktom.search?tag=plsql-variable-scope Named blocks case]
 [ https://docs.oracle.com/database/121/LNPLS/nameresolution.htm#LNPLS2154   Full rules]
 
+== Containers==
+[https://asktom.oracle.com/pls/apex/asktom.search?tag=advantage-of-procedure-within-a-procedure Inner component]
+Beware: they can't be used in SQL 
+
 ==Execution privilege==
 All executable PL/SQL objects (function and procedures):
 * inherit the executing user role for standard objects;
