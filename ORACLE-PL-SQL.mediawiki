@@ -3,15 +3,16 @@
 
 ==Name resolution==
 
-Beware of shadowing:
-*column name and variable: "if a SQL statement references a name that belongs to both a column and either a local variable or formal parameter, then the column name takes precedence";
+Beware of shadowing between:
+* SQL column name and PL variable: "if a SQL statement references a name that belongs to both a column and either a local variable or formal parameter, then the column name takes precedence";
+*
 
 
 [ https://asktom.oracle.com/pls/apex/asktom.search?tag=plsql-variable-scope Named blocks case]
 [ https://docs.oracle.com/database/121/LNPLS/nameresolution.htm#LNPLS2154   Full rules]
 
 == Containers==
-=== Nested /Inner ====
+=== Nested /Inner ===
 [https://asktom.oracle.com/pls/apex/asktom.search?tag=advantage-of-procedure-within-a-procedure Inner component]
 Beware: 
 * child has access to parent variables without passing them as parameter (side-effect risk)
