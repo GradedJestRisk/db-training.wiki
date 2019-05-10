@@ -1,5 +1,8 @@
+== To staart ==
 
-[https://sheikyerbouti.developpez.com/pl_sql/ An excellent guide (alas, in French)]
+First step
+* have a look on some reference [https://sheikyerbouti.developpez.com/pl_sql/ An excellent guide (alas, in French)]
+* be aware that PL/SQL being procedural does NOT trying to write [ https://en.wikipedia.org/wiki/Software_craftsmanship clean code], see [http://www6.uniovi.es/oracle/sftop20.pdf  samples from Steve Feuerstein]
 
 ==Name resolution==
 
