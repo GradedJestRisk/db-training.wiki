@@ -1,4 +1,4 @@
-== To staart ==
+== To start ==
 
 First step
 * have a look on some reference [https://sheikyerbouti.developpez.com/pl_sql/ An excellent guide (alas, in French)]
@@ -9,8 +9,6 @@ First step
 Beware of shadowing between:
 * SQL column name and PL variable: "if a SQL statement references a name that belongs to both a column and either a local variable or formal parameter, then the column name takes precedence";
 *
-
-
 [ https://asktom.oracle.com/pls/apex/asktom.search?tag=plsql-variable-scope Named blocks case]
 [ https://docs.oracle.com/database/121/LNPLS/nameresolution.htm#LNPLS2154   Full rules]
 
@@ -21,7 +19,7 @@ Beware:
 * child has access to parent variables without passing them as parameter (side-effect risk)
 * they can't be used in SQL 
 
-==Execution privilege==
+== Execution privilege ==
 All executable PL/SQL objects (function and procedures):
 * inherit the executing user role for standard objects;
 * does not inherit the executing user role for system objects (eg. dba_tables).
@@ -36,6 +34,10 @@ Invoker's right is used to make the same object executable by different users:
 * table resolution is done at run time (using the identity of the person running the object).
 
 [https://docs.oracle.com/database/121/LNPLS/subprograms.htm#LNPLS00809 Full rules]
+== Types ==
+=== Primitive ===
+To handle signed integer, use PLS_INTEGER 
+
 ==Compile==
 Compiler optimize PL/SQL statements by default. This may rewrite the code (and then make [https://jonathanlewis.wordpress.com/2014/11/28/line-numbers/ some backtrace wrong]).<br/>
 This should be disabled for debugging, therefore debugging can be perceived as adding some overhead.
@@ -48,7 +50,7 @@ Optimization has levels:
 
 To change it for diagnostic/debugging purpose : <code> ALTER SESSION SET PLSQL_OPTIMIZE_LEVEL = <LEVEL>; </code><br/>
 [http://www.oracle-developer.net/display.php?id=314 More on this]
-==Exception==
+== Exception ==
 dbms_utility.format_error_stack does not show the full error stack with line numbers; SQLERRM acts in the same manner.<br/>
 Use <code> dbms_utility.format_error_backtrace(); </code><br/>
 But the trace is related to the last RAISE in one's session, so take one of the following two approaches: 
