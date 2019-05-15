@@ -62,7 +62,11 @@ Manual handling:
 * get line number <code> dbms_output.put_line( 'this is line ' || $$PLSQL_LINE || ' of plsql unit ' || $$PLSQL_UNIT ); </code>;
 * get error code <code> SQLCODE, SQLERRM </code>.
 
-==Collections==
+== Records ==
+Records are collections of table-based types.
+[https://blogs.oracle.com/oraclemagazine/working-with-records Quick overview]
+
+== Collections ==
 Iterating on data (usually trough a cursor) involve MANY context switches between PL and SQL, and that reduce performance. To avoid this, use BULK COLLECT to read data and FORALL to modify data. [https://blogs.oracle.com/oraclemagazine/bulk-processing-with-bulk-collect-and-forall Steve Feuerstein]
 ===BULK COLLECT===
 Optimize performance for SQL actions based on collections (from database).
