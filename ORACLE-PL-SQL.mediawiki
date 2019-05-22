@@ -56,7 +56,7 @@ Use <code> dbms_utility.format_error_backtrace(); </code><br/>
 But the trace is related to the last RAISE in one's session, so take one of the following two approaches: 
 * call the backtrace function in the exception section of the block in which the error was raised. This way you have (and can log) that critical line number, even if the exception is re-raised further up in the stack.
 * avoid exception handlers in intermediate programs in your stack, and call the backtrace function in the exception section of the outermost program in your stack.
-[https://www.oracle.com/technetwork/testcontent/o25plsql-093886.html More on this]
+[https://blogs.oracle.com/oraclemagazine/tracing-linesl More on this]
 
 Manual handling:
 * get line number <code> dbms_output.put_line( 'this is line ' || $$PLSQL_LINE || ' of plsql unit ' || $$PLSQL_UNIT ); </code>;
