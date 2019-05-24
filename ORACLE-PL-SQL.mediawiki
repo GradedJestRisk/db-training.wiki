@@ -51,16 +51,28 @@ Optimization has levels:
 To change it for diagnostic/debugging purpose : <code> ALTER SESSION SET PLSQL_OPTIMIZE_LEVEL = <LEVEL>; </code><br/>
 [http://www.oracle-developer.net/display.php?id=314 More on this]
 == Exception ==
-dbms_utility.format_error_stack does not show the full error stack with line numbers; SQLERRM acts in the same manner.<br/>
-Use <code> dbms_utility.format_error_backtrace(); </code><br/>
-But the trace is related to the last RAISE in one's session, so take one of the following two approaches: 
-* call the backtrace function in the exception section of the block in which the error was raised. This way you have (and can log) that critical line number, even if the exception is re-raised further up in the stack.
-* avoid exception handlers in intermediate programs in your stack, and call the backtrace function in the exception section of the outermost program in your stack.
-[https://blogs.oracle.com/oraclemagazine/tracing-linesl More on this]
 
-Manual handling:
-* get line number <code> dbms_output.put_line( 'this is line ' || $$PLSQL_LINE || ' of plsql unit ' || $$PLSQL_UNIT ); </code>;
-* get error code <code> SQLCODE, SQLERRM </code>.
+=== Manual handling ===
+Log details:
+* context: use  $$PLSQL_LINE ($$PLSQL_UNIT only works with stand-alone component, NOT with packages) 
+<code> dbms_output.put_line( 'this is line ' || $$PLSQL_LINE || ' of plsql unit ' || $$PLSQL_UNIT ); </code>;
+* error: error message <code> SQLERRM </code>.
+
+=== Clean one ===
+The best way is to :
+* put less exception-handling code;
+* while getting  the more detais.
+
+dbms_utility.format_error_stack does not show the full error stack with line numbers; SQLERRM acts in the same manner. Consider using <code> dbms_utility.format_error_backtrace(); </code>
+<br/>
+
+==== dbms_utility.format_error_backtrace ====
+Note the backtrace go back only to the last RAISE in one's session, so take one of the following two approaches: 
+* call it in the base component: call the backtrace function in the exception section of the block in which the error was raised. This way you have (and can log) that critical line number, even if the exception is re-raised further up in the stack.
+* call it from top component only: include no exception handlers in intermediate programs in your stack, and call the backtrace function in the exception section of the outermost program in your stack.
+<br/>
+
+[https://blogs.oracle.com/oraclemagazine/tracing-linesl More on this]
 
 == Records ==
 Records are collections of table-based types.
@@ -68,6 +80,7 @@ Records are collections of table-based types.
 
 == Collections ==
 Iterating on data (usually trough a cursor) involve MANY context switches between PL and SQL, and that reduce performance. To avoid this, use BULK COLLECT to read data and FORALL to modify data. [https://blogs.oracle.com/oraclemagazine/bulk-processing-with-bulk-collect-and-forall Steve Feuerstein]
+
 ===BULK COLLECT===
 Optimize performance for SQL actions based on collections (from database).
 <pre>
@@ -99,10 +112,31 @@ Show pending (uncomitted) transactions
 Bind variables are not allowed with DDL, will give [https://stackoverflow.com/questions/25489002/why-cannot-i-use-bind-variables-in-ddl-scl-statements-in-dynamic-sql  00903 - invalid table name]
 
 ==Optimizing==
-===profiler===
+
+=== profiler ===
 [https://oracle-base.com/articles/9i/dbms_profiler DBMS profiler]
-===hierchical profiler====
+
+=== hierchical profiler ===
 [https://github.com/noradle/noradle-oracle-server/blob/master/dbmshptab.sql Table creation]
 
 == Misc ==
-[http://www.vldb.org/pvldb/vol6/p1214-grust.pdf Functional programming]
+
+=== Run-time reflection ===
+==== Currently executing code====
+You can get some data about current executing unit with <code> $$PLSQL_UNIT, $$PLSQL_LINE </code>.
+$$PLSQL_UNIT give you the name of the stand-alone component (function, procedure) currently executing.
+In function, procedure within, it would give you the package name.
+
+<code> dbms_output.put_line( 'this is line ' || $$PLSQL_LINE || ' of plsql unit ' || $$PLSQL_UNIT ); </code>;
+
+Starting with oracle 12, you can get this info using some function (which?).
+
+==== Call stack====
+<code> owa_util.who_called_me </code> will tell you which component called the currently executing component.
+Beware it suffers from same limitation of $$PLSQL_UNIT.
+<br/>
+<code> dbms_utility.format_call_stack</code>gives you the full call stack, [https://asktom.oracle.com/Misc/12c-utlcallstack.html more details here].
+ 
+
+=== Functional programming===
+[http://www.vldb.org/pvldb/vol6/p1214-grust.pdf Paper]
