@@ -52,6 +52,14 @@ To change it for diagnostic/debugging purpose : <code> ALTER SESSION SET PLSQL_O
 [http://www.oracle-developer.net/display.php?id=314 More on this]
 == Exception ==
 
+=== OUT Parameter feeding===
+If an exception is raised, OUT parameters are not assigned. If you want to return the execution status or error message throught these paramaters, you''ll not achieve your goal unless you use <code> NOCOPY </code> in parameter definition, ex <code> p_error_message OUT NOCOPY VARCHAR2 </code>
+
+<pre>
+prc_exception_without_nocopy - l_error_message:
+prc_exception_with_nocopy - l_error_message: ORA-01403: no data found
+</pre>
+
 === Manual handling ===
 Log details:
 * context: use  $$PLSQL_LINE ($$PLSQL_UNIT only works with stand-alone component, NOT with packages) 
@@ -108,6 +116,7 @@ Show pending (uncomitted) transactions
 <code> SELECT * FROM V$TRANSACTION WHERE STATUS='ACTIVE'; </code>
 
 ==Dynamic SQL==
+
 ===Bind===
 Bind variables are not allowed with DDL, will give [https://stackoverflow.com/questions/25489002/why-cannot-i-use-bind-variables-in-ddl-scl-statements-in-dynamic-sql  00903 - invalid table name]
 
