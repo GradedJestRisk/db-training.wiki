@@ -53,7 +53,7 @@ To change it for diagnostic/debugging purpose : <code> ALTER SESSION SET PLSQL_O
 == Exception ==
 
 === OUT Parameter feeding===
-If an exception is raised, OUT parameters are not assigned. If you want to return the execution status or error message throught these paramaters, you''ll not achieve your goal unless you use <code> NOCOPY </code> in parameter definition, ex <code> p_error_message OUT NOCOPY VARCHAR2 </code>
+If an exception is raised, OUT parameters are not assigned. If you want to return the execution status or error message throught these paramaters, you'll not achieve your goal unless you use <code> NOCOPY </code> in parameter definition, ex <code> p_error_message OUT NOCOPY VARCHAR2 </code>. [https://stackoverflow.com/questions/13194907/can-out-parameter-values-still-be-written-even-if-a-pl-sql-procedure-raises-an-e More on this here]
 
 <pre>
 prc_exception_without_nocopy - l_error_message:
