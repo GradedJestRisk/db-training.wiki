@@ -125,15 +125,17 @@ Result is a duplicate on columns in ON clause.<br/>
 Beware not to generate doubloons in source table, as they will be inserted "as-is" in the target. <br/>
 In short, the WHEN NOT MATCHED clause is evaluated for all rows before any INSERT takes places.
 
+=== Deal with errors===
+Several ways:
+* [ https://www.oratable.com/forall-insert-exception-handling-bulk-dml/ Log exception in cursor (SAVE EXCEPTION clause +sql%bulk_exception pseudo-array)]
+* [https://oracle-base.com/articles/10g/dml-error-logging-10gr2 Log record in table (LOG ERRORS INTO)]
+
 ==COMMIT==
 Too much COMMIT = More I/O = Slower
 Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
 [https://asktom.oracle.com/pls/asktom/f?p=100:11:0::::P11_QUESTION_ID:4951966319022 COMMIT rate]
 
-=== Deal with errors===
-Several ways:
-* [ https://www.oratable.com/forall-insert-exception-handling-bulk-dml/ Log exception in cursor (SAVE EXCEPTION clause +sql%bulk_exception pseudo-array)]
-* [https://oracle-base.com/articles/10g/dml-error-logging-10gr2 Log record in table (LOG ERRORS INTO)]
+
 
 ==NOLOGGING==
 NOLOGGING disable writing in the redo log. <br/>
