@@ -130,6 +130,11 @@ Too much COMMIT = More I/O = Slower
 Too few COMMIT = ORA-1555 SNAPSHOT TOO OLD (or other ROLLBACK segment issues)
 [https://asktom.oracle.com/pls/asktom/f?p=100:11:0::::P11_QUESTION_ID:4951966319022 COMMIT rate]
 
+=== Deal with errors===
+Several ways:
+* [ https://www.oratable.com/forall-insert-exception-handling-bulk-dml/ Log exception in cursor (SAVE EXCEPTION clause +sql%bulk_exception pseudo-array)]
+* [https://oracle-base.com/articles/10g/dml-error-logging-10gr2 Log record in table (LOG ERRORS INTO)]
+
 ==NOLOGGING==
 NOLOGGING disable writing in the redo log. <br/>
 It speeds up performance but disable the option of using ROLLBACK after an INSERT.<br/>
