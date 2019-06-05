@@ -22,7 +22,6 @@ set sqlprompt '&_user.@&_connect_identifier.> '
 
 = HelloWorld =
 
-SQLplus script
 <pre>
 /* Display results page by page */
 SET NEWPAGE 0
