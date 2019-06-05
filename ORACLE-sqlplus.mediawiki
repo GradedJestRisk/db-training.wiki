@@ -1,3 +1,9 @@
+= Basics= 
+sqlplus :
+* keywords are case_insentive
+* there is no statement delimiter (;)
+
+
 = Connexion preferences =
 Stored in login.sql, located in $ORACLE_HOME/sqlplus/admin.
 <pre>
@@ -75,11 +81,13 @@ Overview:
 * show value of a parameter: SHOW <PARAMETER>
 
 = Enable terminal output = 
+
 <pre>
-SET SERVEROUTPUT ON;
-SET FEED OFF; 
-SET TERMOUT ON;
+SET SERVEROUTPUT ON
+SET SERVEROUTPUT ON SIZE 1000000
+SET TERMOUT ON
 </pre>
+
 Allow blank lines in DML
 <code>SET SQLBLANKLINES ON </code>
 
