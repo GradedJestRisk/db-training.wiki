@@ -1,7 +1,4 @@
-
-=SQLPLUS=
-
-==Connexion preferences==
+= Connexion preferences =
 Stored in login.sql, located in $ORACLE_HOME/sqlplus/admin.
 <pre>
 define _editor=vi
@@ -14,7 +11,7 @@ column plan_plus_exp format a80
 set sqlprompt '&_user.@&_connect_identifier.> '
 </pre>
 
-==HelloWorld==
+= HelloWorld =
 
 Bash script
 <pre>
@@ -60,7 +57,8 @@ END;
 EXIT
 
 </pre>
-==Connection==
+
+= Connection=
 Overview:
 * to a schema: CONNECT <USER>/<PASSWORD>
 * to an OS-based user: CONNECT /
@@ -71,11 +69,12 @@ sqlplus / AS sysdba
 + identify as SYSTEM
 </pre>
 
-Parameters:
+= Parameters=
+Overview:
 * set value : SET <PARAMETER>=<VALUE>
 * show value of a parameter: SHOW <PARAMETER>
 
-Enable terminal output
+= Enable terminal output = 
 <pre>
 SET SERVEROUTPUT ON;
 SET FEED OFF; 
@@ -84,7 +83,7 @@ SET TERMOUT ON;
 Allow blank lines in DML
 <code>SET SQLBLANKLINES ON </code>
 
-==Transaction==
+= Transaction = 
 At each statement (SQL or PL block):
 * [default] COMMIT manually <code> SET AUTOCOMMIT OFF </code> 
 * COMMIT at each statement <code> SET AUTOCOMMIT ON </code> 
