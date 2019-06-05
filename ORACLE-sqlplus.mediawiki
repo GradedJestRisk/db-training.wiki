@@ -2,10 +2,13 @@
 sqlplus :
 * keywords are case_insentive
 * there is no statement delimiter (;)
+* call from OS: <code> sqlplus <USER> @<SQL_SCRIPT_DIR>/<SQL_SCRIPT_NAME> 2>&1 >> <LOG_FILE> </code>
 
 
 = Connexion preferences =
+
 Stored in login.sql, located in $ORACLE_HOME/sqlplus/admin.
+
 <pre>
 define _editor=vi
 set serveroutput on size 1000000
@@ -18,11 +21,6 @@ set sqlprompt '&_user.@&_connect_identifier.> '
 </pre>
 
 = HelloWorld =
-
-Bash script
-<pre>
-sqlplus <USER> @<SQL_SCRIPT_DIR>/<SQL_SCRIPT_NAME> 2>&1 >> <LOG_FILE>
-</pre>
 
 SQLplus script
 <pre>
