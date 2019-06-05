@@ -50,6 +50,14 @@ Optimization has levels:
 
 To change it for diagnostic/debugging purpose : <code> ALTER SESSION SET PLSQL_OPTIMIZE_LEVEL = <LEVEL>; </code><br/>
 [http://www.oracle-developer.net/display.php?id=314 More on this]
+
+
+== write to fs ==
+=== console ===
+Easiest way is <code> dbms_output.put_line('Hello, world !'); </code>, but remnid to activate output before:
+* in you IDE
+* [https://github.com/GradedJestRisk/db-training/wiki/ORACLE-sqlplus#Enable_terminal_output in sqlplus ]
+
 == Exception ==
 
 === OUT Parameter feeding===
