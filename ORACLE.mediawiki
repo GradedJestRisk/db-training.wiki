@@ -4,7 +4,7 @@ Instance
 Schema
 User
 
-==Versions==
+== Versions ==
 Overview:
 * 2  (1979): First on market
 * 6  (1988): PL/SQL, row-level locking
@@ -16,8 +16,15 @@ Overview:
 * 12 (2013):
 * 18 (2018):
 
+== Sample database ==
+[https://blogs.oracle.com/opal/a-personal-victory:-oracle-database-sample-schemas-are-on-github Story]
 
-==Install thick client==
+List:
+* [ https://github.com/oracle/dotnet-db-samples/blob/master/schemas/scott.sql  | Scott HR]
+* [ https://github.com/oracle/db-sample-schemas | comprehensive list]
+
+
+== Install thick client ==
 Download thick client from [http://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html OTN (look for DB client, latest release)]
 Install thick client (2GB), using administrator option.
 Check settings in registry: HKEY_LOCAL_MACHINE\SOFTWARE\Oracle\KEY_OraClient<VERSION>, especially:
@@ -29,7 +36,7 @@ Give debug rights
 <code> grant DEBUG CONNECT SESSION to <USERNAME> </code>
 
 
-==Optimizing==
+== Optimizing ==
 
 === Method ===
 Tools:
