@@ -1,5 +1,10 @@
+= Types =
 
-=Vendor specific SQL=
+== Boolean ==
+Use a char(1) inforced with a check 
+[https://asktom.oracle.com/pls/asktom/f?p=100:11:0::::P11_QUESTION_ID:6263249199595 | More on this]
+
+= Vendor specific SQL =
 ==hints==
 Handful:
 * FIRST_ROWS
