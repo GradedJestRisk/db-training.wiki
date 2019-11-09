@@ -41,6 +41,26 @@ Steps:
 
 
 == Container ==
+=== Install / Start ===
+Steps:
+* connect registry <code> docker login </code>
+* pull image <code> docker pull mysql/mysql-server </code>
+* start a MySQL server <code> docker run --name=mysql_container -d mysql/mysql-server </code>
+* wait until status turns to (healthy) <code> docker ps </code>
+
+=== Connect ===
+
+==== MySQL prompt from inside ====
+Steps:
+* get the mysql root user's password  <code> docker logs mysql 2>&1 | grep GENERATED </code>, eg <code> [Entrypoint] GENERATED ROOT PASSWORD: uB#ylOzF0J0DXowIh*@mYMenUR </code>
+* connect to prompt as root <code> docker exec -it mysql_container mysql -uroot -p </code>
+* change root's password <code> ALTER USER 'root'@'localhost' IDENTIFIED BY '<PASSWORD>'; </code>
+* once done, exit (one time)
+ 
+==== bash ====
+<code> docker exec -it mysql_container bash </code>
+
+
 
 = Connect =
 
