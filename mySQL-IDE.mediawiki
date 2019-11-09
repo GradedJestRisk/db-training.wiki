@@ -1,2 +1,5 @@
 = Workbench =
 Install: <code> sudo apt-get install mysql-workbench </code>
+
+= SQL Developer = 
+[https://stackoverflow.com/questions/89696/how-do-you-connect-to-a-mysql-database-using-oracle-sql-developer See here]
