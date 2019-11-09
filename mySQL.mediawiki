@@ -1,0 +1,70 @@
+= General =
+[https://devhints.io/mysql Cheatsheet]
+
+= Install =
+
+== As-Is ==
+[https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04 All details here]
+Steps:
+* install server using apt <code> sudo apt install mysql-server </code>
+* secure installation <code> sudo mysql_secure_installation </code> 
+** activate Validate password plugin with Strong level
+** enter root password
+** remove anonymous users, remote root login
+* initialize data directory <code> mysqld --initialize </code>
+* check if mysql service is started <code> systemctl status mysql.service </code>
+* check connection <code> sudo mysqladmin -p -u root version </code>
+* create administrator 
+** create user : <code> CREATE USER '<USER_NAME>'@'localhost' IDENTIFIED BY '<USER_PASSWORD>'; </code>
+** grant all privileges: <code> GRANT ALL PRIVILEGES ON *.* TO '<USER_NAME>'@'localhost' WITH GRANT OPTION; </code>
+** exit MySQL CLI <code> exit </code>
+* disable autocommit
+** check if enabled <code> SELECT @@autocommit. </code>
+** locate all config files location <code> mysqladmin --help </code>
+** create user-based config file <code> ~/.my.cnf </code>
+** add service section <code> echo '[mysqld]' >> ~/.my.cnf </code>
+** add disable autocommit option <code> echo 'init_connect='SET autocommit=0'' >> ~/.my.cnf </code>
+** check content <code> head ~/.my.cnf </code>
+** restart service <code> service mysql restart </code>
+* login 
+* perform usual actions on a sample database
+** create a database  <code> CREATE DATABASE test_db; </code>
+** enter database <code> use test_db </code>
+** create a table  <code> CREATE TABLE foo (foo_id TINYINT, foo_name TEXT, PRIMARY KEY(foo_id) ); </code>
+** turn off autocommit <code> SET autocommit = 0; </code>
+** insert data <code> INSERT INTO foo (foo_id, foo_name) VALUES (0, 'foo' ); INSERT INTO foo (foo_id, foo_name) VALUES (1, 'bar' ); </code>
+** commit <code> COMMIT; </code>
+** query data: <code> SELECT * FROM foo; </code>
+** delete data: <code> DELETE FROM foo WHERE foo_id = 0; </code>
+** drop table <code> DROP TABLE foo; </code>
+** drop database <code> DROP DATABASE test_db; </code>
+
+
+== Container ==
+
+= Connect =
+
+== Root ==
+Simple: <code> sudo mysql </code>
+
+== User ==
+Is MySQL username is the same as OS username ?
+** yes: <code> mysql -p </code>
+** no:  <code> mysql -u <USER_NAME> -p </code>
+
+
+= User =
+Create:
+* <code> CREATE USER '<USER_NAME>'@'localhost' IDENTIFIED BY '<USER_PASSWORD>'; </code>
+
+
+
+= Data management =
+
+== Export ==
+Use >
+<code>  mysqldump -u <USER_NAME> -p <DATABASE_NAME> > <FILE_NAME> </code>
+
+== Import ==
+Use <
+<code>  mysql -u <USER_NAME> -p <DATABASE_NAME> < <FILE_NAME> </code>
