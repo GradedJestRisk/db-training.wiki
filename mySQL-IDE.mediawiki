@@ -1,0 +1,2 @@
+= Workbench =
+Install: <code> sudo apt-get install mysql-workbench </code>
