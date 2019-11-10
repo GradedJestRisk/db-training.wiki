@@ -39,15 +39,59 @@ Steps:
 ** drop table <code> DROP TABLE foo; </code>
 ** drop database <code> DROP DATABASE test_db; </code>
 
+All in
+<p>
+CREATE DATABASE test_db;
+use test_db;
+CREATE TABLE foo (foo_id TINYINT, foo_name TEXT, PRIMARY KEY(foo_id) ); 
+SET autocommit = 0;
+INSERT INTO foo (foo_id, foo_name) VALUES (0, 'foo' ); 
+INSERT INTO foo (foo_id, foo_name) VALUES (1, 'bar' );
+COMMIT;
+</p>
+
 
 == Container ==
+
 [https://dev.mysql.com/doc/mysql-installation-excerpt/5.5/en/docker-mysql-getting-started.html See here]
+
 === Install / Start ===
+
+==== Brand new in-memory install ====
 Steps:
 * connect registry <code> docker login </code>
 * pull image <code> docker pull mysql/mysql-server </code>
 * start a MySQL server <code> docker run --name=mysql_container -d mysql/mysql-server </code>
 * wait until status turns to (healthy) <code> docker ps </code>
+
+==== Persist data ====
+[https://codeblog.dotsandbrackets.com/persistent-data-docker-volumes/ Details here]
+[https://hub.docker.com/_/mysql And there (DockerHub)]
+
+Warning: Each volume will be around 200 MB !
+
+First run: 
+<pre>
+docker run -d \
+  -e MYSQL_ROOT_PASSWORD=<EXPECTED_PASSWORD> \
+  -v /media/pedro/data/Code/DB/MySQL/docker-data-volume:/var/lib/mysql \
+  --name mysql_container \
+  mysql/mysql-server
+</pre>
+
+Next one: <code> docker start mysql_container </code>
+
+You can remove the container, the data will be there
+<pre>
+docker stop mysql_container
+docker rm mysql_container
+</pre>
+
+To check volume mapping of container <code> docker inspect mysql_container | grep volume </code>
+
+Export
+* all databases (inc. system): <code> docker exec mysql_container sh -c 'exec mysqldump --all-databases -uroot -p<MYSQL_ROOT_PASSWORD>' > <DUMP_FILE_PATH>/<DUMP_FILE_NAME> </code>
+* single database: <code> docker exec mysql_container sh -c 'exec mysqldump --databases <DATABBASE_NAME> -uroot -p<MYSQL_ROOT_PASSWORD>' > <DUMP_FILE_PATH>/<DUMP_FILE_NAME> </code>
 
 === Connect ===
 
@@ -61,7 +105,11 @@ Steps:
 ==== bash ====
 <code> docker exec -it mysql_container bash </code>
 
+==== IDE from outside ====
 
+Steps:
+* get container IP: <code> docker inspect mysql_container </code>
+* get mysql port : <code> docker ps </code>
 
 = Connect =
 
