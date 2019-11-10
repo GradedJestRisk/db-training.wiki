@@ -1,6 +1,11 @@
 = General =
 [https://devhints.io/mysql Cheatsheet]
 
+List:
+* get variable : <code> SHOW VARIABLES LIKE "%version%"; </code>
+* change user's password : <code> ALTER USER '<USER_NAME>'@'localhost' IDENTIFIED BY '<NEW_PASSWORD>'; </code>
+*  : <code> </code>
+
 = Install =
 
 == As-Is ==
@@ -108,7 +113,7 @@ Steps:
 ==== IDE from outside ====
 
 Steps:
-* get container IP: <code> docker inspect mysql_container </code>
+* get container IP: <code> docker inspect mysql_container | grep IPAddress </code>
 * get mysql port : <code> docker ps </code>
 
 = Connect =
