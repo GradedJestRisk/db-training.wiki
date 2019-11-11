@@ -10,6 +10,7 @@ List:
 
 == As-Is ==
 [https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04 All details here]
+
 Steps:
 * install server using apt <code> sudo apt install mysql-server </code>
 * secure installation <code> sudo mysql_secure_installation </code> 
@@ -45,7 +46,7 @@ Steps:
 ** drop database <code> DROP DATABASE test_db; </code>
 
 All in
-<p>
+<pre>
 CREATE DATABASE test_db;
 use test_db;
 CREATE TABLE foo (foo_id TINYINT, foo_name TEXT, PRIMARY KEY(foo_id) ); 
@@ -53,7 +54,7 @@ SET autocommit = 0;
 INSERT INTO foo (foo_id, foo_name) VALUES (0, 'foo' ); 
 INSERT INTO foo (foo_id, foo_name) VALUES (1, 'bar' );
 COMMIT;
-</p>
+</pre>
 
 
 == Container ==
@@ -117,18 +118,19 @@ Steps:
 
 ==== IDE from outside ====
 
-Steps:
+Activate mySQL native authentication:
+<pre>
+ALTER USER '<USER_NAME>'@'%' IDENTIFIED WITH mysql_native_password BY '<PASSWORD>';
+FLUSH PRIVILEGES;
+</pre>
+
+Then:
+* alter authentication policy to native mode WITH mysql_native_password
 * get container IP: <code> docker inspect mysql_container | grep IPAddress </code>
 * get mysql port : <code> docker ps </code>
 
 ==== from node.js ====
 [https://www.w3schools.com/nodejs/nodejs_mysql.asp  See here]
-If you get <code> Client does not support authentication protocol requested by server; consider upgrading MySQL client</code>, activate mySQL native authentication with
-<pre>
-ALTER USER '<USER_NAME>'@'%' IDENTIFIED WITH mysql_native_password BY '<PASSWORD>';
-FLUSH PRIVILEGES;
-</pre>
-[https://github.com/mysqljs/mysql/pull/1962 Definitive fix: PR here]
 
 = Connect =
 
@@ -145,8 +147,6 @@ Is MySQL username is the same as OS username ?
 Create:
 * <code> CREATE USER '<USER_NAME>'@'localhost' IDENTIFIED BY '<USER_PASSWORD>'; </code>
 
-
-
 = Data management =
 
 == Export ==
@@ -156,3 +156,19 @@ Use >
 == Import ==
 Use <
 <code>  mysql -u <USER_NAME> -p <DATABASE_NAME> < <FILE_NAME> </code>
+
+= Client = 
+[https://dev.mysql.com/doc/refman/8.0/en/mysql-command-options.html parameters]
+
+= Sample schema =
+[https://github.com/datacharmer/test_db This]  is the official MySql employee repository:
+* self supporting in [ https://github.com/datacharmer/test_db/blob/master/employees.sql employees schema];
+* contains 300k users, resulting 150 Mbytes;
+* contains tests scripts.
+
+[[https://github.com/datacharmer/test_db/blob/master/images/employees.png | Conceptual model here ]]
+
+Steps:
+* clone repo: <code> git clone https://github.com/datacharmer/test_db sample_employee_dump </code>
+* enter repo: <code> cd sample_employee_dump </code>
+* create schema : <code>   mysql -u<USER_NAME> -p -h<CONTAINER_IP> -t < employees.sql </code> ( < 5 minutes )
