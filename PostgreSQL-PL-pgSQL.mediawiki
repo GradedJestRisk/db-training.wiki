@@ -1,0 +1,9 @@
+= Why ? =
+[https://www.postgresql.org/docs/9.6/plpgsql.html Official docs]
+<blockquote>
+SQL is the language PostgreSQL and most other relational databases use as query language. It's portable and easy to learn. But every SQL statement must be executed individually by the database server.
+
+That means that your client application must send each query to the database server, wait for it to be processed, receive and process the results, do some computation, then send further queries to the server. All this incurs interprocess communication and will also incur network overhead if your client is on a different machine than the database server.
+</blockquote>
+
+[https://www.postgresql.org/docs/10/xfunc-c.html Think about C..]

@@ -1,1 +1,0 @@
-[https://www.postgresql.org/docs/9.6/plpgsql.html Official docs]
