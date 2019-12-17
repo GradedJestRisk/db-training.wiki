@@ -1,3 +1,7 @@
-=PgAdmin=
-==Setup==
+= PgAdmin =
+== Setup ==
 Create connection. If you've got an error message, after double-checking what you typed, make you enables access from outside in pg. 
+
+= OmniDB =
+== PG ==
+[https://omnidb.org/en/documentation-en/13-debug-plpgsql-functions-en Write and debug]
