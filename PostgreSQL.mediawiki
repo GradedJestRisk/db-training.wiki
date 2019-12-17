@@ -49,6 +49,16 @@ Steps:
 * create database: <code> create database sandbox </code>
 * switch to database <code> \connect sandbox </code>
 
+Load a sample database
+* [http://www.postgresqltutorial.com/wp-content/uploads/2019/05/dvdrental.zip get backup]
+* extract it, whould get a .tar file
+* upload backup inside container <code> docker cp ./dvdrental.tar PostgreSQL:/tmp </code>
+* create database dvdrental
+* import backup <code> pg_restore -U postgres -d dvdrental /tmp/dvdrental.tar </code>
+* connect: <code>  docker exec -it --user postgres PostgreSQL psql -d dvdrental </code>
+* list tables <code> \dt </code>
+* check content: <code> SELECT COUNT(*) FROM city;</code>
+
 = CLI =
 
 * connect to database <code> psql -u <ROLE_NAME> -d <DB_NAME> </code>
