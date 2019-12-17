@@ -4,20 +4,60 @@ Note:
 
 A good overview stands [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 here ]
 
-=Install=
-==Linux==
+= Install =
+
+== Standalone == 
+
+=== Linux ===
 Steps (from [https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-16-04 there]):
 * install it using package manager (with aptitude: <code> sudo apt-get install postgresql postgresql-contrib libpq-dev </code>
 * check postgreSQL is started by opening prompt <code> sudo -u postgres psql </code>, leave by <code> \q </code>
 * create an linux user account <code> sudo adduser <OS_USER_NAME> </code>
 * create a role <code> sudo -u postgres createuser --interactive </code>, supplying the newly created linux user account (<code> <POSTGRESQL_ROLE_NAME> = <OS_USER_NAME> </code>)
 * create a database <code> sudo -u postgres createdb <DB_NAME> </code>
+
+Additionally, enable access from outside:
+* locate your authentication file <code> sudo find /etc/postgresql -name "pg_hba.conf" </code>
+* <code> sudo vi <PATH_TO_PG-HBA>/pg_hba.conf </code>
+* locate block
+<pre>
+# Database administrative login by Unix domain socket
+local   all             postgres                                peer
+</pre>
+* change <code> peer </code> to <code> md5 </code>
+* reload pg service <code> sudo /etc/init.d/postgresql reload </code>
+
+== Docker ==
+
+=== Windows ===
+Overview:
+* create a user named <code>postgres</code>, add it to Administrator group;
+* open a windows as postgres user: <code> runas /user:postgres cmd.exe </code>.
+
+Steps:
+* create data container : <code> docker create -v /var/lib/postgresql/data --name PostgreSQLData alpine </code>
+* create executable container : <code> docker run -p 5432:5432 --name PostgreSQL -e POSTGRES_PASSWORD=yourPassword -d --volumes-from PostgreSQLData postgres </code>
+
+[ https://elanderson.net/2018/02/setup-postgresql-on-windows-with-docker/ More on this]
+
+=== Linux  ===
+
+Steps:
+* create data container : <code> docker create -v /var/lib/postgresql/data --name PostgreSQLData alpine </code>
+* create executable container : <code> docker run -p 5432:5432 --name PostgreSQL -e  POSTGRES_PASSWORD=yourPassword -d --volumes-from PostgreSQLData postgres </code>
+* connect to database: <code>  docker exec -it --user postgres <CONTAINER-ID> psql </code>
+* create database: <code> create database sandbox </code>
+* switch to database <code> \connect sandbox </code>
+
+= CLI =
+
 * connect to database <code> psql -u <ROLE_NAME> -d <DB_NAME> </code>
 * check the connection <code> \conninfo </code>
 * write down <code> \? </code> will be your guide, and remind to end every command by semicolon(;)
 * create a table (see below)
 * insert some data (see below)
 * query it <code> SELECT * FROM playground;</code>
+* query it <code> SELECT * FROM playground WHERE color='blue';</code>
 
 Sample table creation statement
 <pre>
@@ -36,29 +76,7 @@ INSERT INTO playground (type, color, location, install_date) VALUES ('slide', 'b
 INSERT INTO playground (type, color, location, install_date) VALUES ('swing', 'yellow', 'northwest', '2010-08-16');
 </pre>
 
-Additionally, enable access from outside:
-* locate your authentication file <code> sudo find /etc/postgresql -name "pg_hba.conf" </code>
-* <code> sudo vi <PATH_TO_PG-HBA>/pg_hba.conf </code>
-* locate block
-<pre>
-# Database administrative login by Unix domain socket
-local   all             postgres                                peer
-</pre>
-* change <code> peer </code> to <code> md5 </code>
-* reload pg service <code> sudo /etc/init.d/postgresql reload </code>
-
-==Windows==
-Overview:
-* create a user named <code>postgres</code>, add it to Administrator group;
-* open a windows as postgres user: <code> runas /user:postgres cmd.exe </code>.
-==Windows, using Docker==
-Steps:
-* create data container : <code> docker create -v /var/lib/postgresql/data --name PostgreSQLData alpine </code>
-* create executable container : <code> docker run -p 5432:5432 --name PostgreSQL -e POSTGRES_PASSWORD=yourPassword -d --volumes-from PostgreSQLData postgres </code>
-
-[ https://elanderson.net/2018/02/setup-postgresql-on-windows-with-docker/ More on this]
-
-=Setup=
+= Setup =
 All settings (otherwise stated), go to your personal settings file <code> ~/.psqlrc </code> 
 == Disable implicit COMMIT ==
 Steps (in bash):
