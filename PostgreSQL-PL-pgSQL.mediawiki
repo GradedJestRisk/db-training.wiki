@@ -7,3 +7,27 @@ That means that your client application must send each query to the database ser
 </blockquote>
 
 [https://www.postgresql.org/docs/10/xfunc-c.html Think about C..]
+
+= Samples =
+
+== Anonymous block ==
+
+=== Hello, world ===
+<pre>
+DO $$ 
+BEGIN    
+   RAISE NOTICE 'Hello, world'
+END $$;
+</pre>
+
+=== Variable ===
+<pre>
+DO $$ 
+<<first_block>>
+DECLARE
+  counter integer := 0;
+BEGIN 
+   counter := counter + 1;
+   RAISE NOTICE 'The current value of counter is %', counter;
+END first_block $$;
+</pre>
