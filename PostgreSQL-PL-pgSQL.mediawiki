@@ -31,3 +31,36 @@ BEGIN
    RAISE NOTICE 'The current value of counter is %', counter;
 END first_block $$;
 </pre>
+
+
+== Procedure ==
+
+=== Hello, world ===
+<pre>
+CREATE PROCEDURE hello(name VARCHAR)
+    LANGUAGE PLPGSQL
+AS
+$$
+DECLARE
+BEGIN 
+   RAISE NOTICE 'Hello %', name;
+END;
+$$;
+-- Execution: CALL hello('world');
+</pre>
+
+=== Variable ===
+<pre>
+CREATE PROCEDURE counter()
+    LANGUAGE PLPGSQL
+AS
+$$
+DECLARE
+  counter integer := 0;
+BEGIN 
+   counter := counter + 1;
+   RAISE NOTICE 'The current value of counter is %', counter;   
+END;
+$$;
+-- Execution: CALL counter();
+</pre>
