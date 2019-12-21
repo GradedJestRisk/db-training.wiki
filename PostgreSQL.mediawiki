@@ -4,6 +4,10 @@ Note:
 
 A good overview stands [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 here ]
 
+= General =
+List:
+* stop postgresql service: <code> sudo service postgresql stop </code>
+
 = Install =
 
 == Standalone == 
