@@ -179,3 +179,12 @@ Steps:
 =WIP=
 Start server: pg_ctl start -l logfile
 
+= User =
+Lost admin (postgres) password ?
+* add to pg_hba.conf : <code> local all all trust</code>
+* restart : <code> sudo service postgresql restart</code>
+* connect : <code> sudo -u postgresql psql </code>
+* restart : <code> ALTER USER postgres with password '<PASSWORD>'; </code>
+* comment in pg_hba.conf : <code> local all all trust</code>
+* restart : <code> sudo service postgresql restart</code>
+* connect : <code> sudo -u postgresql psql </code>
