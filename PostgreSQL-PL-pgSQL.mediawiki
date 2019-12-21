@@ -64,3 +64,22 @@ END;
 $$;
 -- Execution: CALL counter();
 </pre>
+
+= XUnit =
+[https://pgtap.org/ framework]
+
+== install ==
+[https://medium.com/engineering-on-the-incline/unit-testing-postgres-with-pgtap-af09ec42795 From here]
+Create a database named sandbox
+<pre>
+sudo apt-get install postgresql-server-dev-all
+wget  -P /tmp "http://api.pgxn.org/dist/pgtap/1.1.0/pgtap-1.1.0.zip"
+unzip pgtap-1.1.0.zip
+cd pgtap-1.1.0
+sudo make
+sudo make install
+cd ..
+psql -U postgres -d sandbox -a -f ./pgtap-1.1.0/sql/pgtap.sql 
+OR
+CREATE EXTENSION pgtap;
+</pre>
