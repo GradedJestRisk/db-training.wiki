@@ -16,6 +16,7 @@ List:
 === Linux ===
 Steps (from [https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-16-04 there]):
 * install it using package manager (with aptitude: <code> sudo apt-get install postgresql postgresql-contrib libpq-dev </code>
+* check startup log: <code> tail /var/log/postgresql/postgresql-*.log  </code>
 * check postgreSQL is started by opening prompt <code> sudo -u postgres psql </code>, leave by <code> \q </code>
 * create an linux user account <code> sudo adduser <OS_USER_NAME> </code>
 * create a role <code> sudo -u postgres createuser --interactive </code>, supplying the newly created linux user account (<code> <POSTGRESQL_ROLE_NAME> = <OS_USER_NAME> </code>)
