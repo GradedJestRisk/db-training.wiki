@@ -1,6 +1,7 @@
 Note: 
 * pg stands for PostgreSQL
 * pg_cli stands for PostgreSQL command-line interface (<code>psql</code>)
+* ALWAYS end pg_cli instructions with semicolon ;
 
 A good overview stands [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 here ]
 
@@ -49,9 +50,9 @@ Steps:
 Steps:
 * create data container : <code> docker create -v /var/lib/postgresql/data --name PostgreSQLData alpine </code>
 * create executable container : <code> docker run -p 5432:5432 --name PostgreSQL -e  POSTGRES_PASSWORD=yourPassword -d --volumes-from PostgreSQLData postgres </code>
-* connect to database: <code>  docker exec -it --user postgres <CONTAINER-ID> psql </code>
-* create database: <code> create database sandbox </code>
-* switch to database <code> \connect sandbox </code>
+* connect to database: <code>  docker exec -it --user postgres PostgreSQL psql </code>
+* create database: <code> create database sandbox; </code>
+* switch to database <code> \connect sandbox; </code>
 
 Load a sample database
 * [http://www.postgresqltutorial.com/wp-content/uploads/2019/05/dvdrental.zip get backup]
