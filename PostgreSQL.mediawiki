@@ -66,10 +66,14 @@ Load a sample database
 * check content: <code> SELECT COUNT(*) FROM city;</code>
 
 = CLI =
+Reminder: every command by semicolon (;) !!
 
+List
 * connect to database <code> psql -u <ROLE_NAME> -d <DB_NAME> </code>
 * check the connection <code> \conninfo </code>
-* write down <code> \? </code> will be your guide, and remind to end every command by semicolon(;)
+* guide 
+** for non-SQL command <code> \? </code> will be your guide, 
+** for SQL command <code> \help </code>
 * create a table (see below)
 * insert some data (see below)
 * query it <code> SELECT * FROM playground;</code>
@@ -94,6 +98,7 @@ INSERT INTO playground (type, color, location, install_date) VALUES ('swing', 'y
 
 = Setup =
 All settings (otherwise stated), go to your personal settings file <code> ~/.psqlrc </code> 
+
 == Disable implicit COMMIT ==
 Steps (in bash):
 * get pg location <code> pg_config --sysconfdir </code>
@@ -111,7 +116,7 @@ Get a nice command prompt [https://robots.thoughtbot.com/improving-the-command-l
 \set PROMPT2 '[more] %R > '
 </pre>
 
-==Misc==
+== Misc ==
 <pre>
 -- By default, NULL displays as an empty space. 
 -- Is it actually an empty string, or is it null? 
@@ -133,11 +138,12 @@ Get a nice command prompt [https://robots.thoughtbot.com/improving-the-command-l
 \set COMP_KEYWORD_CASE upper
 </pre>
 
-=Privilege=
+= Privilege =
 Overview:
 * change user password: <code> \password </code>
 
-=Backup=
+= Backup =
+
 == Old-school : backup PG files ==
 (Here, data does NOT limit to table data, but also indexes, roles, code and include all cluster's database)
 Steps:
