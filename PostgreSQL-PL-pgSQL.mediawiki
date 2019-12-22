@@ -66,9 +66,10 @@ $$;
 </pre>
 
 = XUnit =
-[https://pgtap.org/ framework]
+== PgTAP==
+[https://pgtap.org/ PgTAP] is an implementation of [http://testanything.org/ Test Anything Protocol (TAP)] in PG/PL SQL
 
-== install ==
+=== install ===
 [https://medium.com/engineering-on-the-incline/unit-testing-postgres-with-pgtap-af09ec42795 From here]
 Create a database named sandbox
 <pre>
