@@ -97,3 +97,62 @@ Add default extension (NOT WORKING !!):
 * create and connect to a new databse
 * check pgtab extension is active: <code>\dx</code>
 
+==== overview  ====
+Below you'll find a successful test execution. If you want to do TDD style, omit the test data, create test script, and start executing test.
+
+==== test data ====
+Create test data: execute DDL on sandbox database
+<pre>
+CREATE TABLE public.agents
+(
+  name text,
+  id integer NOT NULL,
+  CONSTRAINT agents_pkey PRIMARY KEY (id),
+  CONSTRAINT unique_name UNIQUE (name)
+);
+CREATE INDEX idx_agents_name
+  ON public.agents
+</pre>
+
+==== test script ====
+
+Create test script in test.sql
+<pre>
+BEGIN; -- Start the transaction
+
+-- Plan count should match the number of tests. If it does
+-- not then pg_prove will fail the test
+SELECT plan(6);
+
+-- Run the tests.
+
+-- Columns
+SELECT columns_are('agents', ARRAY[ 'id', 'name' ]);
+
+SELECT col_type_is('agents', 'name', 'text', 'name column type is -- text' );
+
+-- Keys
+SELECT has_pk('agents', 'Has a Primary Key' );
+SELECT col_is_pk( 'agents', 'id', 'Column is Primary Key -- id' );
+
+-- Indexes
+SELECT has_index( 'agents', 'idx_agents_name', 'name', 'Column has index -- name' );
+
+-- Constraints
+SELECT col_is_unique( 'agents', 'name', 'Name columns has unique constraint' );
+
+-- Finish the tests and clean up.
+SELECT * FROM finish();
+ROLLBACK; -- We don’t commit the transaction, this means tests don’t change the database in anyway
+
+</pre>
+
+==== test execution ====
+Execute <code> pg_prove --dbname sandbox test.sql </code>
+You should get
+<pre>
+test.sql .. ok   
+All tests successful.
+Files=1, Tests=6,  0 wallclock secs ( 0.01 usr  0.01 sys +  0.04 cusr  0.00 csys =  0.06 CPU)
+Result: PASS
+</pre>
