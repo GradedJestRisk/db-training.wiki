@@ -80,22 +80,28 @@ Links:
 === install ===
 
 ==== code ====
+
 Create a database named sandbox
+
+Build 
 <pre>
-sudo apt-get install postgresql-server-dev-all
-wget  -P /tmp "http://api.pgxn.org/dist/pgtap/1.1.0/pgtap-1.1.0.zip"
-unzip pgtap-1.1.0.zip
-cd pgtap-1.1.0
-sudo make
+sudo mkdir /usr/pgsql_src
+wget http://api.pgxn.org/dist/pgtap/1.1.0/pgtap-1.1.0.zip
+unzip pgtap-1.1.0.zip && cd pgtap*
+make
+make installcheck PGUSER=postgres
 sudo make install
-cd ..
-psql -U postgres -d sandbox -a -f ./pgtap-1.1.0/sql/pgtap.sql 
-OR
-CREATE EXTENSION pgtap;
 </pre>
 
+Share code
 <pre>
-sudo apt-get install postgresql-10-pgtap
+sudo cp sql/pgtap.sql `pg_config --sharedir`/contrib
+</pre>
+
+Install in DB (here, sandbox)
+<pre>
+psql -d sandbox -f `pg_config --sharedir`/contrib/pgtap.sql 
+</pre>
 
 ==== config ====
 Add default extension (NOT WORKING !!):
