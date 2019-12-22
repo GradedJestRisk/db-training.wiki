@@ -80,6 +80,7 @@ Command list
 ** for non-SQL command <code> \? </code> will be your guide, 
 ** for SQL command <code> \help </code>
 * disconnect = connect to postgres database
+* get version <code> SELECT version();</code>
 
 == Hello, world ==
 List
