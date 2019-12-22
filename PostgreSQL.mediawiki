@@ -65,10 +65,16 @@ Load a sample database
 * list tables <code> \dt </code>
 * check content: <code> SELECT COUNT(*) FROM city;</code>
 
-= CLI =
-Reminder: every not-escaped command should end with a semicolon (;) !!
+= CLI (psql) =
+
+== General ==
+Reminder: 
+* every not-escaped command should end with a semicolon (;) !!
+* on <code> ERROR: current transaction is aborted, commands ignored until end of transaction block <code>, you should rollback
+
 Command list
 * quit: \q
+* list databases: \d
 * connect: \c <DATABASE_NAME> or CONNECT <DATABASE_NAME>;
 * help:
 ** for non-SQL command <code> \? </code> will be your guide, 
