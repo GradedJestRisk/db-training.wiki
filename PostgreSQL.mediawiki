@@ -25,10 +25,9 @@ Steps (from [https://www.digitalocean.com/community/tutorials/how-to-install-and
 * check postgreSQL is started by opening prompt <code> sudo -u postgres psql </code>, leave by <code> \q </code>
 * create an linux user account <code> sudo adduser <OS_USER_NAME> </code>
 * create a role <code> sudo -u postgres createuser --interactive </code>, supplying the newly created linux user account (<code> <POSTGRESQL_ROLE_NAME> = <OS_USER_NAME> </code>)
-* create a database <code> sudo -u postgres createdb <DB_NAME> </code>
 
 Additionally, enable access from outside:
-* locate your authentication file <code> sudo find /etc/postgresql -name "pg_hba.conf" </code>
+* locate your authentication file <code> sudo find /etc/postgresql -name "pg_hba.conf"</code>
 * <code> sudo vi <PATH_TO_PG-HBA>/pg_hba.conf </code>
 * locate block
 <pre>
