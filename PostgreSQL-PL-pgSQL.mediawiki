@@ -70,11 +70,16 @@ $$;
 == PgTAP==
 [https://pgtap.org/ PgTAP] is an implementation of [http://testanything.org/ Test Anything Protocol (TAP)] in PG/PL SQL
 
+Links:
+* [https://medium.com/engineering-on-the-incline/unit-testing-postgres-with-pgtap-af09ec42795 From here]
+* [https://medium.com/engineering-on-the-incline/unit-testing-functions-in-postgresql-with-pgtap-in-5-simple-steps-beef933d02d3 more there]
+* [https://8kb.co.uk/blog/2014/07/22/unit-testing-in-postgresql-with-pgtap/#comment-2333 Check this also]
+* [https://www.depesz.com/2010/06/16/test-driven-development-for-postgresql/ Go TDD]
+
+
 === install ===
+
 ==== code ====
-[https://medium.com/engineering-on-the-incline/unit-testing-postgres-with-pgtap-af09ec42795 From here]
-[https://medium.com/engineering-on-the-incline/unit-testing-functions-in-postgresql-with-pgtap-in-5-simple-steps-beef933d02d3 more there]
-[https://8kb.co.uk/blog/2014/07/22/unit-testing-in-postgresql-with-pgtap/#comment-2333 Check this also]
 Create a database named sandbox
 <pre>
 sudo apt-get install postgresql-server-dev-all
@@ -98,7 +103,7 @@ Add default extension (NOT WORKING !!):
 * create and connect to a new databse
 * check pgtab extension is active: <code>\dx</code>
 
-==== overview  ====
+==== overview (structure) ====
 Below you'll find a successful test execution. If you want to do TDD style, omit the test data, create test script, and start executing test.
 
 ==== test data ====
@@ -156,6 +161,57 @@ test.sql .. ok
 All tests successful.
 Files=1, Tests=6,  0 wallclock secs ( 0.01 usr  0.01 sys +  0.04 cusr  0.00 csys =  0.06 CPU)
 Result: PASS
+</pre>
+
+==== overview (data) ====
+
+===== production code =====
+<pre>
+CREATE sequence people_id_seq;
+CREATE TABLE people (id INTEGER DEFAULT NEXTVAL('people_id_seq'), full_name TEXT);
+
+CREATE OR REPLACE FUNCTION capitalize_fullname() RETURNS TRIGGER AS $BODY$
+BEGIN
+NEW.full_name := INITCAP( NEW.full_name );
+RETURN NEW;
+END;
+$BODY$ LANGUAGE 'plpgsql';
+ 
+CREATE TRIGGER capitalize_fullname
+BEFORE INSERT OR UPDATE ON people
+FOR EACH ROW EXECUTE PROCEDURE capitalize_fullname();
+</pre>
+
+===== test code =====
+Test insert does not fail
+<pre>BEGIN;
+SELECT plan(1);
+ 
+SELECT lives_ok(
+'INSERT INTO people (full_name) VALUES ($$abc$$)',
+'Inserting to people should work, and not raise exception.'
+);
+ 
+SELECT finish();
+ROLLBACK;
+</pre>
+
+Test data are correctly updated
+<pre>
+BEGIN;
+SELECT plan(3);
+ 
+INSERT INTO people (full_name) VALUES ( 'abc' );
+SELECT IS( full_name, 'Abc', 'Capitalization of >Abc<' ) FROM people WHERE id = currval( 'people_id_seq' );
+ 
+INSERT INTO people (full_name) VALUES ( 'DEPESZ' );
+SELECT IS( full_name, 'Depesz', 'Capitalization of >Depesz<' ) FROM people WHERE id = currval( 'people_id_seq' );
+ 
+INSERT INTO people (full_name) VALUES ( 'HuBeRt dEPesZ LubaCZEWski' );
+SELECT IS( full_name, 'Hubert Depesz Lubaczewski', 'Capitalization of >Hubert Depesz Lubaczewski<' ) FROM people WHERE id = currval( 'people_id_seq' );
+ 
+SELECT finish();
+ROLLBACK;
 </pre>
 
 === pg_prove ===
