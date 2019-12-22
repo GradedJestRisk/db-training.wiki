@@ -66,14 +66,19 @@ Load a sample database
 * check content: <code> SELECT COUNT(*) FROM city;</code>
 
 = CLI =
-Reminder: every command by semicolon (;) !!
+Reminder: every not-escaped command should end with a semicolon (;) !!
+Command list
+* quit: \q
+* connect: \c <DATABASE_NAME> or CONNECT <DATABASE_NAME>;
+* help:
+** for non-SQL command <code> \? </code> will be your guide, 
+** for SQL command <code> \help </code>
+* disconnect = connect to postgres database
 
+== Hello, world ==
 List
 * connect to database <code> psql -u <ROLE_NAME> -d <DB_NAME> </code>
 * check the connection <code> \conninfo </code>
-* guide 
-** for non-SQL command <code> \? </code> will be your guide, 
-** for SQL command <code> \help </code>
 * create a table (see below)
 * insert some data (see below)
 * query it <code> SELECT * FROM playground;</code>
