@@ -214,5 +214,17 @@ SELECT finish();
 ROLLBACK;
 </pre>
 
+Failing test
+<pre>
+BEGIN;
+ SELECT plan(1);
+ INSERT INTO people (full_name) VALUES ( 'Louis d''Orléans' );
+ 
+     -- IS (actual,     expected,          description)
+ SELECT IS( full_name, 'Louis d''Orléans', 'Capitalization of >Louis d''Orléans<' ) FROM people WHERE id = urrval( 'people_id_seq' );
+ SELECT finish();
+ROLLBACK;
+</pre>
+
 === pg_prove ===
 [http://manpages.ubuntu.com/manpages/cosmic/man1/pg_prove.1p.html man page]
