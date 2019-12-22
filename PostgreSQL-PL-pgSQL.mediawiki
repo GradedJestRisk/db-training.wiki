@@ -70,20 +70,14 @@ $$;
 == PgTAP==
 [https://pgtap.org/ PgTAP] is an implementation of [http://testanything.org/ Test Anything Protocol (TAP)] in PG/PL SQL
 
-Links:
-* [https://medium.com/engineering-on-the-incline/unit-testing-postgres-with-pgtap-af09ec42795 From here]
-* [https://medium.com/engineering-on-the-incline/unit-testing-functions-in-postgresql-with-pgtap-in-5-simple-steps-beef933d02d3 more there]
-* [https://8kb.co.uk/blog/2014/07/22/unit-testing-in-postgresql-with-pgtap/#comment-2333 Check this also]
-* [https://www.depesz.com/2010/06/16/test-driven-development-for-postgresql/ Go TDD]
-
+For best practises, [https://medium.com/engineering-on-the-incline/unit-testing-functions-in-postgresql-with-pgtap-in-5-simple-steps-beef933d02d3 look here]
 
 === install ===
+[https://8kb.co.uk/blog/2014/07/22/unit-testing-in-postgresql-with-pgtap/#comment-2333 From here]
 
-==== code ====
-
+==== Build ====
 Create a database named sandbox
-
-Build 
+ 
 <pre>
 sudo mkdir /usr/pgsql_src
 wget http://api.pgxn.org/dist/pgtap/1.1.0/pgtap-1.1.0.zip
@@ -93,23 +87,22 @@ make installcheck PGUSER=postgres
 sudo make install
 </pre>
 
-Share code
+==== Share code ====
 <pre>
 sudo cp sql/pgtap.sql `pg_config --sharedir`/contrib
 </pre>
 
-Install in DB (here, sandbox)
+==== Install in DB  ====
+Here, install in sandbox
 <pre>
 psql -d sandbox -f `pg_config --sharedir`/contrib/pgtap.sql 
 </pre>
 
-==== config ====
-Add default extension (NOT WORKING !!):
-* add extension to all new databases (connected as admin): <code> psql -d template1 -c "CREATE EXTENSION pgtap;" 
-* create and connect to a new databse
-* check pgtab extension is active: <code>\dx</code>
 
-==== overview (structure) ====
+
+=== test structure ===
+[https://medium.com/engineering-on-the-incline/unit-testing-postgres-with-pgtap-af09ec42795 From here]
+
 Below you'll find a successful test execution. If you want to do TDD style, omit the test data, create test script, and start executing test.
 
 ==== test data ====
@@ -169,9 +162,10 @@ Files=1, Tests=6,  0 wallclock secs ( 0.01 usr  0.01 sys +  0.04 cusr  0.00 csys
 Result: PASS
 </pre>
 
-==== overview (data) ====
+=== test data ===
+[https://www.depesz.com/2010/06/16/test-driven-development-for-postgresql/ From here]
 
-===== production code =====
+==== production code ====
 <pre>
 CREATE sequence people_id_seq;
 CREATE TABLE people (id INTEGER DEFAULT NEXTVAL('people_id_seq'), full_name TEXT);
@@ -188,7 +182,7 @@ BEFORE INSERT OR UPDATE ON people
 FOR EACH ROW EXECUTE PROCEDURE capitalize_fullname();
 </pre>
 
-===== test code =====
+==== test code ====
 Test insert does not fail
 <pre>BEGIN;
 SELECT plan(1);
