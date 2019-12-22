@@ -14,6 +14,11 @@ List:
 == Standalone == 
 
 === Linux ===
+
+==== Latest version ====
+[https://www.postgresql.org/download/linux/ubuntu/ Start here]
+
+==== LTS ====
 Steps (from [https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-16-04 there]):
 * install it using package manager (with aptitude: <code> sudo apt-get install postgresql postgresql-contrib libpq-dev </code>
 * check startup log: <code> tail /var/log/postgresql/postgresql-*.log  </code>
