@@ -65,7 +65,8 @@ $$;
 -- Execution: CALL counter();
 </pre>
 
-= XUnit =
+= Test =
+[http://eradman.com/talks/overcoming_first_principles/ Look here first]
 
 == PgTAP==
 [https://pgtap.org/ PgTAP] is an implementation of [http://testanything.org/ Test Anything Protocol (TAP)] in PG/PL SQL
