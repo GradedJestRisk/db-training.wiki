@@ -172,3 +172,8 @@ Steps:
 * clone repo: <code> git clone https://github.com/datacharmer/test_db sample_employee_dump </code>
 * enter repo: <code> cd sample_employee_dump </code>
 * create schema : <code>   mysql -u<USER_NAME> -p -h<CONTAINER_IP> -t < employees.sql </code> ( < 5 minutes )
+
+= Misc =
+If you get <code> Client does not support authentication protocol requested by server; consider upgrading MySQL client</code>:
+* workaround: [https://github.com/GradedJestRisk/db-training/wiki/mySQL#ide-from-outside activate mySQL native authentication ]
+* definitive fix : [https://github.com/mysqljs/mysql/pull/1962 PR here]
