@@ -2,6 +2,7 @@
 
 Overview:
 * [https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/ install]
+* make service star on startup: <code>sudo systemctl enable mongod</code>
 * start: <code>sudo service mongod start </code>, on default port 27017
 * status: <code>sudo service mongod status</code>
 * connect: <code> mongo </code>
