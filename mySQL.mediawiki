@@ -1,9 +1,13 @@
 = General =
 [https://devhints.io/mysql Cheatsheet]
 
+Naming conventions:
+* user: lowercase, snake_case (dash requires putting all name between apostrophes: 'my-db')
+
 List:
 * get variable : <code> SHOW VARIABLES LIKE "%version%"; </code>
 * change user's password : <code> ALTER USER '<USER_NAME>'@'localhost' IDENTIFIED BY '<NEW_PASSWORD>'; </code>
+* get users : <code> SELECT user, host, plugin FROM mysql.user;</code>
 *  : <code> </code>
 
 = Install =
