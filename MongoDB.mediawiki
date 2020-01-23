@@ -1,4 +1,15 @@
 = General =
+
 Overview:
-* [https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/ Official docs]
-* install <code> snap install mongo33 </code>
+* [https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/ install]
+* start: <code>sudo service mongod start </code>, on default port 27017
+* status: <code>sudo service mongod status</code>
+* connect: <code> mongo </code>
+* enable monitoring: <code>db.enableFreeMonitoring()</code>
+* stop: <code>sudo service mongod stop</code>
+
+
+Directories:
+* conf: <code>/etc/mongod.conf</code>, options [http://docs.mongodb.org/manual/reference/configuration-options/ here]
+* data: <code>/var/lib/mongodb</code>
+* logs: <code>/var/log/mongodb</code>
