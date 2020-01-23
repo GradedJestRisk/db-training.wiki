@@ -1,3 +1,4 @@
 = General =
 Overview:
+* [https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/ Official docs]
 * install <code> snap install mongo33 </code>
