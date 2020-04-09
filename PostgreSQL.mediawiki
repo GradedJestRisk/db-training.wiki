@@ -88,7 +88,7 @@ Command list
 
 == Hello, world ==
 List
-* connect to database <code> psql -U <ROLE_NAME> -d <DB_NAME> </code>
+* connect to database <code> psql -U <ROLE_NAME> -d <DB_NAME> -h <HOST_NAME></code>
 * check the connection <code> \conninfo </code>
 * create a table (see below)
 * insert some data (see below)
