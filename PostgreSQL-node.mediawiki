@@ -45,4 +45,4 @@ client.query(query, (err, res) => {
 });
 </pre>
 
-Then launch: node index.js
+Then launch: <code>node index.js<code>
