@@ -2,7 +2,7 @@
 == General ==
 Reminder: 
 * every not-escaped command should end with a semicolon (;) !!
-* on <code> ERROR: current transaction is aborted, commands ignored until end of transaction block <code>, you should rollback <code>
+* on <code> ERROR: current transaction is aborted, commands ignored until end of transaction block <code>, you should rollback </code>
 
 Command list:
 * quit: \q
@@ -45,3 +45,10 @@ INSERT INTO playground (type, color, location, install_date) VALUES ('swing', 'y
 [https://github.com/dbcli/pgcli API]
 Feature:
 * autocomplete
+* template (named queries)
+
+Template:
+* list:  n (named queries) <code> \n </code> 
+* define: s (save) <code> \ns TEMPLATE_NAME QUERY </code> 
+* use: <code> \n TEMPLATE_NAME PARAMS </code> 
+* delete: d
