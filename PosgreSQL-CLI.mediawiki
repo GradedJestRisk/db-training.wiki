@@ -2,9 +2,9 @@
 == General ==
 Reminder: 
 * every not-escaped command should end with a semicolon (;) !!
-* on <code> ERROR: current transaction is aborted, commands ignored until end of transaction block <code>, you should rollback
+* on <code> ERROR: current transaction is aborted, commands ignored until end of transaction block <code>, you should rollback <code>
 
-Command list
+Command list:
 * quit: \q
 * list databases: \d
 * connect: \c <DATABASE_NAME> or CONNECT <DATABASE_NAME>;
