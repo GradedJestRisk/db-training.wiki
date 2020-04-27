@@ -168,3 +168,51 @@ Lost admin (postgres) password ?
 * comment in pg_hba.conf : <code> local all all trust</code>
 * restart : <code> sudo service postgresql restart</code>
 * connect : <code> sudo -u postgresql psql </code>
+
+= Case sensitive =
+Links
+* [https://blog.wxperts.com/2012/08/25/postgresql-case-sensitivity-part-1-the-ddl/ DDL]
+* [https://blog.wxperts.com/2012/08/26/postgresql-case-sensitivity-part-2-the-data/ DML]
+
+2 basic rules:
+* if name is enclosed by double quotes, case is preserved:  "testData" => "testData"
+* if not, its case if transformed to lower-case : testData => testdata
+
+So, when using double quotes to define the name : 
+* case is preserved;
+* name is stored including double quotes, so can only be referenced using double-quotes.
+
+<pre>
+CREATE TABLE "Test" (id INTEGER);
+INSERT INTO test VALUES (1);
+relation "test" does not exist
+
+CREATE TABLE "test" (id INTEGER);
+INSERT INTO test VALUES (1);
+INSERT 0 1
+</pre>
+
+What can be an annoying behavior on a single word can be much worse when using more than one word.
+
+<pre>
+CREATE TABLE IngredientRecipeByName (idRecipe INTEGER);
+INSERT INTO IngredientRecipeByName (idRecipe) VALUES (1);
+</pre>
+
+Although you think everything is right, when you browse table, it appears as <code>ingredientrecipebyname</code>. If you want to keep the CamelCase, you'll have to
+
+<pre>
+CREATE TABLE "IngredientRecipeByName" ( "idRecipe" INTEGER );
+INSERT INTO "IngredientRecipeByName" ( "idRecipe" ) VALUES ( 1 );
+</pre>
+
+
+If you want to dispense of double-quotes entirely, to save you loads of double-quotes, but still get readable names, switch to snake_case case-insensitive pattern. Kebab-spinal-case isn't supported BTW
+<pre>
+CREATE TABLE recipe-ingredient (recipe-id INTEGER, ingredient-id);
+syntax error at or near "-"
+
+CREATE TABLE recipe_ingredient (recipe_id INTEGER, ingredient_id INTEGER);
+INSERT INTO recipe_ingredient (recipe_id, ingredient_id) VALUES (1, 3);
+CREATE TABLE recipe_ingredient (recipe_id INTEGER, ingredient_id INTEGER);
+</pre>
