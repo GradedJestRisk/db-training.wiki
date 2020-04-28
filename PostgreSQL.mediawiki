@@ -1,11 +1,12 @@
+= General =
+
 Note: 
-* pg stands for PostgreSQL
+* pg stands for PostgreSQL daemon
 * pg_cli stands for PostgreSQL command-line interface (<code>psql</code>)
 * ALWAYS end pg_cli instructions with semicolon ;
 
-A good overview stands [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 here ]
-
-= General =
+Links:
+* [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 cheatsheet]
 
 List:
 * stop postgresql service: <code> sudo service postgresql stop </code>
