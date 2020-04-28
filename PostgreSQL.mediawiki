@@ -6,8 +6,10 @@ Note:
 A good overview stands [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 here ]
 
 = General =
+
 List:
 * stop postgresql service: <code> sudo service postgresql stop </code>
+* start server: <code> pg_ctl start -l logfile </code>
 
 = Install =
 
@@ -37,7 +39,10 @@ local   all             postgres                                peer
 * change <code> peer </code> to <code> md5 </code>
 * reload pg service <code> sudo /etc/init.d/postgresql reload </code>
 
-== Docker ==
+== Container (Docker) ==
+
+Links:
+* [https://severalnines.com/blog/deploying-postgresql-docker-container Build your own image]
 
 === Windows ===
 Overview:
@@ -142,7 +147,7 @@ Steps:
 * import <code> psql -h HOST_NAME -p PORT_NUMBER DATABASE_NAME < BACKUP_FILE_NAME </code>
 * collect statistics
 
-== One cluser ==
+== One cluster ==
 On each and every database of the cluster <br/>
 Exports everything
 <br/>
@@ -152,15 +157,12 @@ Steps:
 * import <code> psql -f BACKUP_FILE_NAME postgres </code>
 
 
-=Containerize=
-[https://severalnines.com/blog/deploying-postgresql-docker-container How's that ?]
 
-
-=WIP=
-Start server: pg_ctl start -l logfile
 
 = User =
-Lost admin (postgres) password ?
+== Reset admin password ==
+
+Lost admin (postgres) password:
 * add to pg_hba.conf : <code> local all all trust</code>
 * restart : <code> sudo service postgresql restart</code>
 * connect : <code> sudo -u postgresql psql </code>
@@ -169,7 +171,9 @@ Lost admin (postgres) password ?
 * restart : <code> sudo service postgresql restart</code>
 * connect : <code> sudo -u postgresql psql </code>
 
-= Case sensitive =
+== DDL ==
+
+=== Case sensitive ====
 Links
 * [https://blog.wxperts.com/2012/08/25/postgresql-case-sensitivity-part-1-the-ddl/ DDL]
 * [https://blog.wxperts.com/2012/08/26/postgresql-case-sensitivity-part-2-the-data/ DML]
@@ -216,3 +220,5 @@ CREATE TABLE recipe_ingredient (recipe_id INTEGER, ingredient_id INTEGER);
 INSERT INTO recipe_ingredient (recipe_id, ingredient_id) VALUES (1, 3);
 CREATE TABLE recipe_ingredient (recipe_id INTEGER, ingredient_id INTEGER);
 </pre>
+
+
