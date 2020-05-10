@@ -229,3 +229,12 @@ Basic:
 ** integer: <code>INTEGER</code>
 ** with decimal part: <code>NUMBER</code>
 
+= Function =
+[https://www.postgresql.org/docs/9.0/functions-info.html API]
+
+List:
+* current user: 
+** <code>current_user</code>
+** <code>SELECT * FROM user;</code>, [https://stackoverflow.com/questions/9010634/postgres-what-is-the-query-select-from-user-actually-doing misleading] if you create a table named user yourself)
+* current database: <code>current_database()</code>
+* current user: <code>current_database()</code>
