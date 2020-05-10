@@ -230,7 +230,7 @@ Basic:
 ** with decimal part: <code>NUMBER</code>
 
 = Function =
-[https://www.postgresql.org/docs/9.0/functions-info.html API]
+[https://www.postgresql.org/docs/current/functions-info.html API]
 
 List:
 * current user: 
