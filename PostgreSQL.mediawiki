@@ -173,9 +173,9 @@ Lost admin (postgres) password:
 * restart : <code> sudo service postgresql restart</code>
 * connect : <code> sudo -u postgresql psql </code>
 
-== DDL ==
+= DDL =
 
-=== Case sensitive ====
+== Case sensitive ==
 Links
 * [https://blog.wxperts.com/2012/08/25/postgresql-case-sensitivity-part-1-the-ddl/ DDL]
 * [https://blog.wxperts.com/2012/08/26/postgresql-case-sensitivity-part-2-the-data/ DML]
