@@ -1,6 +1,7 @@
 = PgAdmin =
 
 == Install ==
+From [https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html official doc]
 From container
 <pre>
 docker pull dpage/pgadmin4
