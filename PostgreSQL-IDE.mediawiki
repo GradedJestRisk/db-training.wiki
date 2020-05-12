@@ -2,7 +2,8 @@
 
 == Install ==
 From [https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html official doc]
-From container
+
+Use a container
 <pre>
 docker pull dpage/pgadmin4
 docker run -p 80:80 \
