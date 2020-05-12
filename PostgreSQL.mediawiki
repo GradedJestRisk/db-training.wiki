@@ -181,7 +181,7 @@ Links
 * [https://blog.wxperts.com/2012/08/26/postgresql-case-sensitivity-part-2-the-data/ DML]
 
 2 basic rules:
-* if name is enclosed by double quotes, case is preserved:  "testData" => "testData"
+* if name is enclosed by double quotes (not simple), case is preserved:  "testData" => "testData"
 * if not, its case if transformed to lower-case : testData => testdata
 
 So, when using double quotes to define the name : 
@@ -222,6 +222,9 @@ CREATE TABLE recipe_ingredient (recipe_id INTEGER, ingredient_id INTEGER);
 INSERT INTO recipe_ingredient (recipe_id, ingredient_id) VALUES (1, 3);
 CREATE TABLE recipe_ingredient (recipe_id INTEGER, ingredient_id INTEGER);
 </pre>
+
+Another special case: you need double-quote around column name, even when not case-sensitive in a SET 
+[https://dba.stackexchange.com/questions/158617/update-request-using-table-alias See here]
 
 = Types =
 Basic:
