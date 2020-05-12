@@ -7,6 +7,7 @@ Note:
 
 Links:
 * [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 cheatsheet]
+* [https://www.postgresql.org/docs/current/catalogs.html metamodel]
 
 List:
 * stop postgresql service: <code> sudo service postgresql stop </code>
