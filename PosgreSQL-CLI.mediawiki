@@ -24,6 +24,7 @@ List:
 ** for SQL command <code> \help </code>
 * disconnect = connect to postgres database
 * get version <code> SELECT version();</code>
+* change current user password <code>\password</code>
 
 
 == Hello, world ==
