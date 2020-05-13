@@ -119,10 +119,6 @@ Get a nice command prompt [https://robots.thoughtbot.com/improving-the-command-l
 \set COMP_KEYWORD_CASE upper
 </pre>
 
-= Privilege =
-Overview:
-* change user password: <code> \password </code>
-
 = Backup =
 
 == Old-school : backup PG files ==
@@ -157,8 +153,6 @@ Steps:
 * export <code> pg_dumpall -h HOST_NAME -p PORT_NUMBER -U USER_NAME > BACKUP_FILE_NAME </code>
 * remove cluster
 * import <code> psql -f BACKUP_FILE_NAME postgres </code>
-
-
 
 
 = User =
