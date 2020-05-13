@@ -5,12 +5,17 @@ Reminder:
 * every not-escaped command should end with a semicolon (;) !!
 * on <code> ERROR: current transaction is aborted, commands ignored until end of transaction block <code>, you should rollback </code>
 
-CLI options:
+=== CLI options ===
+
+<code>psql -h HOST_NAME -p PORT_NUMBER -U USER_NAME -d DATABASE_NAME </code>
+
+List:
 * execute script:
 ** -f <FILE>
 ** < FILE
 
-Interactive command list:
+=== Interactive command ===
+List:
 * quit: \q
 * list databases: \d
 * connect: \c <DATABASE_NAME> or CONNECT <DATABASE_NAME>;
