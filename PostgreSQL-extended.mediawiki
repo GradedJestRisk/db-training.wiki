@@ -31,7 +31,22 @@ CREATE EXTENSION nvlfunc;
 </pre>
 
 == http ==
+List:
 <pre>
 SELECT status, content_type, content::json->>'data' AS data
   FROM http_put('http://httpbin.org/put', 'some text', 'text/plain');
+</pre>
+
+=== Install ==
+<pre>
+git clone https://github.com/pramsey/pgsql-http.git
+docker cp ./pgsql-http refactoring_test:/tmp
+-- container
+apk update && apk upgrade && apk add --update alpine-sdk && apk add --no-cache bash git openssh make cmake 
+apk add curl-dev
+apk add clang
+apk add llvm9
+
+-- psql
+SELECT content FROM http_get('http://httpbin.org/ip');
 </pre>
