@@ -1,5 +1,6 @@
 = Why ? =
 [https://www.postgresql.org/docs/9.6/plpgsql.html Official docs]
+The best using of PL/pgSQL is like glue for SQL statements.
 <blockquote>
 SQL is the language PostgreSQL and most other relational databases use as query language. It's portable and easy to learn. But every SQL statement must be executed individually by the database server.
 
@@ -7,6 +8,19 @@ That means that your client application must send each query to the database ser
 </blockquote>
 
 [https://www.postgresql.org/docs/10/xfunc-c.html Think about C..]
+
+= Why not ? =
+[https://postgres.cz/wiki/PL/pgSQL_(en)#Inappropriate_use_of_the_PL.2FpgSQL_language Rationale here]
+List:
+* interactive application
+* massive in-memory data manipulation (array), not in DB tables
+* I/O operations
+* recursive calls
+
+= General =
+List:
+* call a function: <code>SELECT FUNCTION_NAME ( parameter_name : paramater_value);</code>
+* call a procedure: <code>CALL ( parameter_name : paramater_value);</code>
 
 = Samples =
 
