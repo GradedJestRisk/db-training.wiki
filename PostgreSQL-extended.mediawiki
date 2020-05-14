@@ -37,7 +37,7 @@ SELECT status, content_type, content::json->>'data' AS data
   FROM http_put('http://httpbin.org/put', 'some text', 'text/plain');
 </pre>
 
-=== Install ==
+=== Install ===
 <pre>
 git clone https://github.com/pramsey/pgsql-http.git
 docker cp ./pgsql-http refactoring_test:/tmp
