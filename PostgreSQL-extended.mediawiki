@@ -1,0 +1,17 @@
+= General =
+You can extend its scope with:
+* extensions 
+* languages
+
+= Languages=
+Lost:
+* C
+* python
+* JS
+
+== JS ==
+[https://github.com/plv8/plv8 JS trusted extension]
+
+= Extension= 
+List
+* [https://github.com/pramsey/pgsql-http http calls]
