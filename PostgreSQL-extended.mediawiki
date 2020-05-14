@@ -15,3 +15,23 @@ Lost:
 = Extension= 
 List
 * [https://github.com/pramsey/pgsql-http http calls]
+
+== install ==
+From [https://severalnines.com/database-blog/creating-new-modules-using-postgresql-create-extension here]
+Get:
+* source
+* control-file
+* Makefile
+
+<pre>
+# bash
+make install
+--psql
+CREATE EXTENSION nvlfunc;
+</pre>
+
+== http ==
+<pre>
+SELECT status, content_type, content::json->>'data' AS data
+  FROM http_put('http://httpbin.org/put', 'some text', 'text/plain');
+</pre>
