@@ -240,3 +240,22 @@ List:
 ** <code>SELECT * FROM user;</code>, [https://stackoverflow.com/questions/9010634/postgres-what-is-the-query-select-from-user-actually-doing misleading] if you create a table named user yourself)
 * current database: <code>current_database()</code>
 * current user: <code>current_database()</code>
+
+= SQL Functions =
+Some of them are:
+* SQL compliant
+* specific
+
+== string ==
+[https://www.postgresql.org/docs/12/functions-string.html Full API]
+
+A naïve parsing of email
+<pre>
+-- p_new_email = username@domain-name.com
+arobase_position_in_email = position('@' IN p_new_email);
+email_domain_length = char_length(p_new_email) - arobase_position_in_email;
+new_email_domain = substring( p_new_email from (arobase_position_in_email + 1) for email_domain_length);
+-- new_email_domain = domain-name.com
+</pre>
+
+
