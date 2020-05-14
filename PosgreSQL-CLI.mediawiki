@@ -25,6 +25,7 @@ List:
 * disconnect = connect to postgres database
 * get version <code> SELECT version();</code>
 * change current user password <code>\password</code>
+* show procedure/function source (read-only): \ef PROCEDURE_NAME
 
 
 == Hello, world ==
