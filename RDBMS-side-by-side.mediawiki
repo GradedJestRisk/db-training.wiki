@@ -14,10 +14,9 @@
 
 = Procedural =
 {| 
-! Object             !! Oracle                !! PostgreSQL           !! |-
-| Package            || X                     ||                      || |-
-| Named parameter    || X                     || X                    || |-
-| access I/O (fs)    || X                     ||                      || |-
-| add languages (C)  ||                       || X                    || |-
-| access I/O (fs)    || X                     ||                      || |-
+! Object                !! Oracle                !! PostgreSQL           !! |-
+| Package               || X                     ||                      || |-
+| Named parameter       || X                     || X                    || |-
+| access I/O (eg. fs)   || X                     || X (use untrusted)    || |-
+| add languages (eg. C) ||                       || X                    || |-
 |}
