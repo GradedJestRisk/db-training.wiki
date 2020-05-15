@@ -4,10 +4,32 @@ You can extend its scope with:
 * languages
 
 = Languages=
-Lost:
+List:
 * C
 * python
 * JS
+* Pel
+
+== Trusted / Untrusted ==
+2 flavors, eg. for Perl:
+* PL/Perl
+* PL/PerlU (Untrusted)
+
+
+{|
+! Operation       !! Trusted  !! Untrusted    !! |-
+| access DB data  || X        || X            || |-
+| read on FS      ||          || X            || |-
+| make http call  ||          || X            || |-
+| launch process  ||          || X            || |-
+|}
+
+With trusted language, there is no way to gain OS-level access with the permissions of the server process, hence any unprivileged database user can be '''trusted''' to use this language.
+
+From [https://www.postgresql.org/docs/current/plperl-trusted.html API]
+<blockquote>
+Normally, PL/Perl is installed as a “trusted” programming language named plperl. In this setup, certain Perl operations are disabled to preserve security. In general, the operations that are restricted are those that interact with the environment. This includes file handle operations, require, and use (for external modules). There is no way to access internals of the database server process or to gain OS-level access with the permissions of the server process, as a C function can do. Thus, any unprivileged database user can be permitted to use this language.
+</blockquote>
 
 == JS ==
 [https://github.com/plv8/plv8 JS trusted extension]
