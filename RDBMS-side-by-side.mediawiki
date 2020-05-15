@@ -1,0 +1,23 @@
+= SQL =
+{| 
+! Object             !! Oracle                !! PostgreSQL           !! |-
+| value out-of table || DUAL as virtual table || SELECT without FROM  || |-
+|}
+
+= Transaction =
+[https://medium.com/@FranckPachot/transaction-management-in-postgresql-and-what-is-different-from-oracle-eeae34675a77 Start here with transaction management]
+{| 
+! Object                   !! Oracle                !! PostgreSQL           !! |-
+| DDL validate transaction || Yes                   || No                   || |-
+|}
+
+
+= Procedural =
+{| 
+! Object             !! Oracle                !! PostgreSQL           !! |-
+| Package            || X                     ||                      || |-
+| Named parameter    || X                     || X                    || |-
+| access I/O (fs)    || X                     ||                      || |-
+| add languages (C)  ||                       || X                    || |-
+| access I/O (fs)    || X                     ||                      || |-
+|}
