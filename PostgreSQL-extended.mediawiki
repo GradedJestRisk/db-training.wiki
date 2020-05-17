@@ -43,6 +43,7 @@ List
 * [https://github.com/pramsey/pgsql-http http calls]
 
 == install ==
+=== manual ===
 From [https://severalnines.com/database-blog/creating-new-modules-using-postgresql-create-extension here]
 Get:
 * source
@@ -54,6 +55,20 @@ Get:
 make install
 --psql
 CREATE EXTENSION nvlfunc;
+</pre>
+
+=== in docker (create dedicated image) ===
+[https://stackoverflow.com/questions/40040540/how-to-create-postgres-extension-inside-the-container From SO]
+
+hstore.sql
+<pre>
+CREATE EXTENSION hstore;
+</pre>
+
+Dockerfile
+<pre>
+FROM postgres:alpine
+COPY hstore.sql /docker-entrypoint-initdb.d
 </pre>
 
 == http ==
