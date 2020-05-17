@@ -79,6 +79,23 @@ $$;
 -- Execution: CALL counter();
 </pre>
 
+== Function ==
+<pre>
+DROP FUNCTION IF EXISTS hello;
+CREATE FUNCTION hello( p_name TEXT) RETURNS TEXT
+    LANGUAGE PLPGSQL
+AS
+$$
+DECLARE
+    message TEXT;
+BEGIN
+    message := 'Hello, ' || p_name;
+	RETURN message;
+END;
+$$;
+</pre>
+-- Execution: SELECT hello(p_name := 'world');
+
 = Test =
 [http://eradman.com/talks/overcoming_first_principles/ Look here first]
 
