@@ -81,11 +81,19 @@ Load a sample database
 All settings (otherwise stated), go to your personal settings file <code> ~/.psqlrc </code> 
 
 == Disable implicit COMMIT ==
-Steps (in bash):
+
+=== DB ===
+Steps:
 * get pg location <code> pg_config --sysconfdir </code>
 * create a global initialization file <code> sudo vi <PG_LOCATION>/psqlrc</code> 
 * paste <code> \set AUTOCOMMIT off </code>
-* restart OS and check in pg_cli <code> \echo :AUTOCOMMIT </code>
+* restart OS and check 
+
+=== Session ===
+Steps:
+* open pg CLI
+* type <code> \set AUTOCOMMIT OFF </code>
+* check <code> \echo :AUTOCOMMIT </code>
 
 == Command prompt ==
 Get a nice command prompt [https://robots.thoughtbot.com/improving-the-command-line-postgres-experience  (originally here)] <br/>
@@ -259,3 +267,5 @@ new_email_domain = substring( p_new_email from (arobase_position_in_email + 1) f
 </pre>
 
 
+= Transaction =
+Message <code>current transaction is aborted, commands ignored until end of transaction block</code> points out an error has occured and you didn't rollback. PG will not run any other query, you'll have to ROLLBACK.
