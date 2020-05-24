@@ -93,6 +93,7 @@ Steps:
 Steps:
 * open pg CLI
 * type <code> \set AUTOCOMMIT OFF </code>
+* commit <code> COMMIT; </code>
 * check <code> \echo :AUTOCOMMIT </code>
 
 == Command prompt ==
