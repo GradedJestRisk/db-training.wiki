@@ -260,3 +260,6 @@ ROLLBACK;
 
 === pg_prove ===
 [http://manpages.ubuntu.com/manpages/cosmic/man1/pg_prove.1p.html man page]
+
+= transaction =
+[https://medium.com/@FranckPachot/postgresql-subtransactions-savepoints-and-exception-blocks-67e0fbd412af More here]
