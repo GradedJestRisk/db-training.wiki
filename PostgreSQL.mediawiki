@@ -319,7 +319,12 @@ Message <code>current transaction is aborted, commands ignored until end of tran
 ** log_temp_files=0
 ** log_replication_commands=on/off
 
-All-including file: <code>-c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_duration=on -c log_error_verbosity=VERBOSE -c log_connections=on -c log_statement=all -c log_lock_waits=on -c log_temp_files=0 -c log_replication_commands=on </code>
+All-including in file: <code> -c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_duration=on -c log_error_verbosity=VERBOSE -c log_connections=on -c log_statement=all -c log_lock_waits=on -c log_temp_files=0 -c log_replication_commands=on </code>
+
+Verbose connection/statement/locks in file: <code> -c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_duration=on -c log_error_verbosity=VERBOSE -c log_connections=on -c log_statement=all -c log_lock_waits=on /code>
+
+Verbose statement in file: <code> -c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_duration=on -c log_error_verbosity=VERBOSE -c log_statement=all /code>
+
 
 == Docker ==
 === setup logs ===
