@@ -268,6 +268,37 @@ new_email_domain = substring( p_new_email from (arobase_position_in_email + 1) f
 </pre>
 
 = Transaction =
+Transaction starts with <code>BEGIN</code>
+
+Simple transaction 
+<pre>
+\set AUTOCOMMIT off 
+TRUNCATE TABLE recipe;
+COMMIT;
+BEGIN;
+INSERT INTO recipe(name, serving, source) values ('bread', 2, 'freshloaf.com');
+COMMIT; 
+INSERT INTO recipe(name, serving, source) values ('curry', 4, 'my-curry.com');
+ROLLBACK;
+SELECT * FROM recipe; -- shows bread, but no curry
+</pre>
+
+Complex transaction 
+<pre>
+\set AUTOCOMMIT off 
+TRUNCATE TABLE recipe;
+COMMIT;
+BEGIN;
+INSERT INTO recipe(name, serving, source) values ('bread', 2, 'freshloaf.com');
+SAVEPOINT bread;
+INSERT INTO recipe(name, serving, source) values ('curry', 4, 'my-curry.com');
+SAVEPOINT curry;
+ROLLBACK TO bread;
+SELECT * FROM recipe; -- shows bread, but no curry
+</pre>
+
+
+
 Message <code>current transaction is aborted, commands ignored until end of transaction block</code> points out an error has occured and you didn't rollback. PG will not run any other query, you'll have to ROLLBACK.
 
 = Logging =
