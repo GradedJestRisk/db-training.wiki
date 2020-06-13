@@ -267,6 +267,40 @@ new_email_domain = substring( p_new_email from (arobase_position_in_email + 1) f
 -- new_email_domain = domain-name.com
 </pre>
 
-
 = Transaction =
 Message <code>current transaction is aborted, commands ignored until end of transaction block</code> points out an error has occured and you didn't rollback. PG will not run any other query, you'll have to ROLLBACK.
+
+= Logging =
+[https://www.postgresql.org/docs/current/runtime-config-logging.html API settings]:
+* how
+** logging_collector=on/off
+*** log_directory=PATH
+*** log_filename=PATTERN
+* where
+** log_destination=stderr/csvlog
+* details
+** log_duration=on/off
+** log_error_verbosity=TERSE/DEFAULT/VERBOSE
+* what
+** log_connections=on/off
+** log_statement=dml/mod/all
+** log_lock_waits=on/off
+** log_temp_files=on/off
+** log_replication_commands=all
+
+== All time ==
+
+=== docker container ===
+Pass on command-line using -c SETTING
+<code>docker container run -d postgres:alpine -c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_statement=all /code>
+
+=== docker-compose ===
+Pass on command-line using -c SETTING
+In docker-compose.yml
+<pre>
+image: postgres:alpine
+    command: postgres -c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_statement=all
+</pre>
+
+== Session time ==
+Untested: <code></code>
