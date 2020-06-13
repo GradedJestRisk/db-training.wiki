@@ -285,14 +285,17 @@ Message <code>current transaction is aborted, commands ignored until end of tran
 ** log_connections=on/off
 ** log_statement=dml/mod/all
 ** log_lock_waits=on/off
-** log_temp_files=on/off
-** log_replication_commands=all
+** log_temp_files=0
+** log_replication_commands=on/off
 
-== All time ==
+All-including file: <code>-c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_duration=on -c log_error_verbosity=VERBOSE -c log_connections=on -c log_statement=all -c log_lock_waits=on -c log_temp_files=0 -c log_replication_commands=on </code>
 
-=== docker container ===
+== Docker ==
+=== setup logs ===
+
+=== container ===
 Pass on command-line using -c SETTING
-<code>docker container run -d postgres:alpine -c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_statement=all /code>
+<code>docker container run -d postgres:alpine -c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_statement=all </code>
 
 === docker-compose ===
 Pass on command-line using -c SETTING
@@ -301,6 +304,11 @@ In docker-compose.yml
 image: postgres:alpine
     command: postgres -c logging_collector=on -c log_destination=stderr -c log_directory=/tmp -c log_statement=all
 </pre>
+
+=== access logs ===
+List:
+* get log name: <code>docker exec -it CONTAINER_ID ls /tmp/postgresql-*.log</code>
+* watch log: <code>docker exec -it CONTAINER_ID tail -f /tmp/postgresql-2020-06-13_142349.log</code>
 
 == Session time ==
 Untested: <code></code>
