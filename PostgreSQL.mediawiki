@@ -66,6 +66,23 @@ Steps:
 * create database: <code> create database sandbox; </code>
 * switch to database <code> \connect sandbox; </code>
 
+Or, with a one-liner
+<pre>
+mkdir -p PATH_TO_DB_DATA_STORAGE
+docker run 
+  --name    CONTAINER_NAME
+  --publish 5432:5432 
+  --env     POSTGRES_DB=DATABASE_NAME
+  --env     POSTGRES_USER=USER_NAME
+  --env     POSTGRES_PASSWORD=USER_PASSWORD
+  --volume  PATH_TO_DB_DATA_STORAGE:/var/lib/postgresql/data 
+  --detach
+  postgres
+</pre>
+
+
+
+
 Load a sample database
 * [http://www.postgresqltutorial.com/wp-content/uploads/2019/05/dvdrental.zip get backup]
 * extract it, whould get a .tar file
