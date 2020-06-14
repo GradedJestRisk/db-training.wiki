@@ -71,7 +71,7 @@ Or, with a one-liner
 mkdir -p PATH_TO_DB_DATA_STORAGE
 docker run 
   --name    CONTAINER_NAME
-  --publish 5432:5432 
+  --publish LOCAL_PORT:5432 
   --env     POSTGRES_DB=DATABASE_NAME
   --env     POSTGRES_USER=USER_NAME
   --env     POSTGRES_PASSWORD=USER_PASSWORD
