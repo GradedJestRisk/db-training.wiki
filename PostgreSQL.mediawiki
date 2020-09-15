@@ -285,6 +285,16 @@ new_email_domain = substring( p_new_email from (arobase_position_in_email + 1) f
 </pre>
 
 = Transaction =
+
+== isolation level ==
+[https://pgdash.io/blog/postgres-transactions.html 3 levels]:
+* read committed: transaction T1 will not see T2 data before T2 has commited
+* repeatable read (defauklt): transaction T1 will always read the same data until T1 has commited (even if T2 has changed it it the meanwhile)
+* serializable: transaction T1 cannot update data if these have been modified in the meanwhile (an error "could not serialize access" is thrown)
+
+To chnage it: <code>SET SESSION <ISOLATION_LEVEL></code>
+
+== Syntax ==
 Transaction starts with <code>BEGIN</code>
 
 Simple transaction 
