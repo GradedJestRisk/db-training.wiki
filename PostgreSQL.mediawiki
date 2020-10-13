@@ -2,8 +2,10 @@
 
 Note: 
 * pg stands for PostgreSQL daemon
+* DB is accessible through URL-like [https://www.connectionstrings.com/postgresql/ adresses] <code>postgres://<USERNAME>:<PASSWORD>@<HOST>:<PORT>/<DB_NAME>/code>
 * pg_cli stands for PostgreSQL command-line interface (<code>psql</code>)
 * ALWAYS end pg_cli instructions with semicolon ;
+* pg_cli connect this way <code>psql postgres://postgres@localhost:5432/my_database </code>
 
 Links:
 * [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 cheatsheet]
