@@ -182,6 +182,16 @@ Steps:
 * remove cluster
 * import <code> psql -f BACKUP_FILE_NAME postgres </code>
 
+== import ==
+
+<code>pg_restore</code>
+
+Dump content is encrypted, so to search 
+* objects name only <code>pg_restore -l <FILE-NAME></code>
+* search instruction <code> pg_restore <FILE-NAME>-f - | grep <INSTRUCTION></code>
+* extract all <code>pg_restore <DUMP-FILE-NAME> -f - > <EXTRACTED-SQL-FILE-NAME>
+
+Import specified: <code>pg_restore <DUMP-FILE-NAME> --use-list <OBJECT-LIST-FILE-NAME></code>
 
 = User =
 == Reset admin password ==
