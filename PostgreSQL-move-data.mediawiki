@@ -46,4 +46,135 @@ Import specified: <code>pg_restore <DUMP-FILE-NAME> --use-list <OBJECT-LIST-FILE
 
 = Move data chunks =
 [https://til.codes/using-postgres-copy-command-to-copy-data-from-one-server-to-another/ Overview]
+
+Solutions:
+- shell access to remote server: <code>COPY</code>
+- NO shell access to remote server (access only through <code> psql </code>) : <code>\COPY</code>
+
+= \COPY =
+Use temporary file
+<pre>
+// Connect remotely to source database using psql
+\COPY users TO 'users.csv' CSV HEADER
+
+// Connect remotely to target database using psql
+\COPY users FROM 'users.csv' WITH CSV HEADER;
+</pre>
+
+Use temporary file and a unix stream to filter data to be imported ?
+<pre>
+psql
+    -h localhost \
+    -d your_primary_db \
+    -U postgres -c \
+    "\copy users (id, email, first_name, last_name) from STDIN
+    with delimiter as ','" \ < /tmp/users.csv
+</pre>
  
+From a remote database to another remote database
+
+<pre>
+// SOURCE
+psql \
+    -U user_name \
+    -h production_server \
+    -d database_name \
+    -c "\\copy users to stdout" | \
+// TARGET
+psql -U user_name \
+    -h staging_server \
+    -d database_name \
+    -c "\\copy users from stdin"
+</pre>
+
+Ie on localhost database, from source to target schema, on <code>foo</code> table
+
+<pre>
+
+// Create dataset
+CREATE DATABASE source; 
+\CONNECT source;
+CREATE TABLE foo (ID INTEGER PRIMARY KEY);
+INSERT INTO foo VALUES (1);
+INSERT INTO foo VALUES (2);
+
+CREATE DATABASE target; 
+\CONNECT target;
+CREATE TABLE foo (ID INTEGER PRIMARY KEY);  
+INSERT INTO foo VALUES (0);
+INSERT INTO foo VALUES (1);
+
+// Copy
+psql \
+    -U postgres \
+    -h localhost \
+    -d source \
+    -c "\\copy foo to stdout" | \
+psql -U postgres \
+    -h localhost \
+    -d target \
+    -c "\\copy foo from stdin"
+</pre>
+
+Note: <code>\COPY<code> does not:
+- create table structure
+- disable constraints (especially PK)
+- ROLLBACK on error
+
+So, in the exmaple below, you get the error message and no row imported
+<pre>
+ERROR:  duplicate key value violates unique constraint "foo_pkey"
+DETAIL:  Key (id)=(1) already exists.
+CONTEXT:  COPY foo, line 1
+</pre>
+
+You need to delete the offending record to get it working: <code>DELETE FROM foo WHERE id=1;<code> 
+
+<pre>
+
+// launch copy, get 
+COPY 2
+
+// Check imported data
+\CONNECT target
+SELECT * FROM foo;
+|------|
+| id   |
+|------|
+| 0    |
+| 1    |
+| 2    |
++------+
+</pre>
+
+Ramp up to avoid this ! Use SQL query
+<pre>
+\CONNECT source;
+CREATE TABLE foo (ID INTEGER PRIMARY KEY);
+INSERT INTO foo VALUES (1);
+
+
+psql \
+    -U postgres \
+    -h localhost \
+    -d source \
+    -c "\\copy (SELECT * FROM foo WHERE id>=3) to stdout" | \
+psql -U postgres \
+    -h localhost \
+    -d target \
+    -c "\\copy foo from stdin"
+COPY 1
+
+// Check imported data
+\CONNECT target
+SELECT * FROM foo;
++------+
+| id   |
+|------|
+| 0    |
+| 1    |
+| 2    |
+| 3    |
++------+
+</pre>
+
