@@ -121,9 +121,9 @@ psql -U postgres \
 </pre>
 
 Note: <code>\COPY</code> does NOT:
-- create table structure
-- disable constraints (especially PK)
-- ROLLBACK on error
+* create table structure
+* disable constraints (especially PK)
+* ROLLBACK on error
 
 So, in the example below, you get the error message and no row imported
 <pre>
@@ -132,8 +132,9 @@ DETAIL:  Key (id)=(1) already exists.
 CONTEXT:  COPY foo, line 1
 </pre>
 
-You need to delete the offending record to get it working: <code>DELETE FROM foo WHERE id=1;<code> 
+You need to delete the offending record to get it working: <code>DELETE FROM foo WHERE id=1;</code> 
 
+Then try again
 <pre>
 
 // launch copy, get 
