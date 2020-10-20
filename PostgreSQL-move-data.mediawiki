@@ -1,0 +1,49 @@
+= Backup =
+
+== Old-school : backup PG files ==
+(Here, data does NOT limit to table data, but also indexes, roles, code and include all cluster's database)
+Steps:
+* in pg_cli, get directory <code> SHOW data_directory; </code>
+* stop pg  <code> sudo systemctl stop postgresql </code>
+* check it's stopped  <code> sudo systemctl status postgresql </code>, should give <code> (..) Stopped PostgreSQL RDBMS. </code>
+* backup the directory
+* start pg  <code> sudo systemctl start postgresql </code>
+* check it's started  <code> sudo systemctl status postgresql </code>, should give <code> (..) Started PostgreSQL RDBMS. </code>
+
+== One schema ==
+Key points:
+* on a single database 
+* exports : all instance data (table data + DDL (table structure - index definition) )
+* does NOT exports: database container, user, role, index data
+* produce SQL queries, so fully compatible between version/architectures..
+<br/>
+Steps:
+* export <code> pg_dump -h HOST_NAME -p PORT_NUMBER -U USER_NAME DATABASE_NAME > BACKUP_FILE_NAME </code>
+* remove database
+* create database
+* import <code> psql -h HOST_NAME -p PORT_NUMBER DATABASE_NAME < BACKUP_FILE_NAME </code>
+* collect statistics
+
+== One cluster ==
+On each and every database of the cluster <br/>
+Exports everything
+<br/>
+Steps:
+* export <code> pg_dumpall -h HOST_NAME -p PORT_NUMBER -U USER_NAME > BACKUP_FILE_NAME </code>
+* remove cluster
+* import <code> psql -f BACKUP_FILE_NAME postgres </code>
+
+== import ==
+
+<code>pg_restore</code>
+
+Dump content is encrypted, so to search 
+* objects name only <code>pg_restore -l <FILE-NAME></code>
+* search instruction <code> pg_restore <FILE-NAME>-f - | grep <INSTRUCTION></code>
+* extract all <code>pg_restore <DUMP-FILE-NAME> -f - > <EXTRACTED-SQL-FILE-NAME>
+
+Import specified: <code>pg_restore <DUMP-FILE-NAME> --use-list <OBJECT-LIST-FILE-NAME></code>
+
+= Move data chunks =
+[https://til.codes/using-postgres-copy-command-to-copy-data-from-one-server-to-another/ Overview]
+ 
