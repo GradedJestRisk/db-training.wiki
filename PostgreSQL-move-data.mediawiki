@@ -48,10 +48,12 @@ Import specified: <code>pg_restore <DUMP-FILE-NAME> --use-list <OBJECT-LIST-FILE
 [https://til.codes/using-postgres-copy-command-to-copy-data-from-one-server-to-another/ Overview]
 
 Solutions:
-- shell access to remote server: <code>COPY</code>
-- NO shell access to remote server (access only through <code> psql </code>) : <code>\COPY</code>
+* shell access to remote server: <code>COPY</code>
+* NO shell access to remote server (access only through <code> psql </code>) : <code>\COPY</code>
 
-= \COPY =
+== \COPY ==
+
+=== Syntax ===
 Use temporary file
 <pre>
 // Connect remotely to source database using psql
@@ -89,6 +91,8 @@ psql -U user_name \
 
 Ie on localhost database, from source to target schema, on <code>foo</code> table
 
+=== A first try ===
+
 <pre>
 
 // Create dataset
@@ -116,12 +120,12 @@ psql -U postgres \
     -c "\\copy foo from stdin"
 </pre>
 
-Note: <code>\COPY<code> does not:
+Note: <code>\COPY</code> does NOT:
 - create table structure
 - disable constraints (especially PK)
 - ROLLBACK on error
 
-So, in the exmaple below, you get the error message and no row imported
+So, in the example below, you get the error message and no row imported
 <pre>
 ERROR:  duplicate key value violates unique constraint "foo_pkey"
 DETAIL:  Key (id)=(1) already exists.
@@ -146,6 +150,8 @@ SELECT * FROM foo;
 | 2    |
 +------+
 </pre>
+
+=== A better way ===
 
 Ramp up to avoid this ! Use SQL query
 <pre>
