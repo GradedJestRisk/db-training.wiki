@@ -1,17 +1,17 @@
 List:
-- a physical server (machine) can host several instances of postgreSQL server program (aka "postgreSQL server")
-- a postgreSQL server listen on a single network port (eg 5432)
-- a postgreSQL server expose several databases
-- a database contains 1 (public) or more schema
-- a schema contains objects (table, views)
+* a physical server (machine) can host several instances of postgreSQL server program (aka "postgreSQL server")
+* a postgreSQL server listen on a single network port (eg 5432)
+* a postgreSQL server expose several databases
+* a database contains 1 (public) or more schema
+* a schema contains objects (table, views)
 
 Rights
-- a role contains permissions to database, schema, tables
+* a role contains permissions to database, schema, tables
 
 User:
-- each user should be created (except when OS users are used)
-- each user has a role by default
-- each user can be granted additional roles
+* each user should be created (except when OS users are used) on the database to access it
+* each user has a role by default (permission to CONNECT TO DATABASE)
+* each user can be granted additional roles
 
 <pre>
 
