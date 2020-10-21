@@ -97,13 +97,13 @@ Ie on localhost database, from source to target schema, on <code>foo</code> tabl
 
 // Create dataset
 CREATE DATABASE source; 
-\CONNECT source;
+CONNECT source;
 CREATE TABLE foo (ID INTEGER PRIMARY KEY);
 INSERT INTO foo VALUES (1);
 INSERT INTO foo VALUES (2);
 
 CREATE DATABASE target; 
-\CONNECT target;
+CONNECT target;
 CREATE TABLE foo (ID INTEGER PRIMARY KEY);  
 INSERT INTO foo VALUES (0);
 INSERT INTO foo VALUES (1);
@@ -141,7 +141,7 @@ Then try again
 COPY 2
 
 // Check imported data
-\CONNECT target
+CONNECT target
 SELECT * FROM foo;
 |------|
 | id   |
@@ -156,7 +156,7 @@ SELECT * FROM foo;
 
 Ramp up to avoid this ! Use SQL query
 <pre>
-\CONNECT source;
+CONNECT source;
 CREATE TABLE foo (ID INTEGER PRIMARY KEY);
 INSERT INTO foo VALUES (1);
 
