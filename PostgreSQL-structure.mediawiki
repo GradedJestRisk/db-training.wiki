@@ -1,0 +1,49 @@
+List:
+- a postgreSQL server listen to a network port (eg 5432)
+- a postgreSQL server expose several database
+- a database contains 1 (public) or more schema
+- a schema contains objects (table, views)
+
+Rights
+- a role contains permissions to database, schema, tables
+
+User:
+- each user should be created (except when OS users are used)
+- each user has a role by default
+- each user can be granted additional roles
+
+<pre>
+
+CREATE DATABASE database1;
+CONNECT database1;
+
+CREATE SCHEMA schema1;
+CREATE TABLE schema1.foo (id INTEGER);
+INSERT INTO schema1.foo (id) VALUES (1);
+
+CREATE SCHEMA schema2;
+CREATE TABLE schema2.bar (id INTEGER);CREATE SCHEMA
+INSERT INTO schema2.bar (id) VALUES (1);
+
+CREATE USER user1;
+CREATE USER user2;
+
+GRANT USAGE ON SCHEMA schema1 TO user1;
+
+GRANT USAGE ON SCHEMA schema2 TO user1;
+GRANT USAGE ON SCHEMA schema2 TO user2;
+
+// user1
+SELECT * FROM schema1.foo;
+SELECT * FROM schema2.bar;
+
+// user2
+SELECT * FROM schema1.foo; // no relations
+SELECT * FROM schema2.bar; 
+
+// user1
+DROP SCHEMA schema1;
+SELECT * FROM schema1.foo; // no relations
+SELECT * FROM schema2.bar; // OK
+
+</pre>
