@@ -28,23 +28,34 @@ INSERT INTO schema2.bar (id) VALUES (1);
 
 CREATE USER user1;
 CREATE USER user2;
+GRANT CONNECT ON DATABASE database1 TO user1;
+GRANT CONNECT ON DATABASE database1 TO user2;
+
 
 GRANT USAGE ON SCHEMA schema1 TO user1;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA schema1 TO user1;
 
 GRANT USAGE ON SCHEMA schema2 TO user1;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA schema2 TO user1;
 GRANT USAGE ON SCHEMA schema2 TO user2;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA schema2 TO user2;
 
-// user1
+CONNECT database1 user1;
 SELECT * FROM schema1.foo;
 SELECT * FROM schema2.bar;
 
-// user2
-SELECT * FROM schema1.foo; // no relations
+CONNECT database1 user2;
+SELECT * FROM schema1.foo; // relation does not exists
 SELECT * FROM schema2.bar; 
 
-// user1
-DROP SCHEMA schema1;
-SELECT * FROM schema1.foo; // no relations
+CONNECT database1 user1;
+DROP SCHEMA schema1 CASCADE;
+SELECT * FROM schema1.foo; // relation does not exists
 SELECT * FROM schema2.bar; // OK
 
+CONNECT postgres postgres;
+GRANT CREATE ON DATABASE test TO user1; // this allow schema creation within an database
+CONNECT database1 user1;
+CREATE DATABASE database2; // permission denied to create database
+CREATE SCHEMA schema1;
 </pre>
