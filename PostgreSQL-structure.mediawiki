@@ -14,7 +14,37 @@ User:
 * each user has a role by default (permission to CONNECT TO DATABASE)
 * each user can be granted additional roles
 
-= Share schema among users = 
+= Deal with schema access rights = 
+
+<code>public</code> is the default schema. Its default privileges are lax, see [https://stackoverflow.com/questions/17338621/what-grant-usage-on-schema-exactly-do/28849656#28849656 SO]
+<blockquote>
+Your confusion may arise from the fact that the public schema has a default GRANT of all rights to the role public, which every user/group is a member of. So everyone already has usage on that schema.
+</blockquote>
+
+You'll need further knowledge if you're about to create a schema.
+
+List:
+* get user current roles
+** <code> \du </code>
+* grant schema creation 
+** <code>GRANT CREATE ON DATABASE test TO user1;</code>
+* grant DML (SELECT, INSERT,..) in schema (if not schema owner):  
+** <code>GRANT USAGE ON SCHEMA schema1 TO user1;</code>
+** <code> GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA schema1 TO user1;</code>
+* grant DDL (CREATE TABLE..) in schema (if not schema owner):
+** <code>GRANT CREATE ON SCHEMA schema1 TO user1;</code>
+
+Check what privileges you end with
+<pre>
+SELECT 
+   table_catalog, table_schema, table_name, privilege_type, grantor, grantee
+FROM   
+   information_schema.table_privileges 
+WHERE grantee = <USERNAME>;
+</pre>
+
+
+== Practical case ==
 <pre>
 CREATE DATABASE database1;
 CONNECT database1;
@@ -31,7 +61,6 @@ CREATE USER user1;
 CREATE USER user2;
 GRANT CONNECT ON DATABASE database1 TO user1;
 GRANT CONNECT ON DATABASE database1 TO user2;
-
 
 GRANT USAGE ON SCHEMA schema1 TO user1;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA schema1 TO user1;
