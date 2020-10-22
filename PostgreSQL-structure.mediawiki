@@ -1,3 +1,4 @@
+= General =
 List:
 * a physical server (machine) can host several instances of postgreSQL server program (aka "postgreSQL server")
 * a postgreSQL server listen on a single network port (eg 5432)
@@ -13,6 +14,7 @@ User:
 * each user has a role by default (permission to CONNECT TO DATABASE)
 * each user can be granted additional roles
 
+= Share schema among users = 
 <pre>
 
 CREATE DATABASE database1;
@@ -58,4 +60,76 @@ GRANT CREATE ON DATABASE test TO user1; // this allow schema creation within an 
 CONNECT database1 user1;
 CREATE DATABASE database2; // permission denied to create database
 CREATE SCHEMA schema1;
+</pre>
+
+= Segregate data in schema =
+
+You can store data in one database but different schemas, according to:
+* security, then grant appropriate right to different users
+* data type, to force decoupling, keeping one user for all schemas
+* data lifecycle, eg. volatile vs. permanent data
+* data technical type, eg. keeping BLOB in separate schema (to deal with tablespace ?)
+
+== Example ==
+
+Goal:
+* one user
+* volatile tables (should be removed in one-liner, whatever referencial constraint exists)
+* permanent tables
+
+This can be used for:
+* volatile tables being daily restored, using <code>pg_restore</code>
+* permanent tables being partially restored, using <code>psql --command COPY</code> 
+
+</pre>
+CREATE SCHEMA permanent_tables;
+
+CREATE TABLE referenced (id INTEGER PRIMARY KEY);
+INSERT INTO referenced(id) VALUES(1);
+INSERT INTO referenced(id) VALUES(2);
+ALTER TABLE referenced SET SCHEMA permanent_tables;
+
+SELECT * FROM permanent_tables.referenced;
+
+SHOW search_path;
+SET search_path TO "$user", public, permanent_tables;
+SELECT * FROM referenced;
+ALTER ROLE pix_db_repl_6538 SET search_path TO "$user", public, permanent_tables;
+
+CREATE TABLE referencing (
+	id INTEGER PRIMARY KEY,
+	external_id INTEGER,
+	CONSTRAINT fk FOREIGN KEY(external_id)
+		REFERENCES referenced(id)
+);
+
+INSERT INTO referencing (id, external_id) VALUES (1,1);
+INSERT INTO referencing (id, external_id) VALUES (2,2);
+
+CREATE SCHEMA volatile_tables;
+ALTER TABLE referencing SET SCHEMA volatile_tables;
+SELECT * FROM volatile_tables.referencing;
+
+SET search_path TO "$user", public, permanent_tables, volatile_tables;
+SELECT * FROM referencing;
+
+INSERT INTO referencing (id, external_id) VALUES (3,2);
+
+DROP SCHEMA volatile_tables CASCADE;
+SHOW search_path;
+
+SELECT * FROM referencing; // relation does not exists
+
+CREATE SCHEMA volatile_tables;
+
+CREATE TABLE volatile_tables.referencing (
+	id INTEGER PRIMARY KEY,
+	external_id INTEGER,
+	CONSTRAINT fk FOREIGN KEY(external_id)
+		REFERENCES referenced(id)
+);
+
+INSERT INTO referencing (id, external_id) VALUES (1,1);
+INSERT INTO referencing (id, external_id) VALUES (2,2);
+
 </pre>
