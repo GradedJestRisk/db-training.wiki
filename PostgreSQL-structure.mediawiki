@@ -16,7 +16,6 @@ User:
 
 = Share schema among users = 
 <pre>
-
 CREATE DATABASE database1;
 CONNECT database1;
 
@@ -81,7 +80,7 @@ This can be used for:
 * volatile tables being daily restored, using <code>pg_restore</code>
 * permanent tables being partially restored, using <code>psql --command COPY</code> 
 
-</pre>
+<pre>
 CREATE SCHEMA permanent_tables;
 
 CREATE TABLE referenced (id INTEGER PRIMARY KEY);
