@@ -25,7 +25,6 @@ To batch queries
 * display only error message: -q (--quiet)
 
 
-
 == Interactive command ==
 List:
 * quit: \q
@@ -38,6 +37,21 @@ List:
 * get version <code> SELECT version();</code>
 * change current user password <code>\password</code>
 * show procedure/function source (read-only): \ef PROCEDURE_NAME
+
+== variable ==
+<pre>
+foo=id   
+echo $foo
+psql postgresql://postgres@localhost:5432/pix --variable foo=$foo
+CREATE TABLE test(id int);
+INSERT INTO test VALUES (1);
+SELECT * FROM test WHERE :foo=1;
+ id 
+----
+  1
+(1 row)
+</pre>
+
 
 
 == Hello, world ==
