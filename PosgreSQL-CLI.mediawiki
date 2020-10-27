@@ -39,6 +39,21 @@ List:
 * show procedure/function source (read-only): \ef PROCEDURE_NAME
 
 == variable ==
+
+Simple
+<pre>
+psql postgresql://postgres@localhost:5432/pix --variable user_count=10  
+select * from  generate_series(1,:user_count);
+ generate_series 
+-----------------
+               1
+(..)
+               9
+              10
+(10 rows)
+</pre>
+
+Using bash environement
 <pre>
 foo=id   
 echo $foo
