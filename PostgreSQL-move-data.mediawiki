@@ -38,9 +38,9 @@ Steps:
 <code>pg_restore</code>
 
 Dump content is encrypted, so to search 
-* objects name only <code>pg_restore -l <FILE-NAME></code>
-* search instruction <code> pg_restore <FILE-NAME>-f - | grep <INSTRUCTION></code>
-* extract all <code>pg_restore <DUMP-FILE-NAME> -f - > <EXTRACTED-SQL-FILE-NAME>
+* objects name only : <code> pg_restore -l <FILE-NAME></code>
+* search instruction : <code> pg_restore <FILE-NAME>-f - | grep <INSTRUCTION></code>
+* extract all : <code>pg_restore <ENCRYPTED_DUMP_FILENAME>.pgsql -f - > <HUMAN_READBALE_DUMP_FILENAME>.sql</code>
 
 Import specified: <code>pg_restore <DUMP-FILE-NAME> --use-list <OBJECT-LIST-FILE-NAME></code>
 
