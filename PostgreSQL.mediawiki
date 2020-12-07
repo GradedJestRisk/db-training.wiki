@@ -341,3 +341,21 @@ List:
 
 == Session time ==
 Untested: <code></code>
+
+= Delete data =
+
+== Some rows ==
+List:
+* no dependencies: <code>DELETE FROM TABLE foo WHERE id = 1; </code>
+* dependencies: <code>DELETE FROM TABLE foo WHERE id = 1 CASCADE; </code>
+
+== A whole table ==
+List:
+* no dependencies (DELETE privilege, slow, no space reclaim without VACUUM): <code>DELETE FROM TABLE foo; </code>
+* no dependencies (TRUNCATE privilege,  ACCESS EXCLUSIVE lock): <code>TRUNCATE TABLE foo; </code>
+* dependencies: <code>TRUNCATE TABLE foo CASCADE; </code>
+
+TRUNCATE may have unintended consequences regarding transactions, check the  [https://www.postgresql.org/docs/current/sql-truncate.html docs]
+
+== A single row and its dependencies =
+[https://github.com/trlorenz/PG-recursively_delete Script here]
