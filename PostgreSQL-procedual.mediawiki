@@ -1,0 +1,43 @@
+[https://www.postgresql.org/docs/current/xplang.html Documentation]
+
+Postgresql can natively call:
+* pg/plsql
+* perl
+* python
+
+[https://www.postgresql.org/docs/current/external-pl.html Documentation]
+With extension:
+* Java
+* JavaScript
+* shell
+
+= Shell =
+https://github.com/petere/plsh
+
+Can't access database
+
+
+= JavaScript =
+
+Can access database
+
+== Install ==
+Docker
+[https://hub.docker.com/r/clkao/postgres-plv8/ Here]
+
+Native
+[https://plv8.github.io/#building-for-macos-linux Documentation]
+
+
+<pre>
+CREATE EXTENSION plv8;
+DO $$plv8.elog(NOTICE, "Hello, world!"); $$ LANGUAGE plv8;
+<pre>
+
+=== Access DB ====
+
+https://plv8.github.io/#database-access-via-spi
+
+=== Track row change ===
+[https://www.npmjs.com/package/plv8-git Crazy idea]
+
