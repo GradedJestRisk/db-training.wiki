@@ -11,6 +11,7 @@ That means that your client application must send each query to the database ser
 
 = Why not ? =
 [https://postgres.cz/wiki/PL/pgSQL_(en)#Inappropriate_use_of_the_PL.2FpgSQL_language Rationale here]
+
 List:
 * interactive application
 * massive in-memory data manipulation (array), not in DB tables
