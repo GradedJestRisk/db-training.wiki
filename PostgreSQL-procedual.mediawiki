@@ -41,7 +41,7 @@ Native
 <pre>
 CREATE EXTENSION plv8;
 DO $$plv8.elog(NOTICE, "Hello, world!"); $$ LANGUAGE plv8;
-<pre>
+</pre>
 
 == Access DB ==
 
