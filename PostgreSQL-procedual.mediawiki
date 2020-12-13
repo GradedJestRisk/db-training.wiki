@@ -22,8 +22,17 @@ Can't access database
 Can access database
 
 == Install ==
-Docker
+
+=== Docker ===
+
+==== DockerHub image ====
 [https://hub.docker.com/r/clkao/postgres-plv8/ Here]
+
+==== Custom image ====
+Start with https://github.com/clkao/docker-postgres-plv8/blob/master/12-2/Dockerfile
+<pre>
+docker build -t plv8:12-2 .
+</pre>
 
 Native
 [https://plv8.github.io/#building-for-macos-linux Documentation]
@@ -34,10 +43,52 @@ CREATE EXTENSION plv8;
 DO $$plv8.elog(NOTICE, "Hello, world!"); $$ LANGUAGE plv8;
 <pre>
 
-=== Access DB ====
+== Access DB ==
 
 https://plv8.github.io/#database-access-via-spi
 
-=== Track row change ===
+== Track row change ==
 [https://www.npmjs.com/package/plv8-git Crazy idea]
+
+=== Install ===
+<pre>
+npm install plv8-git
+
+psql -c "
+  create extension if not exists plv8;
+  select plv8_version();
+"
+
+psql -f node_modules/plv8-git/queries/create-git-functions.sql
+</pre>
+
+
+=== Test ===
+
+<pre>
+create table test_table(
+  id int,
+  text text,
+  git json
+);
+
+create trigger test_table_git_track_trigger
+  before insert or update
+  on test_table for each row
+  execute procedure git_track();
+
+
+insert into test_table(id, text)
+values(1, 'item 1 old content');
+
+update test_table
+set text = 'item 1 new content'
+where id = 1;
+
+select git_log(git)
+from test_table
+where id = 1
+</pre>
+
+
 
