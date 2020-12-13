@@ -12,9 +12,9 @@ That means that your client application must send each query to the database ser
 = Why not ? =
 [https://postgres.cz/wiki/PL/pgSQL_(en)#Inappropriate_use_of_the_PL.2FpgSQL_language Rationale here]
 
-List:
+Do not use for:
 * interactive application
-* massive in-memory data manipulation (array), not in DB tables
+* massive data manipulation in  memory (eg. array) instead of DB tables
 * I/O operations
 * recursive calls
 
