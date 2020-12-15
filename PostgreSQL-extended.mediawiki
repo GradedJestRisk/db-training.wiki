@@ -78,30 +78,38 @@ COPY hstore.sql /docker-entrypoint-initdb.d
 
 ==== Docker ====
 <pre>
-# Start a DB image
+
+# Start a container from PG alpine
 docker stop postgres_http
 docker rm postgres_http
 docker run --detach  --env POSTGRES_HOST_AUTH_METHOD=trust --publish 5432:5432 --name postgres_http postgres:alpine
+
 # Put extension code into container
 cd /tmp
 git clone https://github.com/pramsey/pgsql-http.git
 docker cp ./pgsql-http postgres_http:/tmp
+
 # Install build packages
 docker exec  -it postgres_http  bash
 apk update && apk upgrade && apk add --update alpine-sdk
 apk add --no-cache bash git openssh make cmake curl-dev clang llvm9
 cd /tmp/pgsql-http
+
 # Build extension
 make
 make install
+
 # Test 
 psql -U postgres
 CREATE EXTENSION http;
 SELECT status, content_type, content::json->>'data' AS data
   FROM http_put('http://httpbin.org/put', 'some text', 'text/plain');
-# Create image
 exit
-docker commit postgres_http latest
+exit
+
+# Create image
+docker commit 
+docker image tag <PREVIOUS_SHA> pgsql-http:latest
 </pre>
 
 -- psql
