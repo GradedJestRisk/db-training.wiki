@@ -102,18 +102,22 @@ make install
 # Test 
 psql -U postgres
 CREATE EXTENSION http;
-SELECT status, content_type, content::json->>'data' AS data
-  FROM http_put('http://httpbin.org/put', 'some text', 'text/plain');
+SELECT content FROM http_get('http://httpbin.org/ip');
 exit
 exit
 
 # Create image
 docker commit 
 docker image tag <PREVIOUS_SHA> pgsql-http:latest
-</pre>
 
--- psql
+# Use image
+docker run --detach  --env POSTGRES_HOST_AUTH_METHOD=trust --publish 5432:5432 --name postgres_http pgsql-http:latest
+
+# Test image
+psql postgres://postgres@localhost:5432
+CREATE EXTENSION http;
 SELECT content FROM http_get('http://httpbin.org/ip');
+
 </pre>
 
 === Use ===
@@ -121,6 +125,9 @@ SELECT content FROM http_get('http://httpbin.org/ip');
 <pre>
 -- Activate extension
 CREATE EXTENSION http;
+
+-- Make GET
+SELECT content FROM http_get('http://httpbin.org/ip');
 
 -- Make PUT
 SELECT status, content_type, content::json->>'data' AS data
