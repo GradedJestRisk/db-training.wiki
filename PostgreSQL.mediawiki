@@ -96,8 +96,6 @@ Load a sample database
 * check content: <code> SELECT COUNT(*) FROM city;</code>
 
 
-= Setup =
-All settings (otherwise stated), go to your personal settings file <code> ~/.psqlrc </code> 
 
 == Disable implicit COMMIT ==
 
