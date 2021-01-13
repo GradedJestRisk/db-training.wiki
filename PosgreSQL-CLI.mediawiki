@@ -1,6 +1,6 @@
 = native (psql) =
 
-== General ==
+== general ==
 Reminder: 
 * every not-escaped command should end with a semicolon (;) !!
 * on <code> ERROR: current transaction is aborted, commands ignored until end of transaction block <code>, you should rollback </code>
@@ -9,7 +9,7 @@ Reminder:
 == setup ==
 All settings (otherwise stated), go to your personal settings file <code> ~/.psqlrc </code> 
 
-== CLI options ==
+== parameter ==
 
 Common options:
 * shortest: <code>psql posgres://<USER_NAME>@<HOST_NAME>:<PORT_NUMBER>/<DATABASE_NAME> </code>
