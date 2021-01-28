@@ -357,3 +357,8 @@ TRUNCATE may have unintended consequences regarding transactions, check the  [ht
 
 == A single row and its dependencies =
 [https://github.com/trlorenz/PG-recursively_delete Script here]
+
+= Lint =
+
+List:
+- static, no DB / python: [https://github.com/markdrago/pgsanity pgsanity]
