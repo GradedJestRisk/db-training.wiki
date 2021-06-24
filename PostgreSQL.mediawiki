@@ -1,11 +1,12 @@
 = General =
 
 Note: 
-* pg stands for PostgreSQL daemon
-* DB is accessible through URL-like [https://www.connectionstrings.com/postgresql/ adresses] <code>postgres://<USERNAME>:<PASSWORD>@<HOST>:<PORT>/<DB_NAME>/code>
+* <code>pg</code> stands for PostgreSQL daemon
+* DB is accessible through URL-like [https://www.connectionstrings.com/postgresql/ adresses], <code>postgres://<USERNAME>:<PASSWORD>@<HOST>:<PORT>/<DB_NAME></code>, eg postgres://foo:bar@localhost:5432/videotapes</code>
 * pg_cli stands for PostgreSQL command-line interface (<code>psql</code>)
 * ALWAYS end pg_cli instructions with semicolon ;
 * pg_cli connect this way <code>psql postgres://postgres@localhost:5432/my_database </code>
+* default port is 5432, but can be altered in  <code> /etc/postgresql/<VERSION>/main/postgresql.conf</code> (ubuntu)
 
 Links:
 * [https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546 cheatsheet]
@@ -88,9 +89,6 @@ docker run
   postgres
 </pre>
 
-
-
-
 Load a sample database
 * [http://www.postgresqltutorial.com/wp-content/uploads/2019/05/dvdrental.zip get backup]
 * extract it, whould get a .tar file
@@ -100,8 +98,6 @@ Load a sample database
 * connect: <code>  docker exec -it --user postgres PostgreSQL psql -d dvdrental </code>
 * list tables <code> \dt </code>
 * check content: <code> SELECT COUNT(*) FROM city;</code>
-
-
 
 == Disable implicit COMMIT ==
 
