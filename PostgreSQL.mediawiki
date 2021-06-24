@@ -12,8 +12,14 @@ Links:
 * [https://www.postgresql.org/docs/current/catalogs.html metamodel]
 
 List:
-* stop postgresql service: <code> sudo service postgresql stop </code>
-* start server: <code> pg_ctl start -l logfile </code>
+* check ps is running 
+** <code>pg_lsclusters</code>
+** <code>systemctl list-unit-files | grep enabled | grep postgres</code>
+** <code>pgrep -u postgres -fa -- -D</code>
+* stop postgresql service:
+** <code> sudo service postgresql stop </code>
+** you may need to use version <code> sudo systemctl stop postgresql@12-main </code>
+* start server: <code> pg_ctl start -l logfile </code> or [https://mydbanotebook.org/post/troubleshooting-01/ here]
 
 = Install =
 
@@ -355,7 +361,7 @@ List:
 
 TRUNCATE may have unintended consequences regarding transactions, check the  [https://www.postgresql.org/docs/current/sql-truncate.html docs]
 
-== A single row and its dependencies =
+== A single row and its dependencies ==
 [https://github.com/trlorenz/PG-recursively_delete Script here]
 
 = Lint =
