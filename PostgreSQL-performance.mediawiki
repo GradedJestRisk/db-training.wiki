@@ -9,6 +9,9 @@ node --eval "console.log(require('pg-connection-string').parse(process.argv[1]))
 
 = Check schema identity =
 
+== Node ==
+Untested: https://github.com/michaelsogos/pg-diff
+
 == Python ==
 
 Get source at https://github.com/bucardo/check_postgres/blob/master/check_postgres.pl
