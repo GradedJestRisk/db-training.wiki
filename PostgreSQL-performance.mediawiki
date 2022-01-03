@@ -1,8 +1,18 @@
+= Parse connection string =
+
+<pre>
+npm install --global pg-connection-string;
+node --eval "console.log(require('pg-connection-string').parse(process.argv[1]));" $DATABASE_URL
+<pre>
+
 = Check schema identity =
 
 == Python ==
 
 Get source at https://github.com/bucardo/check_postgres/blob/master/check_postgres.pl
+or upload in Paas
+scalingo --region <REGION> --app <APPLICATION> run --file check_postgres.pl bash 
+
 <pre>
 ./check_postgres.pl --host=localhost -port=5432 --db=database --dbuser=postgres --action=connection
 
@@ -35,9 +45,11 @@ password=password2
 sslmode=require
 </pre>
 
-Then run
+Then run (do no compare sequence values and permissions from schema public)
 <pre>
-./check_postgres.pl --dbservice="source,target" --action=same_schema
+./check_postgres.pl --dbservice="source" --action=connection
+./check_postgres.pl --dbservice="target" --action=connection
+./check_postgres.pl --dbservice="source,target" --action=same_schema --filter="noperm nosequence"
 </pre>
 
 
