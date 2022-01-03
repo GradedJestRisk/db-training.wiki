@@ -1,17 +1,43 @@
 = Check schema identity =
 
 == Python ==
-<pre>
-# download https://github.com/bucardo/check_postgres/blob/master/check_postgres.pl
 
-# check connection
+Get source at https://github.com/bucardo/check_postgres/blob/master/check_postgres.pl
+<pre>
 ./check_postgres.pl --host=localhost -port=5432 --db=database --dbuser=postgres --action=connection
 
 # should get 
 # POSTGRES_CONNECTION OK: DB "database" (host:localhost) version 13.1 | time=0.03s 
 
 ./check_postgres.pl --host=localhost --port=5432 --dbname=pix --dbname2=pix_test --dbuser=postgres --action=same_schema
+</pre>
 
+Or use file ~/.pg_service.conf
+
+
+Refer to https://docs.postgresql.fr/10/libpq-connect.html#LIBPQ-PARAMKEYWORDS
+<pre>
+[source]
+host=host1
+port=port1
+user=user1
+dbname=db1
+password=password1
+sslmode=require
+
+
+[target]
+host=host2
+port=port2
+user=user2
+dbname=db2
+password=password2
+sslmode=require
+</pre>
+
+Then run
+<pre>
+./check_postgres.pl --dbservice="source,target" --action=same_schema
 </pre>
 
 
