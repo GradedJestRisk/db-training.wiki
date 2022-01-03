@@ -1,5 +1,26 @@
-= Check =
+= Check schema identity =
 
+== Python ==
+<pre>
+# download https://github.com/bucardo/check_postgres/blob/master/check_postgres.pl
+
+# check connection
+./check_postgres.pl --host=localhost -port=5432 --db=database --dbuser=postgres --action=connection
+
+# should get 
+# POSTGRES_CONNECTION OK: DB "database" (host:localhost) version 13.1 | time=0.03s 
+
+./check_postgres.pl --host=localhost --port=5432 --dbname=pix --dbname2=pix_test --dbuser=postgres --action=same_schema
+
+</pre>
+
+
+== Java ==
+https://www.endpointdev.com/blog/2020/02/compare-postgresql-schema-versions/
+
+= Monitor =
+
+== Python ==
 <pre>
 # download https://github.com/bucardo/check_postgres/blob/master/check_postgres.pl
 
@@ -15,14 +36,7 @@
 # sample output
 # POSTGRES_WAL_FILES CRITICAL: DB "database" (host:localhost) WAL files found: 23 | time=0.03s files=23;10;15
 
-# compare databases
-
-# add some discrepancies
-# ALTER TABLE users ALTER COLUMN cgu SET DEFAULT TRUE;
-./check_postgres.pl --host=localhost --port=5432 --dbname=pix --dbname2=pix_test --dbuser=postgres --action=same_schema
-
 </pre>
-
 
 = Empty a table = 
 
