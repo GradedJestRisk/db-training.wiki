@@ -1,18 +1,24 @@
 = Parse connection string =
 
+== Node ==
+
 <pre>
 npm install --global pg-connection-string;
 node --eval "console.log(require('pg-connection-string').parse(process.argv[1]));" $DATABASE_URL
-<pre>
+</pre>
 
 = Check schema identity =
 
 == Python ==
 
 Get source at https://github.com/bucardo/check_postgres/blob/master/check_postgres.pl
-or upload in Paas
-scalingo --region <REGION> --app <APPLICATION> run --file check_postgres.pl bash 
 
+Or upload in Paas
+<pre>
+scalingo --region <REGION> --app <APPLICATION> run --file check_postgres.pl bash 
+</pre>
+
+Run  
 <pre>
 ./check_postgres.pl --host=localhost -port=5432 --db=database --dbuser=postgres --action=connection
 
