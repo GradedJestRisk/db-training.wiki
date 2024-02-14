@@ -1,0 +1,143 @@
+## native : psql
+
+### general
+Reminder:
+
+-   every not-escaped command should end with a semicolon (;) !!
+-   on `<code>`{=html} ERROR: current transaction is aborted, commands
+    ignored until end of transaction block `, you should rollback`
+
+### setup
+
+
+All settings (otherwise stated), go to your personal settings file
+`~/.psqlrc`
+
+### parameter
+
+Common options:
+
+-   shortest:
+    `psql posgres://``<USER_NAME>`{=html}`@``<HOST_NAME>`{=html}`:``<PORT_NUMBER>`{=html}`/``<DATABASE_NAME>`{=html}
+-   short:
+    `psql -h HOST_NAME -p PORT_NUMBER -U USER_NAME -d DATABASE_NAME`
+-   human:
+    `psql --host HOST_NAME --port PORT_NUMBER -user USER_NAME -dbname DATABASE_NAME`
+
+Other options:
+
+-   list database and exit: -l (\--list)
+-   SQL script debug (ask before executing each statement): -s
+    (\--single-step)
+
+To batch queries
+
+-   execute SQL command from argument: -c `<SQL_QUERY>`{=html} ( \--
+    command)
+-   execute SQL command from file:
+    -   -f `<FILE>`{=html} (\--filename)
+    -   \< FILE
+-   log query output in file: -o (\--output)
+-   display only error message: -q (\--quiet)
+
+### Interactive command
+
+List:
+
+-   quit: \\q
+-   list databases: \\d
+-   connect: \\c `<DATABASE_NAME>`{=html} or CONNECT
+    `<DATABASE_NAME>`{=html};
+-   help:
+    -   for non-SQL command `\?` will be your guide,
+    -   for SQL command `\help`
+-   disconnect = connect to postgres database
+-   get version `SELECT version();`
+-   change current user password `\password`
+-   show procedure/function source (read-only): \\ef PROCEDURE\_NAME
+
+### variable
+
+Simple
+
+```sql
+psql postgresql://postgres@localhost:5432/pix --variable user_count=10  
+select * from  generate_series(1,:user_count);
+ generate_series 
+-----------------
+               1
+(..)
+               9
+              10
+(10 rows)
+```
+
+Using bash environment
+
+```shell
+foo=id   
+echo $foo
+psql postgresql://postgres@localhost:5432/pix --variable foo=$foo
+CREATE TABLE test(id int);
+INSERT INTO test VALUES (1);
+SELECT * FROM test WHERE :foo=1;
+ id 
+----
+  1
+(1 row)
+```
+
+
+### Hello, world 
+
+List
+-   connect to database
+    `psql -U <ROLE_NAME> -d <DB_NAME> -h <HOST_NAME>`
+-   check the connection `\conninfo`
+-   create a table (see below)
+-   insert some data (see below)
+-   query it `SELECT * FROM playground;`
+-   query it `SELECT * FROM playground WHERE color='blue';`
+
+Sample table creation statement
+
+```sql
+CREATE TABLE playground (
+    equip_id serial PRIMARY KEY,
+    type varchar (50) NOT NULL,
+    color varchar (25) NOT NULL,
+    location varchar(25) check (location in ('north', 'south', 'west', 'east', 'northeast', 'southeast', 'southwest', 'northwest')),
+    install_date date
+);
+```
+
+
+Sample table data
+```sql
+INSERT INTO playground (type, color, location, install_date) VALUES ('slide', 'blue', 'south', '2014-04-28');
+INSERT INTO playground (type, color, location, install_date) VALUES ('swing', 'yellow', 'northwest', '2010-08-16');
+```
+
+
+## external: pgcli 
+
+[Doc](https://github.com/dbcli/pgcli) 
+
+Install
+```shell
+sudo pip install pgcli
+```
+Test
+```shell
+pgcli postgresql://user@password:port/database
+```
+
+Feature:
+-   autocomplete
+-   template (named queries)
+
+Template:
+-   list: n (named queries) `\n`
+-   define: s (save) `\ns TEMPLATE_NAME QUERY`
+-   use: `\n TEMPLATE_NAME PARAMS`
+-   delete: d
