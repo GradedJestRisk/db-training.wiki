@@ -1,5 +1,7 @@
 ## native : psql
 
+[Doc](https://www.postgresql.org/docs/devel/app-psql.html)
+
 ### general
 Reminder:
 
@@ -8,60 +10,57 @@ Reminder:
     ignored until end of transaction block `, you should rollback`
 
 ### setup
-
-
 All settings (otherwise stated), go to your personal settings file
 `~/.psqlrc`
 
-### parameter
+### Connect
 
-Common options:
+Several options:
+-   shortest: `psql postgres://<USER_NAME>@<HOST_NAME>:<PORT_NUMBER>/<DATABASE_NAME>`
+-   short: `psql -h <HOST_NAME> -p >PORT_NUMBER> -U <USER_NAME> -d <DATABASE_NAME>`
+-   human: `psql --host <HOST_NAME> --port <PORT_NUMBER> -user <USER_NAME> -dbname <DATABASE_NAME>`
 
--   shortest:
-    `psql posgres://``<USER_NAME>`{=html}`@``<HOST_NAME>`{=html}`:``<PORT_NUMBER>`{=html}`/``<DATABASE_NAME>`{=html}
--   short:
-    `psql -h HOST_NAME -p PORT_NUMBER -U USER_NAME -d DATABASE_NAME`
--   human:
-    `psql --host HOST_NAME --port PORT_NUMBER -user USER_NAME -dbname DATABASE_NAME`
+You can also use an environment variable
+```shell
+export CONNECTION_STRING="host=<HOST_NAME> port=<PORT_NUMBER> dbname=<DATABASE_NAME> user=<USERNAME> password=<PASSWORD>";
+psql --dbname $CONNECTION_STRING 
+```
 
-Other options:
+## Misc
 
 -   list database and exit: -l (\--list)
 -   SQL script debug (ask before executing each statement): -s
     (\--single-step)
 
-To batch queries
+## Execute queries
 
--   execute SQL command from argument: -c `<SQL_QUERY>`{=html} ( \--
-    command)
--   execute SQL command from file:
-    -   -f `<FILE>`{=html} (\--filename)
-    -   \< FILE
--   log query output in file: -o (\--output)
--   display only error message: -q (\--quiet)
+-   execute SQL command from argument: `-command <SQL_QUERY>`
+-   execute SQL command from file: `--file <FILE>`
+-   log query output in file: `--output`
+-   display only error message: `--quiet`
 
 ### Interactive command
 
 List:
-
--   quit: \\q
--   list databases: \\d
--   connect: \\c `<DATABASE_NAME>`{=html} or CONNECT
-    `<DATABASE_NAME>`{=html};
+-   quit: `\q`
+-   list databases: `\d`
+-   connect: `\c <DATABASE_NAME>` or `CONNECT <DATABASE_NAME>`
 -   help:
     -   for non-SQL command `\?` will be your guide,
     -   for SQL command `\help`
--   disconnect = connect to postgres database
 -   get version `SELECT version();`
 -   change current user password `\password`
--   show procedure/function source (read-only): \\ef PROCEDURE\_NAME
+-   show procedure/function source (read-only): `\ef <PROCEDURE_NAME>`
 
 ### variable
 
 Simple
 
-```sql
+```shell
 psql postgresql://postgres@localhost:5432/pix --variable user_count=10  
+```
+
+```sql
 select * from  generate_series(1,:user_count);
  generate_series 
 -----------------
@@ -75,9 +74,12 @@ select * from  generate_series(1,:user_count);
 Using bash environment
 
 ```shell
-foo=id   
+foo=id  
 echo $foo
 psql postgresql://postgres@localhost:5432/pix --variable foo=$foo
+```
+
+```sql
 CREATE TABLE test(id int);
 INSERT INTO test VALUES (1);
 SELECT * FROM test WHERE :foo=1;
@@ -87,6 +89,15 @@ SELECT * FROM test WHERE :foo=1;
 (1 row)
 ```
 
+### Silent
+
+> Should be easier? I think so
+[Doc](https://archive.ph/Yi4KU)
+
+To display only messages whose level is ERROR
+```shell
+PGOPTIONS='--client-min-messages=error' psql --quiet
+```
 
 ### Hello, world 
 
@@ -117,7 +128,6 @@ Sample table data
 INSERT INTO playground (type, color, location, install_date) VALUES ('slide', 'blue', 'south', '2014-04-28');
 INSERT INTO playground (type, color, location, install_date) VALUES ('swing', 'yellow', 'northwest', '2010-08-16');
 ```
-
 
 ## external: pgcli 
 
