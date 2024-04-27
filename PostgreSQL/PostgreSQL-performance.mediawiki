@@ -145,3 +145,5 @@ SET session_replication_role = 'origin';
 </pre>
 
 
+https://stackoverflow.com/questions/28844170/how-to-limit-the-memory-that-is-available-for-postgresql-server
+

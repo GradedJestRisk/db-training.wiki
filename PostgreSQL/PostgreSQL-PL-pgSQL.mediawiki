@@ -154,7 +154,7 @@ CREATE INDEX idx_agents_name
 
 ==== test script ====
 
-Create test script in test.sql
+Create test script in test.md
 <pre>
 BEGIN; -- Start the transaction
 
@@ -186,10 +186,10 @@ ROLLBACK; -- We don’t commit the transaction, this means tests don’t change 
 </pre>
 
 ==== test execution ====
-Execute <code> pg_prove --dbname sandbox test.sql </code>
+Execute <code> pg_prove --dbname sandbox test.md </code>
 You should get
 <pre>
-test.sql .. ok   
+test.md .. ok
 All tests successful.
 Files=1, Tests=6,  0 wallclock secs ( 0.01 usr  0.01 sys +  0.04 cusr  0.00 csys =  0.06 CPU)
 Result: PASS

@@ -15,16 +15,46 @@ All settings (otherwise stated), go to your personal settings file
 
 ### Connect
 
+https://stackoverflow.com/questions/6523019/postgresql-scripting-psql-execution-with-password
+
 Several options:
 -   shortest: `psql postgres://<USER_NAME>@<HOST_NAME>:<PORT_NUMBER>/<DATABASE_NAME>`
 -   short: `psql -h <HOST_NAME> -p >PORT_NUMBER> -U <USER_NAME> -d <DATABASE_NAME>`
 -   human: `psql --host <HOST_NAME> --port <PORT_NUMBER> -user <USER_NAME> -dbname <DATABASE_NAME>`
 
-You can also use an environment variable
+You can shorten using an environment variable
 ```shell
 export CONNECTION_STRING="host=<HOST_NAME> port=<PORT_NUMBER> dbname=<DATABASE_NAME> user=<USERNAME> password=<PASSWORD>";
 psql --dbname $CONNECTION_STRING 
 ```
+
+#### Using environment variable
+
+Before
+```shell
+export PGHOST=localhost
+export PGPORT=5433
+export PGUSER=john
+export PGPASSWORD=password123
+export PGDATABASE=dummy
+```
+
+After
+```shell
+unset PGHOST
+unset PGPORT
+unset PGUSER
+unset PGPASSWORD
+unset PGDATABASE
+```
+
+#### pgpass file
+
+```shell
+touch ~/.pgpass
+echo localhost:5432:example:postgres:password123 >> ~/.pgpass
+```
+
 
 ## Misc
 
