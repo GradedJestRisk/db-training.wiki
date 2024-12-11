@@ -18,9 +18,9 @@ All settings (otherwise stated), go to your personal settings file
 https://stackoverflow.com/questions/6523019/postgresql-scripting-psql-execution-with-password
 
 Several options:
--   shortest: `psql postgres://<USER_NAME>@<HOST_NAME>:<PORT_NUMBER>/<DATABASE_NAME>`
+-   shortest: `psql postgres://<USER_NAME>:$PASSWORD@<HOST_NAME>:<PORT_NUMBER>/<DATABASE_NAME>`
 -   short: `psql -h <HOST_NAME> -p >PORT_NUMBER> -U <USER_NAME> -d <DATABASE_NAME>`
--   human: `psql --host <HOST_NAME> --port <PORT_NUMBER> -user <USER_NAME> -dbname <DATABASE_NAME>`
+-   human: `psql --host <HOST_NAME> --port <PORT_NUMBER> --user <USER_NAME> --dbname <DATABASE_NAME>`
 
 You can shorten using an environment variable
 ```shell
@@ -54,6 +54,18 @@ unset PGDATABASE
 touch ~/.pgpass
 echo localhost:5432:example:postgres:password123 >> ~/.pgpass
 ```
+
+
+### Cancel query
+
+#### On Ctrl-C
+
+https://www.postgresql.org/docs/current/protocol-flow.html#PROTOCOL-FLOW-CANCELING-REQUESTS
+
+### On unexpected disconnection
+
+Does not work, sse [this](https://postgrespro.com/list/thread-id/1487997).
+
 
 
 ## Misc
