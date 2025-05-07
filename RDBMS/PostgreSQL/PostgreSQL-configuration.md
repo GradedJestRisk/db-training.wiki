@@ -17,6 +17,8 @@ Different levels :
 
 ### Queries
 
+#### Settings
+
 [What to log - `log_statement`](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-STATEMENT):
 - `none`
 - `ddl` : DDL (`CREATE TABLE`)
@@ -28,6 +30,16 @@ Different levels :
 - `30s`: log queries which last at least 30 seconds, upon completion
 - `0` : log all queries, upon completion 
 
+This setting apply to all queries executed, no matter who submit them.
+
+#### How to set them ?
+
+##### Using a file
+To set these settings for all instances of the cluster, you can use `postgresql.conf` file. If you modify them, you'll need to reload the file using.
+
+##### SQL prompt
+If you want to change them quickly, using SQL prompt, get an account with superadmin role (or a role with `ALTER SYSTEM` privilege).
+In GCP, use `cloudsql.admin` role and use [flags](https://cloud.google.com/sql/docs/postgres/flags#postgres-l).
 
 To log all queries, irrespective of their type (DDL, DML) or duration, for all instances of the database, without restarting them.
 ```postgresql
