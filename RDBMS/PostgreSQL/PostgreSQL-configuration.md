@@ -13,7 +13,9 @@ Different levels :
   - for user : `ALTER ROLE`
   - for session : `ALTER SESSION`
 
-## Log queries
+## Log 
+
+### Queries
 
 [What to log - `log_statement`](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-STATEMENT):
 - `none`
@@ -53,7 +55,48 @@ You'll get
 2025-05-07 12:31:49.143 UTC [1633] LOG:  duration: 15014.740 ms  statement: SELECT pg_sleep(15);
 ```
 
-## Log errors
+### Explain plan
+
+To log the execution plan of all queries, without using `EXPLAIN PLAN`, use [auto_explain](https://www.postgresql.org/docs/current/auto-explain.html) module:
+- for all sessions, use `shared_preload_libraries` : change `postgresql.conf` or `ALTER SYSTEM SET shared_preload_libraries = 'auto_explain';` (each user can then change settings in its own session));
+- for a specific session : `LOAD 'auto_explain';` (only superuser can do that, and it will be active till session ends).
+
+
+To log the execution plan of all queries lasting more than 1 minute, with minimum details (few overhead):
+```postgresql
+SET auto_explain.log_min_duration = '10s';
+SET auto_explain.log_analyze = false;
+SET auto_explain.log_buffers = false;
+SET auto_explain.log_timing = false;
+```
+
+To log the execution plan of all queries, with maximum details (more overhead):
+```postgresql
+SET auto_explain.log_min_duration = 0;
+SET auto_explain.log_analyze = true;
+SET auto_explain.log_buffers = true;
+SET auto_explain.log_timing = true;
+```
+
+To stop logging
+```
+SET auto_explain.log_min_duration = -1;
+```
+
+Test
+```postgresql
+SELECT count(*) FROM t;
+```
+
+You'll get
+```text
+2025-05-07 12:51:41.361 UTC [2558] LOG:  duration: 0.012 ms  plan:
+	Query Text: SELECT count(*) FROM t;
+	Aggregate  (cost=41.88..41.88 rows=1 width=8) (actual time=0.008..0.009 rows=1 loops=1)
+	  ->  Seq Scan on t  (cost=0.00..35.50 rows=2550 width=0) (actual time=0.004..0.005 rows=0 loops=1)
+```
+
+### Errors
 
 [`log_min_error_statement`](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-MIN-ERROR-STATEMENT)
 
