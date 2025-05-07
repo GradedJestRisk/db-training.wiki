@@ -12,13 +12,13 @@ Entries:
 
 ## Log queries
 
-[What to log: `log_statement`](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-STATEMENT):
+[What to log - `log_statement`](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-STATEMENT):
 - `none`
 - `ddl` : DDL (`CREATE TABLE`)
-- `mod` : DDL (`CREATE TABLE`) + DQL (`SELECT`) + DML (`INSERT`)
-- `all` : DDL (`CREATE TABLE`) + DQL (`SELECT`) + DML (`INSERT`) + DCL (`GRANT`)
+- `mod` : DDL (`CREATE TABLE`) + DQL (`SELECT`) + DML (`INSERT`) + DCL (`GRANT`)
+- `all` : DDL (`CREATE TABLE`) + DQL (`SELECT`) + DML (`INSERT`) + DCL (`GRANT`) + ?
 
-[When to log: `log_min_duration_statement` ](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-MIN-DURATION-STATEMENT):
+[When to log - `log_min_duration_statement` ](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-MIN-DURATION-STATEMENT):
 - `-1` : log nothing
 - `30s`: log queries which last at least 30 seconds, upon completion
 - `0` : log all queries, upon completion 
