@@ -58,8 +58,10 @@ You'll get
 [`log_min_error_statement`](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-MIN-ERROR-STATEMENT)
 
 By default: `ERROR` level events are considered errors and logged.
+
 You can deactivate (why would you do that ?) error logging by setting to `PANIC`.
-If you consider lower-criticity events to be worth logging, lower to this level:
+
+If you consider lower-criticity events to be worth logging, lower to this level (criticity ascending):
 - DEBUG5
 - DEBUG4
 - DEBUG3
