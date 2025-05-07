@@ -1,14 +1,17 @@
 # Configuration
 
 ## General
-Entries:
-- configuration file `postgresql.conf` [defaults here](https://github.com/postgres/postgres/blob/master/src/backend/utils/misc/postgresql.conf.sample)
-- environment variables, eg. `PGDATA`
-- parameters, eg `postgres -c shared_buffers=256m`
-- in client
+
+
+Different levels :
+- configuration file `postgresql.conf` [defaults here](https://github.com/postgres/postgres/blob/master/src/backend/utils/misc/postgresql.conf.sample);
+- environment variables in container, eg. `PGDATA`;
+- parameters in container entrypoint, eg `postgres -c shared_buffers=256m`;
+- set up in client:
   - for server (cluster): `ALTER SYSTEM`
   - for database : `ALTER DATABASE`
   - for user : `ALTER ROLE`
+  - for session : `ALTER SESSION`
 
 ## Log queries
 
