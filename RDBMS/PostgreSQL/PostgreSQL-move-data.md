@@ -129,7 +129,13 @@ Script dumps are plain-text files containing the SQL commands required to recons
 
 The alternative archive file formats must be used with [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) to rebuild the database. They allow pg_restore to be selective about what is restored, or even to reorder the items prior to being restored. The archive file formats are designed to be portable across architectures.
 
-`pg_dump --format=plain` 
+To prevent compatibility issues, use plain format (script)
+```
+pg_dump --format=plain $FILE
+psql --file=$FILE
+```
+
+https://stackoverflow.com/questions/59455783/pg-restore-archiver-unsupported-version-1-14-in-file-header
 
 
 ### slash-COPY
