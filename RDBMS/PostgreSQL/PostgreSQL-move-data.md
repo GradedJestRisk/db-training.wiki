@@ -117,6 +117,21 @@ Import to add if data is in a database or a file.
 
 ## Tools
 
+### pg_dump / pg_restore
+
+`pg_dump` is a client program, that can connect to any server version.
+It has descending compatibility: a dump created using `pg_dump` v1 can be imported using any `pg_restore` starting from v1.
+
+To understand which parameter are compatible, check [doc](https://www.postgresql.org/docs/current/app-pgdump.html) then [source](https://github.com/postgres/postgres/blob/6e289f2d5da02b450f00fb57f0facc60bd73c0d1/src/bin/pg_dump/pg_restore.c)
+
+> Dumps can be output in script or archive file formats. 
+Script dumps are plain-text files containing the SQL commands required to reconstruct the database to the state it was in at the time it was saved. To restore from such a script, feed it to psql. Script files can be used to reconstruct the database even on other machines and other architectures; with some modifications, even on other SQL database products.
+
+The alternative archive file formats must be used with [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) to rebuild the database. They allow pg_restore to be selective about what is restored, or even to reorder the items prior to being restored. The archive file formats are designed to be portable across architectures.
+
+`pg_dump --format=plain` 
+
+
 ### slash-COPY
 
 [Official documentation](https://www.postgresql.org/docs/current/populate.html) contains great tips about performance.
