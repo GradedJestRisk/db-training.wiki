@@ -10,8 +10,10 @@ Reminder:
     ignored until end of transaction block `, you should rollback`
 
 ### setup
-All settings (otherwise stated), go to your personal settings file
-`~/.psqlrc`
+
+All settings (otherwise stated), go to your personal settings file `~/.psqlrc` (`%APPDATA%\postgresql\psqlrc.conf` in Windows).
+You can supply a custom `.psqlrc` file, supplying its path in `PSQLRC` environment variable.
+You can disable `.psqlrc`, using `--no-psqlrc` argument. 
 
 ### Connect
 
@@ -55,6 +57,40 @@ touch ~/.pgpass
 echo localhost:5432:example:postgres:password123 >> ~/.pgpass
 ```
 
+### customize prompt
+
+https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-PROMPTING
+
+#### variables
+
+`m` : host
+`>` : port
+`n` : user
+`/`: database
+`p`: server process id
+`x`: transaction status  
+
+#### sample
+
+With
+```
+\set PROMPT1 '%n@%m # '
+```
+
+You'll get.
+```
+john@database :
+```
+
+With
+```
+\set PROMPT1 '(%n@%M:%>) %`date +%H:%M:%S` [%/] \n%x%# '
+```
+
+You'll get in yellow on black.
+```
+john@schema :
+```
 
 ### Cancel query
 
