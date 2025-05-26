@@ -137,6 +137,8 @@ psql --file=$FILE
 
 https://stackoverflow.com/questions/59455783/pg-restore-archiver-unsupported-version-1-14-in-file-header
 
+https://stackoverflow.com/questions/14592436/postgresql-error-canceling-statement-due-to-conflict-with-recovery
+
 
 ### slash-COPY
 
