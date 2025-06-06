@@ -2,14 +2,13 @@
 
 ## Introduction
 
-Benchmark:<https://www.cybertec-postgresql.com/en/bulk-load-performance-in-postgresql/>
+[Benchmark](https://www.cybertec-postgresql.com/en/bulk-load-performance-in-postgresql/)
 
-Follow COPY progress : `pg_stat_progress_copy`
-<https://www.postgresql.org/docs/current/progress-reporting.html#COPY-PROGRESS-REPORTING>
+Follow COPY progress : `pg_stat_progress_copy` [Doc](https://www.postgresql.org/docs/current/progress-reporting.html#COPY-PROGRESS-REPORTING)
 
-UNLOGGED or TEMP ?
+[UNLOGGED or TEMP](https://stackoverflow.com/questions/64696317/temporary-tables-vs-unlogged-tables-performance-in-postgresql)
 
-<https://stackoverflow.com/questions/64696317/temporary-tables-vs-unlogged-tables-performance-in-postgresql>
+## Vocabulary
 
 `une version CSV c'est bien pour les perfs`
 
@@ -124,20 +123,48 @@ It has descending compatibility: a dump created using `pg_dump` v1 can be import
 
 To understand which parameter are compatible, check [doc](https://www.postgresql.org/docs/current/app-pgdump.html) then [source](https://github.com/postgres/postgres/blob/6e289f2d5da02b450f00fb57f0facc60bd73c0d1/src/bin/pg_dump/pg_restore.c)
 
+#### Formats 
 > Dumps can be output in script or archive file formats. 
+
+
 Script dumps are plain-text files containing the SQL commands required to reconstruct the database to the state it was in at the time it was saved. To restore from such a script, feed it to psql. Script files can be used to reconstruct the database even on other machines and other architectures; with some modifications, even on other SQL database products.
 
-The alternative archive file formats must be used with [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) to rebuild the database. They allow pg_restore to be selective about what is restored, or even to reorder the items prior to being restored. The archive file formats are designed to be portable across architectures.
+So, to prevent compatibility issues, use plain format (script)
 
-To prevent compatibility issues, use plain format (script)
 ```
 pg_dump --format=plain $FILE
 psql --file=$FILE
 ```
 
-https://stackoverflow.com/questions/59455783/pg-restore-archiver-unsupported-version-1-14-in-file-header
+The alternative archive file formats must be used with [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) to rebuild the database. They allow pg_restore to be selective about what is restored, or even to reorder the items prior to being restored. The archive file formats are designed to be portable across architectures.
 
-https://stackoverflow.com/questions/14592436/postgresql-error-canceling-statement-due-to-conflict-with-recovery
+```
+pg_dump --format=plain $FILE
+pg_restore $FILE
+```
+
+#### Dump only data of a single table
+
+This will extract data in plain format, then load on existing table.
+It will use $CONNEXION_COUNT count to speed up operations.
+```shell
+pg_dump \ 
+    --host=$HOST --dbname=$DATABASE_NAME --username=$USER_NAME \
+    --jobs=$CONNEXION_COUNT \
+    --format=plain --encoding="UTF-8" \ 
+    --file=$DUMP_FILE_PATH \
+    --data-only \
+    --table=$TABLE_NAME --verbose
+
+psql \ 
+    --host=$HOST --dbname=$DATABASE_NAME --username=$USER_NAME \
+    --file=$DUMP_FILE_PATH
+``` 
+To prevent compatibility issues, use plain format (script)
+
+Some errors:
+- [version mismatch](https://stackoverflow.com/questions/59455783/pg-restore-archiver-unsupported-version-1-14-in-file-header)
+- [canceling because of replication](https://stackoverflow.com/questions/14592436/postgresql-error-canceling-statement-due-to-conflict-with-recovery)
 
 
 ### slash-COPY
@@ -177,15 +204,16 @@ From a remote database to another remote database
 ```shell
 // SOURCE
 psql \
-    -U user_name \
-    -h production_server \
-    -d database_name \
-    -c "\\copy users to stdout" | \
+    --username=source_user_name \
+    --host=source_host \
+    --dbname=source_database_name \
+    --command="\\copy users to stdout" | \
 // TARGET
-psql -U user_name \
-    -h staging_server \
-    -d database_name \
-    -c "\\copy users from stdin"
+psql \
+    --username=target_suer_name \
+    --host=target_host \
+    --dbname=target_database_name \
+    --command="\\copy users from stdin"
 ```
 
 
