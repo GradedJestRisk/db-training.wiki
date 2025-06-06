@@ -56,8 +56,7 @@ This would prevent leaking sensitive data.
 
 ### Old-school : backup PG files
 
-Here, data does NOT limit to table data, but also indexes, roles, code
-and include all cluster\'s database
+Here, data does NOT limit to table data, but also indexes, roles, code and include all cluster's database
 
 Steps:
 
@@ -75,48 +74,39 @@ Steps:
 Key points:
 
 -   on a single database
--   exports : all instance data (table data + DDL (table structure -
-    index definition) )
+-   exports : all instance data (table data + DDL (table structure - index definition) )
 -   does NOT exports: database container, user, role, index data
--   produce SQL queries, so fully compatible between
-    version/architectures..
+-   produce SQL queries, so fully compatible between version/architectures..
 
 Steps:
--   export
-    `pg_dump -h HOST_NAME -p PORT_NUMBER -U USER_NAME DATABASE_NAME > BACKUP_FILE_NAME`
+-   export `pg_dump -h HOST_NAME -p PORT_NUMBER -U USER_NAME DATABASE_NAME > BACKUP_FILE_NAME`
 -   remove database
 -   create database
--   import
-    `psql -h HOST_NAME -p PORT_NUMBER DATABASE_NAME < BACKUP_FILE_NAME`
+-   import `psql -h HOST_NAME -p PORT_NUMBER DATABASE_NAME < BACKUP_FILE_NAME`
 -   collect statistics
 
 ### One cluster 
 
 On each and every database of the cluster
+
 Exports everything
 
 Steps:
-
--   export
-    `pg_dumpall -h HOST_NAME -p PORT_NUMBER -U USER_NAME > BACKUP_FILE_NAME`
+-   export `pg_dumpall -h HOST_NAME -p PORT_NUMBER -U USER_NAME > BACKUP_FILE_NAME`
 -   remove cluster
 -   import `psql -f BACKUP_FILE_NAME postgres`
 
 ### import
-
 
 `pg_restore`
 
 Dump content is encrypted, so to search
 
 -   objects name only : `pg_restore -l ``<FILE-NAME>`{=html}
--   search instruction :
-    `pg_restore ``<FILE-NAME>`{=html}`-f - | grep ``<INSTRUCTION>`{=html}
--   extract all :
-    `pg_restore ``<ENCRYPTED_DUMP_FILENAME>`{=html}`.pgsql -f - > ``<HUMAN_READBALE_DUMP_FILENAME>`{=html}`.sql`
+-   search instruction : `pg_restore ``<FILE-NAME>`{=html}`-f - | grep ``<INSTRUCTION>`{=html}
+-   extract all : `pg_restore ``<ENCRYPTED_DUMP_FILENAME>`{=html}`.pgsql -f - > ``<HUMAN_READBALE_DUMP_FILENAME>`{=html}`.sql`
 
-Import specified:
-`pg_restore ``<DUMP-FILE-NAME>`{=html}` --use-list ``<OBJECT-LIST-FILE-NAME>`{=html}
+Import specified: `pg_restore ``<DUMP-FILE-NAME>`{=html}` --use-list ``<OBJECT-LIST-FILE-NAME>`{=html}
 
 ## Move a table
 
@@ -149,9 +139,9 @@ It has descending compatibility: a dump created using `pg_dump` v1 can be import
 
 To understand which parameter are compatible, check [doc](https://www.postgresql.org/docs/current/app-pgdump.html) then [source](https://github.com/postgres/postgres/blob/6e289f2d5da02b450f00fb57f0facc60bd73c0d1/src/bin/pg_dump/pg_restore.c)
 
-#### Formats 
-> Dumps can be output in script or archive file formats. 
+#### Formats
 
+> Dumps can be output in script or archive file formats. 
 
 Script dumps are plain-text files containing the SQL commands required to reconstruct the database to the state it was in at the time it was saved. To restore from such a script, feed it to psql. Script files can be used to reconstruct the database even on other machines and other architectures; with some modifications, even on other SQL database products.
 
@@ -173,7 +163,9 @@ Errors you may come against :
 - [version mismatch](https://stackoverflow.com/questions/59455783/pg-restore-archiver-unsupported-version-1-14-in-file-header)
 - [canceling because of replication](https://stackoverflow.com/questions/14592436/postgresql-error-canceling-statement-due-to-conflict-with-recovery)
 
-#### Dump only data of a single table
+#### Usual scenarios
+
+##### Dump only data of a single table
 
 This will extract data in plain format, then load on existing table.
 It will use $CONNEXION_COUNT count to speed up extract operations.
@@ -198,7 +190,7 @@ psql \
     --file=$DUMP_FILE_PATH
 ``` 
 
-#### Dump structure and data of a single database
+##### Dump structure and data of a single database
 
 This will extract data in compressed files in a single folder, then recreate it on another database. 
 It will use $CONNEXION_COUNT count to speed up extract and load operations.
