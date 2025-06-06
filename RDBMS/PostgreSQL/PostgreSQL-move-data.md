@@ -52,9 +52,11 @@ We think of CSV file as the only way, to be stored in our ticketing tool or (wor
 - we can extract a dump
 This would prevent leaking sensitive data.
 
-## Move more than a table
+## Move 
 
-### Old-school : backup PG files
+### A whole database server
+
+#### Old-school : backup PG files
 
 Here, data does NOT limit to table data, but also indexes, roles, code and include all cluster's database
 
@@ -69,7 +71,7 @@ Steps:
 -   check it\'s started `sudo systemctl status postgresql`, should give
     `(..) Started PostgreSQL RDBMS.`
 
-### One schema
+### A schema
 
 Key points:
 
@@ -85,7 +87,7 @@ Steps:
 -   import `psql -h HOST_NAME -p PORT_NUMBER DATABASE_NAME < BACKUP_FILE_NAME`
 -   collect statistics
 
-### One cluster 
+### A cluster 
 
 On each and every database of the cluster
 
@@ -108,7 +110,7 @@ Dump content is encrypted, so to search
 
 Import specified: `pg_restore ``<DUMP-FILE-NAME>`{=html}` --use-list ``<OBJECT-LIST-FILE-NAME>`{=html}
 
-## Move a table
+### A table
 
 To copy all data from a table to another :
 - INSERT 
@@ -118,7 +120,7 @@ To copy all data from a table to another :
 
 [Benchmark](https://ongres.com/blog/fastest_way_copy_data_between_postgres_tables)
 
-## Move data chunks 
+### Rows of a table (data chunks)
 
 [Overview](https://til.codes/using-postgres-copy-command-to-copy-data-from-one-server-to-another/)
 
