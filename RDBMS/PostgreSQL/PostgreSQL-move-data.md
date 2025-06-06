@@ -396,6 +396,28 @@ SELECT * FROM foo;
 
 <https://github.com/ossc-db/pg_bulkload>
 
+## Performance issues in DIY
 
+All tools specialized in data transfer/CDC are designed for performance.
 
+If you move data by yourself, there are two paths:
+- you can afford service outage: do a big batch, which will use all database resources and finish quickly (so shut down service for all users); you'll write some code (DDL) but you'll be sure that you data will be consistent, test on production-like data to get an accurate outage duration;
+- you can't afford service outage: do a small batch ; you'll need to write much more code, be extra careful with consistency, and test on production-like platform to check it actually doesn't slow down service level.
 
+If you choose service outage:
+- drop all indexes before loading table, even if it contains data before loading;
+- disable the constraint (primary key, foreign key);
+- load data;
+- recreate indexes;
+- reactivate constraints;
+- gather statistics `ANALYZE $TABLE`;
+- mark rows as frozen  `VACUUM FREEZE $TABLE`.
+
+If you choose no service outage:
+- do small batches;
+- move data in hidden table;
+- offload some task out of database;
+- create indexes concurrently;
+- validate constraints concurrently.
+
+Here is a [real-world example](https://engineering.pix.fr/bdd/2021/09/03/modifier-clef-primaire-non-referencee-type-bigint.html)
