@@ -52,24 +52,98 @@ We think of CSV file as the only way, to be stored in our ticketing tool or (wor
 - we can extract a dump
 This would prevent leaking sensitive data.
 
-## Move 
+## How to move ? 
 
-### A whole database server
+### Postgresql server structure
 
-#### Old-school : backup PG files
+From [doc](https://www.postgresql.org/docs/current/app-postgres.html)
+> postgres is the PostgreSQL database server. In order for a client application to access a database it connects (over a network or locally) to a running postgres instance. The postgres instance then starts a separate server process to handle the connection.
 
+> One postgres instance always manages the data of exactly one database cluster. A database cluster is a collection of databases that is stored at a common file system location (the “data area”). More than one postgres instance can run on a system at one time, so long as they use different data areas and different communication ports.
+
+Let's review this :
+- on a `host`, which can be physical (a laptop), virtual (virtual machine) or a container (docker);
+- on which postgresql binaries are installed;
+- a command launch an OS process on postgresql server binary;
+- the process name is `postgres` and called `postgresql server` in documentation (which is not the host itself);
+- but it is also called an `postgresql (server) instance` in documentation, as you can run several `postgresql server`;
+- this process can access some data collection, called `database cluster`;
+- this `database cluster` can be physically located outside the `host`, in a storage device as NAS;
+- it chooses by default a `database` from this `database cluster`;
+- and starts listening on a port.
+
+Here are the constraints: 
+- a `postgresql server` cannot be run on several hosts (unlike Oracle);
+- a `postgresql server` cannot open more than one database at once;
+- a `database cluster` cannot be open by several `database server` at once ?
+
+A `database` (in cluster) is a collection of `database schema`.
+A `database schema` is a collection of `tables`.
+A `database tables` is a collection of `rows` following the table DDL.
+
+Each `database` is created with a default `schema` named `public`.
+You can access a table using `$SCHEMA_NAME.$TABLE_NAME`, or skipping `$SCHEMA_NAME` using a search path.
+
+> While multiple databases can be created within a single cluster, it is advised to consider carefully whether the benefits outweigh the risks and limitations
+
+[Doc](https://www.postgresql.org/docs/current/manage-ag-overview.html)
+
+Here is the simplest case:
+- a laptop host contains postgresql binaries and database cluster;
+- the database cluster contains one database;
+- the database contains the default public schema;
+- the public schema contains a single table;
+- the command start postgresql binary on the cluster, opening the single database;
+- the server listen on 5432 port;
+- the client on teh same host connect on 5432 port and query the table without using schema.
+
+Here is the most complex case:
+- a virtual host contains postgresql binaries
+- a NAS contains several database cluster;
+- the database clusters contains several databases;
+- the database contains several schema;
+- each schema contains several table;
+- the command start postgresql binary on one cluster, opening one database;
+- the server listen on 5000 port;
+- another command start postgresql binary on another cluster, opening another database;
+- the server listen on 6000 port;
+- a client ona different host connect on 5000 port on the opened database, and query a table using a schema;
+- another client on another different host connect on 6000 port on the opened database, and query another table using another schema.
+
+You have:
+- three `host`, one server and two clients;
+- two not-local `clusters`;
+- two `postgresql server`;
+- two opened `database` with several `schemas`;
+- two connexion from clients to server.
+
+
+### A cluster
+
+#### backup PG files
+
+Old-school.
 Here, data does NOT limit to table data, but also indexes, roles, code and include all cluster's database
 
 Steps:
-
--   in pg\_cli, get directory `SHOW data_directory;`
+-   in pg_cli, get directory `SHOW data_directory;`
 -   stop pg `sudo systemctl stop postgresql`
--   check it\'s stopped `sudo systemctl status postgresql`, should give
-    `(..) Stopped PostgreSQL RDBMS.`
+-   check it's stopped `sudo systemctl status postgresql`, should give `(..) Stopped PostgreSQL RDBMS.`
 -   backup the directory
 -   start pg `sudo systemctl start postgresql`
--   check it\'s started `sudo systemctl status postgresql`, should give
-    `(..) Started PostgreSQL RDBMS.`
+-   check it\'s started `sudo systemctl status postgresql`, should give `(..) Started PostgreSQL RDBMS.`
+
+#### pg_dumpall
+
+On each and every database of the cluster
+
+Exports everything
+
+Steps:
+-   export `pg_dumpall -h HOST_NAME -p PORT_NUMBER -U USER_NAME > BACKUP_FILE_NAME`
+-   remove cluster
+-   import `psql -f BACKUP_FILE_NAME postgres`
+
 
 ### A schema
 
@@ -87,18 +161,9 @@ Steps:
 -   import `psql -h HOST_NAME -p PORT_NUMBER DATABASE_NAME < BACKUP_FILE_NAME`
 -   collect statistics
 
-### A cluster 
 
-On each and every database of the cluster
 
-Exports everything
-
-Steps:
--   export `pg_dumpall -h HOST_NAME -p PORT_NUMBER -U USER_NAME > BACKUP_FILE_NAME`
--   remove cluster
--   import `psql -f BACKUP_FILE_NAME postgres`
-
-### import
+### Several tables
 
 `pg_restore`
 
@@ -112,15 +177,19 @@ Import specified: `pg_restore ``<DUMP-FILE-NAME>`{=html}` --use-list ``<OBJECT-L
 
 ### A table
 
-To copy all data from a table to another :
-- INSERT 
-- CREATE TABLE AS SELECT (CTAS)
-- COPY
+To copy all data from a table to another in the same database, use SQL commands :
+ - `INSERT INTO $TABLE (SELECT )`;   
+ - `CREATE TABLE $TABLE AS SELECT` aka CTAS.
+
+To copy all data from a table to another in a different database/host, use :
+- dump
+- `COPY`
+- `\COPY`
 - pg_bulkload
 
 [Benchmark](https://ongres.com/blog/fastest_way_copy_data_between_postgres_tables)
 
-### Rows of a table (data chunks)
+### Some rows of a table (data chunks)
 
 [Overview](https://til.codes/using-postgres-copy-command-to-copy-data-from-one-server-to-another/)
 
@@ -170,7 +239,7 @@ Errors you may come against :
 ##### Dump only data of a single table
 
 This will extract data in plain format, then load on existing table.
-It will use $CONNEXION_COUNT count to speed up extract operations.
+It will use several (`$CONNEXION_COUNT`) connexions to speed up extract operations.
 
 Extract
 ```shell
@@ -204,9 +273,7 @@ pg_dump \
     --jobs=$CONNEXION_COUNT \
     --format=directory \
     --encoding="UTF-8" \ 
-    --file=$DUMP_FILE_PATH \
-    --data-only \
-    --table=$TABLE_NAME --verbose
+    --file=$DUMP_FILE_PATH --verbose
 ```  
 
 Transfer directory.
@@ -219,8 +286,18 @@ pg_restore \
     $DUMP_FILE_PATH --verbose
 ``` 
 
+### COPY
+
+Useful if :
+- you want to access server filesystem;
+- and you can access server filesystem. 
 
 ### slash-COPY
+
+Useful if :
+- you want to use client filesystem.
+- you can't access server filesystem;
+
 
 [Official documentation](https://www.postgresql.org/docs/current/populate.html) contains great tips about performance.
 
@@ -386,9 +463,16 @@ SELECT * FROM foo;
 ```
 
 
-### pg_bulkload extension
+### pg_bulkload 
 
-<https://github.com/ossc-db/pg_bulkload>
+It is [an extension](https://github.com/ossc-db/pg_bulkload) to load file.
+
+> pg_bulkload is designed to load huge amount of data to a database. 
+> You can load data to table bypassing PostgreSQL shared buffers.
+
+### Other tools
+
+See Capture Data Change, aka CDC
 
 ## Performance issues in DIY
 
