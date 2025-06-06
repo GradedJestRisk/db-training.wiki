@@ -1,6 +1,10 @@
-= PgAdmin =
+# IDE
 
-== Install ==
+## Datagrip
+
+## PgAdmin
+
+### Install
 From [https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html official doc]
 
 Use a container
@@ -12,9 +16,8 @@ docker run -p 80:80 \
     -d dpage/pgadmin4
 </pre>
 
-== Setup ==
+### Setup
 Create connection. If you've got an error message, after double-checking what you typed, make you enables access from outside in pg. 
 
-= OmniDB =
-== PG ==
+##  OmniDB
 [https://omnidb.org/en/documentation-en/13-debug-plpgsql-functions-en Write and debug]

@@ -147,7 +147,6 @@ Get a nice command prompt [(originally here)](https://robots.thoughtbot.com/impr
 ### Reset admin password 
 
 Lost admin (postgres) password:
-
 -   add to pg\_hba.conf : `local all all trust`
 -   restart : `sudo service postgresql restart`
 -   connect : `sudo -u postgresql psql`

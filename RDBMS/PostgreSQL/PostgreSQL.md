@@ -1,6 +1,5 @@
 # PostgreSQL
 
-
 [Mindmap](https://roadmap.sh/postgresql-dba>)
 
 Note:

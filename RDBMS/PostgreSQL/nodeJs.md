@@ -1,7 +1,15 @@
+# NodeJS
+
+You'll find a no-brainer below.
+
+Much more [here](https://github.com/GradedJestRisk/js-training/tree/master/node/persistence/db/client/postgresql)
+
+## Bootstrap
+
 [https://stackabuse.com/using-postgresql-with-nodejs-and-node-postgres/ A starter]
 
 Create test data
-<pre>
+```postgresql
 CREATE database testdb;
 CONNECT testdb;
 CREATE TABLE people (name TEXT);
@@ -9,13 +17,19 @@ INSERT INTO people (name) VALUES ('calvin');
 INSERT INTO people (name) VALUES ('hobbes');
 COMMIT;
 SELECT * FROM people;
-</pre>
+```
 
-Add dependency: <code>npm install pg</code>
- </code>
+Add dependency
+```shell
+npm install pg
+```
 
 Create connection
-<pre>
+```shell
+touch index.js
+```
+
+```js
 const { Client } = require('pg');
 
 const client = new Client({
@@ -43,6 +57,9 @@ client.query(query, (err, res) => {
     }
     client.end();
 });
-</pre>
+ ```
 
-Then launch: <code>node index.js<code>
+Then launch
+```js
+node index.js
+```
