@@ -143,28 +143,61 @@ pg_dump --format=plain $FILE
 pg_restore $FILE
 ```
 
+Errors you may come against :
+- [version mismatch](https://stackoverflow.com/questions/59455783/pg-restore-archiver-unsupported-version-1-14-in-file-header)
+- [canceling because of replication](https://stackoverflow.com/questions/14592436/postgresql-error-canceling-statement-due-to-conflict-with-recovery)
+
 #### Dump only data of a single table
 
 This will extract data in plain format, then load on existing table.
-It will use $CONNEXION_COUNT count to speed up operations.
+It will use $CONNEXION_COUNT count to speed up extract operations.
+
+Extract
 ```shell
 pg_dump \ 
     --host=$HOST --dbname=$DATABASE_NAME --username=$USER_NAME \
     --jobs=$CONNEXION_COUNT \
-    --format=plain --encoding="UTF-8" \ 
+    --format=plain \
+    --encoding="UTF-8" \ 
     --file=$DUMP_FILE_PATH \
     --data-only \
     --table=$TABLE_NAME --verbose
+```
+Transfer file.
 
+Load data in existing table
+```shell
 psql \ 
     --host=$HOST --dbname=$DATABASE_NAME --username=$USER_NAME \
     --file=$DUMP_FILE_PATH
 ``` 
-To prevent compatibility issues, use plain format (script)
 
-Some errors:
-- [version mismatch](https://stackoverflow.com/questions/59455783/pg-restore-archiver-unsupported-version-1-14-in-file-header)
-- [canceling because of replication](https://stackoverflow.com/questions/14592436/postgresql-error-canceling-statement-due-to-conflict-with-recovery)
+#### Dump structure and data of a single database
+
+This will extract data in compressed files in a single folder, then recreate it on another database. 
+It will use $CONNEXION_COUNT count to speed up extract operations.
+
+Extract 
+```shell
+pg_dump \ 
+    --host=$HOST --dbname=$DATABASE_NAME --username=$USER_NAME \
+    --jobs=$CONNEXION_COUNT \
+    --format=directory \
+    --encoding="UTF-8" \ 
+    --file=$DUMP_FILE_PATH \
+    --data-only \
+    --table=$TABLE_NAME --verbose
+```  
+
+Transfer directory.
+
+Create database
+```shell
+pg_restore \
+    --host=$HOST --dbname=$DATABASE_NAME --username=$USER_NAME \
+    --jobs=$CONNEXION_COUNT \
+    $DUMP_FILE_PATH --verbose
+``` 
 
 
 ### slash-COPY
