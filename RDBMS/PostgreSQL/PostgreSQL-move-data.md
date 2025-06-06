@@ -8,23 +8,49 @@ Follow COPY progress : `pg_stat_progress_copy` [Doc](https://www.postgresql.org/
 
 [UNLOGGED or TEMP](https://stackoverflow.com/questions/64696317/temporary-tables-vs-unlogged-tables-performance-in-postgresql)
 
-## Vocabulary
+## Change data, not moving data
 
-`une version CSV c'est bien pour les perfs`
+Sometimes you need to:
+- modify existing data, eg. reset CGU acceptance in `users` table;
+- based on existing data, eg. all users whose logon date in more than 2 years;
+- on a large dataset, eg. 2 millions users;
+- in one-shot fashion.
 
-Pour être sûr bien comprendre, je reformule. Ce n\'est pas le format CSV
-qui est rapide, ni l\'utilisation de fichier (parce que écrire sur le FS
-et lire c\'est long), ni le fait de faire du batch (parce que le fichier
-CSV c\'est du batch aussi). C\'est le fait de mettre à
-jour/supprimer/insérer des données en une (1) fois qui va plus vite que
-le faire en plusieurs fois. On peut aussi appeller ça du batch, car le
-batch est opposé à unitaire, mais le batch désigne aussi des traitements
-automatisés récurrents (type scheduling) - et dans notre cas on parle de
-batch pour mettre à jour/supprimer/insérer des données en plusieurs
-fois. Est-ce juste ? Et donc on parle de CSV, mais on pourrait aussi le
-faire via des tables de travail, si le but est de fixer les données à
-traiter (ce n\'est pas pour dire de le faire, c\'est pour simplifier
-l\'énoncé du besoin).
+This is usually called "data correction", or "historic takeover".
+
+What I hear from time to time is 
+- extract a CSV file identifying which data should be modified
+- load this file into a working table;
+- modify existing data in fixed-size loops ( eg. 100 00 users), driven by the working table
+
+Because: 
+> A CSV file is good for performance
+
+I try to reformulate what "performance" means here, and which words to use.
+
+We need to focus on speed, as we handle big data set, but:
+- the CSV format is not fast;
+- file usage is not fast (as writing/reading on file system is notoriously slow);
+- batch in small junks is not fast.
+
+It is actually faster to delete/create/update data in one operation in a database. It will use more resources than to do in in several operations, it can therefore lower the service for other operations, but it is quicker.
+
+Modify all data in one operation can be called batching : this a a single batch. 
+
+But we may also call "batching" modifying one row at a time, which is the minimum batch size. This will be slower than modifying all rows at once, but may not use as many resources in we use throttling, eg. if each batch is executed serially, with some inactivity time between batches. This way, we will lessen the impact on service level. The problem here is that batching usually mean "processing more than one row", but processing a few rows or all rows is not the same.
+
+Worst, "batch" is also used to mean periodic automated processes (aka scheduling, or scripts), which is not what we were taking about in the first place : we need data to be modified only once.
+
+Here, what we need is to get a snapshot of the data to be modified, to pin down the values, in order to modify each row once and no more.
+We can do that with extracting data in CSV and reload it, sure, but we can also:
+- feed working tables bypassing CSV, using `CREATE TABLE AS SELECT` or `INSERT INTO SELECT`;
+- start a transaction to pin down the state and use a cursor, or a subquery in UPDATE
+
+We also need to be sure of what happened, in case we modified the wrong data.
+We think of CSV file as the only way, to be stored in our ticketing tool or (worst) in our laptop, but
+- we can create archive table, which can be stored on cold storage
+- we can extract a dump
+This would prevent leaking sensitive data.
 
 ## Move more than a table
 
@@ -175,7 +201,7 @@ psql \
 #### Dump structure and data of a single database
 
 This will extract data in compressed files in a single folder, then recreate it on another database. 
-It will use $CONNEXION_COUNT count to speed up extract operations.
+It will use $CONNEXION_COUNT count to speed up extract and load operations.
 
 Extract 
 ```shell
