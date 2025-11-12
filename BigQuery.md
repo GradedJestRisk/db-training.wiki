@@ -17,6 +17,9 @@ View
 
 Procedural
 
+Concurrency control
+[SO](https://stackoverflow.com/questions/60866909/what-is-the-transaction-isolation-level-in-bigquery)
+
 ## Structure
 
 Level:
