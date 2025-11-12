@@ -2,6 +2,21 @@
 
 [Doc](https://docs.cloud.google.com/bigquery/docs/introduction-sql)
 
+
+## Features
+
+OLAP, column-oriented storage
+
+Partition
+
+Cluster
+
+Temporary table
+
+View
+
+Procedural
+
 ## Structure
 
 Level:
@@ -10,7 +25,16 @@ Level:
 - table
 
 
+## Create table - DDL
+
+[Doc](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language)
+
+## Create, update, delete data - DML
+
+[Doc](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax)
+
 ## Query
+
 
 Identifier (table name) are escaped with backticks.
 ```
@@ -19,6 +43,11 @@ FROM `dataset.products`
 ```
 
 SQL-compliant : Google SQL
+
+## Access - DCL 
+
+[Doc](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language)
+
 
 ## Editor
 
