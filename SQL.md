@@ -24,11 +24,11 @@ AND IS NOT NULL AND field1 <> 1
 Using vendor-alternatives, like `NVL()` in Oracle may cause problems because of special values
 eg: `NVL(field1, 0, field1) <> 1`
 
-It may work now, but as soon as developer will use 0 in a row, il will break..
+It may work now, but as soon as developer will use 0 in a row, it will break..
 
 ### WITH
 
-(Source)[https://oracle-base.com/articles/misc/with-clause]
+[Source](https://oracle-base.com/articles/misc/with-clause)
 
 Difference with subqueries:
 * readibility;
@@ -105,16 +105,16 @@ FROM
    <INTERMEDIATE> INNER JOIN source (..)
 ```
 
-## Joins
+### Joins
 
 These are equivalent, but ON doesn't work if:
 * column names are not the same in the two tables;
-* you want to use the joining column.
+* you want to use the joining column in SELECT
 
 ```sql
-select e.ename, d.dname
-from emp e join dept d using (deptno);
+SELECT e.ename, d.dname
+FROM emp e JOIN dept d USING (deptno);
 
-select e.ename, d.dname
-from emp e join dept d on d.deptno = e.deptno;
+SELECT e.ename, d.dname
+FROM emp e JOIN dept d ON d.deptno = e.deptno;
 ```
