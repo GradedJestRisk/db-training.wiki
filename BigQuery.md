@@ -5,7 +5,9 @@
 
 ## Features
 
-OLAP, column-oriented storage
+SQL-compliant
+
+OLAP (OnLine Analytical Processing), column-oriented storage
 
 Partition
 
@@ -52,8 +54,6 @@ SELECT GENERATE_UUID()
 [Doc](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax)
 
 
-
-
 ## Query - DML
 
 
@@ -62,8 +62,6 @@ Identifier (table name) are escaped with backticks.
 SELECT *
 FROM `dataset.products`
 ```
-
-SQL-compliant : Google SQL
 
 ## Access - DCL 
 
