@@ -1,3 +1,7 @@
+# SQL
+
+Standard is in "A guide to the SQL standard" by Christopher J. Date
+
 ## DDL
 
 ## DML
