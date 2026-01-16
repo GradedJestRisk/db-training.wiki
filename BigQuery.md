@@ -32,11 +32,29 @@ Level:
 
 [Doc](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language)
 
+Integrity constraints are not enforced:
+- primary key
+- foreign key
+
+There is no sequence, or auto-incrementing fields. You should rely to external code or use `GENERATE_UUID`
+
+```sql
+CREATE TABLE employee(
+  id STRING
+);
+
+INSERT INTO employee (id)
+SELECT GENERATE_UUID()
+```
+
 ## Create, update, delete data - DML
 
 [Doc](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax)
 
-## Query
+
+
+
+## Query - DML
 
 
 Identifier (table name) are escaped with backticks.
@@ -51,6 +69,20 @@ SQL-compliant : Google SQL
 
 [Doc](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language)
 
+
+## Transaction : TCL
+
+Not available in console queries, only in sessions and scripts.
+
+```sql
+BEGIN TRANSACTION 
+
+DELETE FROM employee;
+
+# ROLLBACK TRANSACTION
+
+COMMIT TRANSACTION
+```
 
 ## Editor
 
