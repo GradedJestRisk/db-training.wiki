@@ -4,7 +4,24 @@ Standard is in "A guide to the SQL standard" by Christopher J. Date
 
 ## DDL
 
-## DML
+Data definition language
+
+## DML 
+
+Data manipulation language
+
+### ?
+
+Data ? Language 
+- UPDATE
+- INSERT
+- DELETE
+- MERGE
+
+### DQL
+
+Data Query Language:
+- SELECT
 
 ### NULL
 
@@ -118,3 +135,9 @@ FROM emp e JOIN dept d USING (deptno);
 SELECT e.ename, d.dname
 FROM emp e JOIN dept d ON d.deptno = e.deptno;
 ```
+
+## DCL
+
+Data Control Language
+
+Grant, REVOKE
