@@ -23,7 +23,24 @@ Data ? Language
 Data Query Language:
 - SELECT
 
-### NULL
+#### COUNT
+
+```sql
+SELECT COUNT(*) 
+FROM table
+``` 
+
+```sql
+SELECT field, COUNT(*) 
+FROM table
+GROUP BY field
+``` 
+
+`COUNT(field)` count the rows of the dataset, whose value is not the NULL value
+
+`COUNT(*)` count the rows of the dataset
+
+#### NULL
 
 If a field contains NULL, DO NOT filter it without `IS (NOT) NULL` condition.
 
