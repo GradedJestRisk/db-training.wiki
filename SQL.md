@@ -8,16 +8,27 @@ Standard is in "A guide to the SQL standard" by Christopher J. Date
 
 ### NULL
 
-If field1 can be null, DO NOT filter without <code> IS (NOT) NULL condition </code> <br/>
-DO NOT DO THIS!! <code> AND field <> 1 </code> <br/>
-DO THIS <code> field1 IS NOT NULL AND filed1 <> 1  </code> <br/>
-<br/>
-Using vendor-alternatives, like <code> NVL() </code> in Oracle may cause problems because of special values <br/>
-eg: <code> NVL(field1, 0, field1) <> 1  </code> <br/>
+If a field contains NULL, DO NOT filter it without `IS (NOT) NULL` condition.
+
+DO NOT DO THIS!! 
+
+```sql
+AND field <> 1
+``` 
+
+DO THIS 
+```sql
+AND IS NOT NULL AND field1 <> 1
+```
+
+Using vendor-alternatives, like `NVL()` in Oracle may cause problems because of special values
+eg: `NVL(field1, 0, field1) <> 1`
+
 It may work now, but as soon as developer will use 0 in a row, il will break..
 
 ### WITH
-[https://oracle-base.com/articles/misc/with-clause Source]
+
+(Source)[https://oracle-base.com/articles/misc/with-clause]
 
 Difference with subqueries:
 * readibility;
@@ -82,7 +93,7 @@ FROM data
 WHERE data.id IN (src_done.id, src_valid.id) 
 ```
 
-Can use it including INSERT INTO
+Can use it including `INSERT INTO`
 
 ```sql
 INSERT INTO <TARGET TABLE>
@@ -95,6 +106,7 @@ FROM
 ```
 
 ## Joins
+
 These are equivalent, but ON doesn't work if:
 * column names are not the same in the two tables;
 * you want to use the joining column.
