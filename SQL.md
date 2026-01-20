@@ -1,11 +1,13 @@
 # SQL
 
-Sql does not apply only to relational database.
-It is a data query language, data themselves doesn't have to be stored in ACID-enforcing system.
+SQL, Structured Query  Language, is a standard.
 
-Standard is in "A guide to the SQL standard" by Christopher J. Date
+SQL does not apply only to relational database.
+It is a data query language (data themselves doesn't have to be stored in ACID-enforcing system).
 
-Or online in  [SQL-99](https://sql-99.readthedocs.io/)
+Standard is not free and is difficult to read, so consider :
+- a book, SQL-92 : "A guide to the SQL standard" by Christopher J. Date ;
+- online, SQL-99 : ["SQL-99 Complete, Really"](https://sql-99.readthedocs.io/) .
 
 ## DDL
 
