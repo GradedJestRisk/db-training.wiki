@@ -1,6 +1,11 @@
 # SQL
 
+Sql does not apply only to relational database.
+It is a data query language, data themselves doesn't have to be stored in ACID-enforcing system.
+
 Standard is in "A guide to the SQL standard" by Christopher J. Date
+
+Or online in  [SQL-99](https://sql-99.readthedocs.io/)
 
 ## DDL
 
