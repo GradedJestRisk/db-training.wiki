@@ -23,10 +23,8 @@ Values:
 
 Dalibo DBA2
 
-> La valeur 100 pour max_connections est généralement suffisante. Il peut être intéressant de la dimi‑
-nuer pour se permettre de monter work_mem et autoriser plus de mémoire de tri. Il est possible de
-monter max_connections pour qu’un plus grand nombre de clients puisse se connecter en même
-temps.
+> La valeur 100 pour max_connections est généralement suffisante. Il peut être intéressant de la diminuer pour se permettre de monter work_mem et autoriser plus de mémoire de tri. Il est possible de
+monter max_connections pour qu’un plus grand nombre de clients puisse se connecter en même temps.
 
 If data is cached, I/O is no longer the bottleneck.
 But we cannot expect data to be always cached, it depends upon access pattern.
