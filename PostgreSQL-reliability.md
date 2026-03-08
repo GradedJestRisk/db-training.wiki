@@ -23,3 +23,4 @@ But, because it has also been written down on the WAL,
 
 [Source](https://wiki.postgresql.org/wiki/Full_page_writes)
 
+https://github.com/NikolayS/postgres_dba
