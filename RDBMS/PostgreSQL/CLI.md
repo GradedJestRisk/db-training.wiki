@@ -112,10 +112,12 @@ Does not work, sse [this](https://postgrespro.com/list/thread-id/1487997).
 
 ## Execute queries
 
--   execute SQL command from argument: `-command <SQL_QUERY>`
--   execute SQL command from file: `--file <FILE>`
--   log query output in file: `--output`
--   display only error message: `--quiet`
+Several ways:
+- execute SQL and send result to file: use [g](https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMAND-G) metacommand `$QUERY \g $FILENAME`
+- execute SQL command from argument: `-command <SQL_QUERY>`
+- execute SQL command from file: `--file <FILE>`
+- log query output in file: `--output`
+- display only error message: `--quiet`
 
 ### Interactive command
 
