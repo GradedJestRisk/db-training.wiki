@@ -161,8 +161,6 @@ Steps:
 -   import `psql -h HOST_NAME -p PORT_NUMBER DATABASE_NAME < BACKUP_FILE_NAME`
 -   collect statistics
 
-
-
 ### Several tables
 
 `pg_restore`
@@ -421,9 +419,27 @@ SELECT * FROM foo;
 
 ###### Syntax
 
+Use parentheses to scope query.
+The query can include many tables.
 ```postgresql
-\copy (SELECT * FROM foo WHERE id>=3) to stdout
+\COPY(SELECT * FROM foo WHERE id>=3) to stdout
 ```
+
+This syntax does not allow multi-line query.
+You can circunvent this by redirecting the output to STDOUT, then 
+```postgresql
+\COPY(
+   SELECT * FROM foo 
+   WHERE id>=3
+) TO STDOUT WITH CSV HEADER \g 'foo.csv';
+```
+
+> Another way to obtain the same result as \copy ... to is to use the SQL COPY ... TO STDOUT command and terminate it with \g filename or \g |program. Unlike \copy, this method allows the command to span multiple lines; also, variable interpolation and backquote expansion can be used.
+
+Sources:
+- [SO](https://stackoverflow.com/questions/42404579/use-psqls-copy-for-a-multi-line-query)
+- [manual](https://www.postgresql.org/docs/current/app-psql.html)
+
 
 ###### Sample
 
