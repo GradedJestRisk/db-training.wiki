@@ -1,6 +1,6 @@
 # Move data
 
-## Introduction
+## Miscellaneous
 
 [Benchmark](https://www.cybertec-postgresql.com/en/bulk-load-performance-in-postgresql/)
 
@@ -191,13 +191,19 @@ To copy all data from a table to another in a different database/host, use :
 
 [Overview](https://til.codes/using-postgres-copy-command-to-copy-data-from-one-server-to-another/)
 
-Do you have shell access to remote server ?
+Do you have shell access to remote server, in order to write the extracted data to the server fs ?
   - yes :  use `COPY`
   - no :
        -  have `psql` access : [\COPY](#slash-copy)
-       -  no `psql` access, only `jdbc`:
+       -  no `psql` access, only `jdbc`: ?
     
-Import to add if data is in a database or a file. 
+### Some rows of several table, with dependencies
+
+When you want to move data coherently, enforcing integrity constraint, you can't use `COPY`.
+
+Use `psql` with  [`\g`](https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMANDS-COPY) export feature.
+
+A working example is [available here](https://github.com/GradedJestRisk/db-training/tree/master/RDBMS/PostgreSQL/move-data/copy)
 
 ## Tools
 
